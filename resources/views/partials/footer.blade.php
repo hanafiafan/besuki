@@ -6,7 +6,7 @@
             </a>
         </div>
         <nav class="ph-foot-nav" aria-label="Menu kaki halaman">
-            <h5>JELAJAHI</h5>
+            <h2>JELAJAHI</h2>
             <a href="{{ url('/filosofi') }}">Filosofi</a>
             <a href="{{ url('/produk') }}">Produk</a>
             <a href="{{ url('/maklon') }}">Maklon</a>
@@ -15,12 +15,12 @@
         </nav>
         <div class="center">
             <div class="call-center">
-                <h5>LAYANAN PELANGGAN</h5>
+                <h2>LAYANAN PELANGGAN</h2>
                 <img src="{{ asset('assets/6df0ef62f015760f97fca5f5.png') }}" alt="Telepon">
                 <span>Dukuh Besuki, Kec. Ampel, Kab. Boyolali, Jawa Tengah</span>
             </div>
             <div class="follow-us">
-                <h5>IKUTI KAMI</h5>
+                <h2>IKUTI KAMI</h2>
                 <a href="{{ url('/hubungi-kami') }}">
                     <img src="{{ asset('assets/ab5630e5282bd37916b48f34.png') }}" alt="Instagram">
                 </a>
@@ -39,7 +39,7 @@
             </div>
         </div>
         <div class="tagline">
-            <h3>LEADING IN QUALITY</h3>
+            <p>LEADING IN QUALITY</p>
         </div>
     </div>
     <div class="wrapper">

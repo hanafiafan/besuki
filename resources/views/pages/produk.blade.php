@@ -11,7 +11,7 @@
 <section class="background">
     <img src="assets/besuki/besuki-hero.jpg" alt="">
     <div class="background-content">
-        <h4>PRODUK</h4>
+        <p class="kicker">PRODUK</p>
         <h1>Merek Kami</h1>
         <span></span>
     </div>

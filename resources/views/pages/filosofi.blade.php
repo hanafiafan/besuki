@@ -9,7 +9,7 @@
 <section class="background">
         <img src="assets/besuki/besuki-hero.jpg" alt="">
         <div class="background-content">
-            <h4>TENTANG BESUKI</h4>
+            <p class="kicker">TENTANG BESUKI</p>
             <h1>Semangat Pendiri</h1>
             <span>Sukses itu lahir dari kejujuran, keuletan dan ketekunan yang diiringi doa</span>
         </div>
@@ -31,11 +31,11 @@
     </section>
     <section class="grid">
         <div class="grid-content">
-            <h1>Filosofi Besuki</h1>
+            <h2>Filosofi Besuki</h2>
             <div class="box">
                                     <div class="boxTri" style="height: 477px;">
                         <div>
-                            <h4>Bekerja Cerdas Dalam Budaya Pembelajaran</h4>
+                            <h3>Bekerja Cerdas Dalam Budaya Pembelajaran</h3>
                             <ol>
 	<li>Bekerja secara cerdas adalah sikap dalam bekerja yang mengutamakan penguasaan seluruh aspek pekerjaan secara mendalam dalam budaya pembelajaran.</li>
 	<li>Budaya pembelajaran adalah pola sikap yang melembagakan belajar sebagai proses kehidupan.</li>
@@ -49,7 +49,7 @@
                     </div>
                                     <div class="boxTri" style="height: 477px;">
                         <div>
-                            <h4>Cepat dan Unggul Dalam Inovasi</h4>
+                            <h3>Cepat dan Unggul Dalam Inovasi</h3>
                             <ol>
 	<li>Berani untuk keluar dari zona nyaman.</li>
 	<li>Proaktif, kreatif, cepat dan berkesinambungan dalam menghasilkan inovasi.</li>
@@ -62,7 +62,7 @@
                     </div>
                                     <div class="boxTri" style="height: 477px;">
                         <div>
-                            <h4>Persatuan Melalui Keharmonisan</h4>
+                            <h3>Persatuan Melalui Keharmonisan</h3>
                             <ol>
 	<li>Persatuan adalah sebuah proses yang bertolak dari persamaan dan menyikapi perbedaan sebagai hal yang saling melengkapi untuk mencapai sinergi.</li>
 	<li>Saling menghormati dan membutuhkan antara perusahaan dengan karyawan dan antara sesama karyawan sebagai suatu komunitas yang harmonis.</li>
@@ -75,7 +75,7 @@
                     </div>
                                     <div class="boxTri" style="height: 477px;">
                         <div>
-                            <h4>Etika Bisnis</h4>
+                            <h3>Etika Bisnis</h3>
                             <ol>
 	<li>Menggunakan norma-norma yang berlaku di dalam masyarakat dalam berinteraksi dan mengelola lingkungan bisnis.</li>
 	<li>Etika bisnis meliputi:&nbsp;</li>
@@ -96,7 +96,7 @@
                     </div>
                                     <div class="boxTri" style="height: 477px;">
                         <div>
-                            <h4>Nilai - Nilai Kemanusiaan</h4>
+                            <h3>Nilai - Nilai Kemanusiaan</h3>
                             <ol>
 	<li>Cinta. (Cintai semua, layani semua)</li>
 	<li>Kebenaran. (Kebenaran sejati adalah Tuhan)</li>

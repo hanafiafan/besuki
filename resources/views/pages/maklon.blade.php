@@ -9,7 +9,7 @@
 <section class="background">
     <img src="assets/besuki/besuki-hero.jpg" alt="">
     <div class="background-content">
-        <h4>LAYANAN</h4>
+        <p class="kicker">LAYANAN</p>
         <h1>Maklon</h1>
         <span>Produksi pangan olahan dengan merek Anda</span>
     </div>

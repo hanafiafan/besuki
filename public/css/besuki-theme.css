@@ -83,7 +83,7 @@ header .menu > li ul li a:hover,
 }
 
 /* kontras teks emas di atas putih (minimal 4,5:1) */
-footer h3{color:var(--bjhs-copper-text)}
+footer .tagline p{color:var(--bjhs-copper-text)}
 
 /* ---- Tipografi brand (tahap 2) ---- */
 body{font-family:Poppins,Arial,sans-serif;font-size:15px;line-height:1.7}
@@ -94,7 +94,7 @@ h1,h2,h3,h4{font-family:Poppins,sans-serif;letter-spacing:-.01em}
 /* kata aksen script (Kaushan Script, copper) */
 .script{font-family:'Kaushan Script','Brush Script MT',cursive;font-weight:400;color:var(--bjhs-copper-text);letter-spacing:0;font-size:1.12em}
 /* teks tembaga di atas latar gelap: pakai versi terang agar kontras */
-.background-content h4{color:#e3a972}
+.background-content .kicker{color:#e3a972}
 /* tombol dan badge */
 a.btn,button.btn,.btn{background-color:var(--bjhs-navy)!important;color:#fff!important;border-color:var(--bjhs-navy)!important}
 a.btn:hover,button.btn:hover,.btn:hover{background-color:var(--bjhs-royal)!important;border-color:var(--bjhs-royal)!important}
@@ -317,8 +317,8 @@ a.ph-pill-line{border:2px solid var(--bjhs-navy);color:var(--bjhs-navy);padding:
 footer{background:var(--bjhs-navy-dark);color:#dbe4f5;padding-top:40px}
 footer .wrapper{flex-wrap:wrap;gap:28px}
 footer .logo img{background:#fff;padding:16px;border-radius:14px}
-footer h5{color:#e3a972!important}
-footer h3{color:#e3a972}
+footer h2{color:#e3a972!important}
+footer .tagline p{color:#e3a972}
 footer span,footer .call-center span{color:#fff!important}
 footer .call-center img,footer .follow-us img{filter:brightness(0) invert(1)}
 .ph-foot-nav a{display:block;color:#fff;text-decoration:none;padding:3px 0;font-size:14px}
@@ -330,9 +330,20 @@ footer:before,footer:after{display:none}
 .contactUs .cs-box2 .box-right .item *{position:static!important;transform:none!important;float:none!important}
 .contactUs .cs-box2 .box-right .item .call,.contactUs .cs-box2 .box-right .item .call-box{width:100%;height:auto;text-align:left;margin:0}
 .news-detail .news-detail-box .share{position:static;margin:0 0 16px;text-align:left}
-footer .tagline h3{color:#e3a972}
+footer .tagline p{color:#e3a972}
 footer .follow-us img{filter:none;background:#fff;border-radius:8px;padding:5px;box-sizing:content-box}
 .contactUs .cs-box2 .box-right:before,.contactUs .cs-box2 .box-right:after{display:none}
 .ph-hero-copy p{line-height:1.5}
 .contactUs .maps,.contactUs .maps figure{width:100%;max-width:none;margin:32px 0 0;float:none}
 .contactUs .maps img{height:360px;object-fit:cover}
+
+/* ---- Aksesibilitas (tahap 1 rencana) ---- */
+.skip{position:absolute;left:12px;top:-100px;z-index:10000;padding:10px 16px;border-radius:8px;background:var(--bjhs-navy);color:#fff}
+.skip:focus{top:12px;color:#fff}
+main:focus{outline:none}
+header nav{display:contents}
+header button.menu-mob,header button.close-menu-mob{background:none;border:0;padding:10px;margin:-10px;cursor:pointer}
+header .menu>li.dropdown>button{background:none;border:0;padding:0;margin:0;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
+@media (max-width:1500px){header .menu>li.dropdown>button{display:block;width:100%;min-height:28px;text-align:left}}
+.ph-slide-pause{position:absolute;top:12px;right:12px;z-index:4;min-height:44px;padding:0 16px;border:1px solid #fff;border-radius:30px;background:rgba(0,20,69,.75);color:#fff;font:600 13px Poppins,sans-serif;cursor:pointer}
+footer h2{font-size:12px;font-weight:700;margin:0 0 8px;color:#e3a972}

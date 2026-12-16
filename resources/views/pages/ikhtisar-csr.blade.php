@@ -11,7 +11,7 @@
 <section class="background">
     <img src="assets/besuki/besuki-hero.jpg" alt="">
     <div class="background-content">
-        <h4>KEBERLANJUTAN</h4>
+        <p class="kicker">KEBERLANJUTAN</p>
         <h1>Ikhtisar</h1>
         <span></span>
     </div>

@@ -10,15 +10,14 @@
 <section class="home-slider">
 @foreach (config('besuki.slides') as $n)
     <div class="slider-box img-slide">
-        <a href="#">
-            <div class="img">
+                    <div class="img">
                 <img data-img-large="assets/besuki/placeholder/slide-{{ $n }}-large.jpg" data-img-medium="assets/besuki/placeholder/slide-{{ $n }}-medium.jpg" data-img-small="assets/besuki/placeholder/slide-{{ $n }}-small.jpg" alt="Hero banner {{ $n }} (placeholder)" src="assets/besuki/placeholder/slide-{{ $n }}-large.jpg">
                 <div class="slider-content"></div>
             </div>
-        </a>
     </div>
 @endforeach
 </section>
+    <button type="button" class="ph-slide-pause" aria-pressed="false">Jeda slide</button>
     <div class="ph-hero-copy">
         <h1>Abon dan dendeng dari Dukuh Besuki</h1>
         <p>Diproduksi di Ampel, Boyolali, untuk merek sendiri dan maklon.</p>

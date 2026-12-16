@@ -11,7 +11,7 @@
 <section class="background">
     <img src="assets/besuki/besuki-hero.jpg" alt="">
     <div class="background-content">
-        <h4>KARIR</h4>
+        <p class="kicker">KARIR</p>
         <h1>Info Karir</h1>
         <span></span>
     </div>

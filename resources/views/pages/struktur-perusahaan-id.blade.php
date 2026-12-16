@@ -11,7 +11,7 @@
 <section class="background">
     <img src="assets/besuki/besuki-hero.jpg" alt="">
     <div class="background-content">
-        <h4>TENTANG BESUKI</h4>
+        <p class="kicker">TENTANG BESUKI</p>
         <h1>Struktur Perusahaan</h1>
         <span></span>
     </div>

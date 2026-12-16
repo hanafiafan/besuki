@@ -1,26 +1,21 @@
 <header>
     <div class="wrapper">
-        <div class="menu-mob">
-            <img src="{{ asset('assets/27f69561f2ea038edafccc55.png') }}" alt="Menu">
-        </div>
+        <button type="button" class="menu-mob" aria-label="Buka menu" aria-expanded="false" aria-controls="menu-utama">
+            <img src="{{ asset('assets/27f69561f2ea038edafccc55.png') }}" alt="">
+        </button>
         <div class="logo">
             <a href="{{ url('/') }}">
                 <img src="{{ asset('assets/logo/05-horizontal-navy.svg') }}" alt="CV Besuki Jaya Hanuris Sejahtera">
             </a>
         </div>
-        <div class="search-mob">
-            <img src="{{ asset('assets/69630c7cfc7c8d283f34c823.png') }}" class="btn-search-mob" alt="Cari">
-            <div class="search-box">
-                <form action="#clone-demo" method="GET">
-                    <input type="text" name="q" placeholder="Cari..." aria-label="Cari">
-                </form>
-                <img src="{{ asset('assets/6e4935aeb745b22a815ec163.png') }}" class="btn-close-search" alt="Tutup">
-            </div>
-        </div>
-        <ul class="menu">
+        <button type="button" class="close-menu-mob" aria-label="Tutup menu">
+            <img src="{{ asset('assets/bbe693a9428a681de5e92b47.png') }}" alt="">
+        </button>
+        <nav aria-label="Menu utama">
+        <ul class="menu" id="menu-utama">
             <li class="dropdown">
-                TENTANG BESUKI
-                <ul style="display: none;">
+                <button type="button" aria-expanded="false" aria-controls="sub-1">TENTANG BESUKI</button>
+                <ul id="sub-1" style="display: none;">
                     <li><a href="{{ url('/filosofi') }}">Filosofi</a></li>
                     <li><a href="{{ url('/sejarah-besuki') }}">Sejarah Besuki</a></li>
                     <li><a href="{{ url('/produk') }}">Produk</a></li>
@@ -32,15 +27,15 @@
                 </ul>
             </li>
             <li class="dropdown">
-                TATA KELOLA PERUSAHAAN
-                <ul style="display: none;">
+                <button type="button" aria-expanded="false" aria-controls="sub-2">TATA KELOLA PERUSAHAAN</button>
+                <ul id="sub-2" style="display: none;">
                     <li><a href="{{ url('/struktur-tata-kelola-id') }}">Struktur Tata Kelola</a></li>
                     <li><a href="{{ url('/manajemen-risiko') }}">Manajemen Risiko</a></li>
                 </ul>
             </li>
             <li class="dropdown">
-                KEBERLANJUTAN
-                <ul style="display: none;">
+                <button type="button" aria-expanded="false" aria-controls="sub-3">KEBERLANJUTAN</button>
+                <ul id="sub-3" style="display: none;">
                     <li><a href="{{ url('/sekilas-keberlanjutan') }}">Sekilas Keberlanjutan</a></li>
                     <li><a href="{{ url('/kegiatan-csr') }}">Kegiatan CSR</a></li>
                     <li><a href="{{ url('/ikhtisar-csr') }}">Ikhtisar</a></li>
@@ -49,35 +44,25 @@
                 </ul>
             </li>
             <li class="dropdown">
-                BERITA DAN KEGIATAN
-                <ul style="display: none;">
+                <button type="button" aria-expanded="false" aria-controls="sub-4">BERITA DAN KEGIATAN</button>
+                <ul id="sub-4" style="display: none;">
                     <li><a href="{{ url('/informasi-berita-dan-kegiatan') }}">Informasi Berita dan Kegiatan</a></li>
                 </ul>
             </li>
             <li class="dropdown">
-                KARIR
-                <ul style="display: none;">
+                <button type="button" aria-expanded="false" aria-controls="sub-5">KARIR</button>
+                <ul id="sub-5" style="display: none;">
                     <li><a href="{{ url('/info-karir2') }}">Info Karir</a></li>
                 </ul>
             </li>
             <li class="dropdown">
-                INFO
-                <ul style="display: none;">
+                <button type="button" aria-expanded="false" aria-controls="sub-6">INFO</button>
+                <ul id="sub-6" style="display: none;">
                     <li><a href="{{ url('/hubungi-kami') }}">Hubungi Kami</a></li>
                 </ul>
             </li>
-            <li class="search">
-                <img src="{{ asset('assets/69630c7cfc7c8d283f34c823.png') }}" class="btn-search" alt="Cari">
-                <div class="search-box">
-                    <form action="#clone-demo" method="GET">
-                        <input type="text" name="q" placeholder="Cari..." aria-label="Cari">
-                    </form>
-                    <img src="{{ asset('assets/6e4935aeb745b22a815ec163.png') }}" class="btn-close" alt="Tutup">
-                </div>
-            </li>
         </ul>
-        <div class="close-menu-mob">
-            <img src="{{ asset('assets/bbe693a9428a681de5e92b47.png') }}" alt="Tutup Menu">
-        </div>
+        </nav>
+        
     </div>
 </header>

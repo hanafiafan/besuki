@@ -85,4 +85,20 @@ class PagesTest extends TestCase
         $this->get('/distribusi')->assertOk()->assertSee('content="noindex,follow"', false);
         $this->get('/berita/1')->assertOk()->assertSee('content="noindex,follow"', false);
     }
+
+    public function test_header_controls_and_landmarks_are_keyboard_ready(): void
+    {
+        $html = $this->get('/')->assertOk()
+            ->assertSee('<main id="konten"', false)
+            ->assertSee('<button type="button" class="menu-mob"', false)
+            ->getContent();
+
+        $this->assertSame(6, substr_count($html, 'aria-controls="sub-'));
+        $this->assertSame(1, substr_count($html, '<h1'));
+    }
+
+    public function test_missing_page_shows_branded_404(): void
+    {
+        $this->get('/tidak-ada')->assertNotFound()->assertSee('Halaman tidak ditemukan');
+    }
 }

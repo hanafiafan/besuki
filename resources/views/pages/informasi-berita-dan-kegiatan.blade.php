@@ -11,7 +11,7 @@
 <section class="background">
     <img src="assets/besuki/besuki-hero.jpg" alt="">
     <div class="background-content">
-        <h4>BERITA DAN KEGIATAN</h4>
+        <p class="kicker">BERITA DAN KEGIATAN</p>
         <h1>Informasi Berita dan Kegiatan</h1>
         <span></span>
     </div>

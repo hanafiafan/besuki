@@ -37,81 +37,77 @@
     var $mob = $('.menu-mob');
     var $close = $('.close-menu-mob');
     var $logo = $('.logo');
-    var $searchMob = $('.search-mob');
+    var $behind = $('main, footer, .bjhs-fab');
+    function wide() { return window.innerWidth > 1500; }
 
-    function openMenu() {
-      $menu.addClass('active');
-      $logo.addClass('active');
-      $mob.fadeOut('fast');
-      $close.fadeIn('fast');
-      if ($searchMob.length) $searchMob.fadeOut('fast');
-      $('body').css('overflow', 'hidden');
-      $('.body').css('overflow', 'clip');
-      $mob.attr('aria-expanded', 'true');
+    function setMenu(open) {
+      $menu.toggleClass('active', open);
+      $logo.toggleClass('active', open);
+      $mob.toggle(!open).attr('aria-expanded', open);
+      $close.toggle(open);
+      $behind.prop('inert', open);
+      $('body').css('overflow', open ? 'hidden' : '');
+      $('.body').css('overflow', open ? 'clip' : '');
     }
-    function closeMenu() {
+    function setSub($dd, open) {
+      $dd.toggleClass('active', open).children('ul').toggle(open);
+      $dd.children('button').attr('aria-expanded', open);
+    }
+    function reset() {
+      $mob.css('display', '');
+      $close.css('display', '');
       $menu.removeClass('active');
       $logo.removeClass('active');
-      $mob.fadeIn('fast');
-      $close.fadeOut('fast');
-      if ($searchMob.length) $searchMob.fadeIn('fast');
-      $('body').removeAttr('style');
-      $('.body').css('overflow', '');
-      $mob.attr('aria-expanded', 'false');
+      $mob.attr('aria-expanded', false);
+      $behind.prop('inert', false);
+      $('body, .body').css('overflow', '');
+      $('.menu .dropdown').each(function () { setSub($(this), false); });
     }
 
-    $mob.on('click', function (e) { e.preventDefault(); if ($menu.hasClass('active')) closeMenu(); else openMenu(); });
-    $close.on('click', function (e) { e.preventDefault(); closeMenu(); });
-    $('.menu a').on('click', function () { if (window.innerWidth <= 1500) closeMenu(); });
+    $mob.on('click', function () { setMenu(true); $close.trigger('focus'); });
+    $close.on('click', function () { setMenu(false); $mob.trigger('focus'); });
+    $('.menu a').on('click', function () { if (!wide()) setMenu(false); });
 
     $('.menu .dropdown').each(function () {
       var $dd = $(this);
-      if (window.innerWidth > 1500) {
-        $dd.hover(function () { $dd.find('ul').show(); }, function () { $dd.find('ul').hide(); });
-      } else {
-        $dd.on('click', function (e) {
-          e.stopPropagation();
-          var open = $dd.hasClass('active');
-          $dd.toggleClass('active');
-          $dd.find('ul').toggle(!open);
-        });
+      $dd.on('mouseenter', function () { if (wide()) setSub($dd, true); });
+      $dd.on('mouseleave', function () { if (wide()) setSub($dd, false); });
+      $dd.on('focusout', function (e) { if (wide() && !this.contains(e.relatedTarget)) setSub($dd, false); });
+      $dd.on('click', function (e) {
+        if ($dd.children('ul')[0].contains(e.target)) return;
+        // klik mouse di layar lebar: submenu sudah dibuka oleh hover, jangan ditutup
+        setSub($dd, wide() && e.originalEvent.detail > 0 ? true : !$dd.hasClass('active'));
+      });
+    });
+
+    $(document).on('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var $open = $('.menu .dropdown.active');
+      if ($open.length) {
+        $open.each(function () { setSub($(this), false); });
+        $open.first().children('button').trigger('focus');
+      } else if ($menu.hasClass('active')) {
+        $close.trigger('click');
       }
     });
 
+    var wasWide = wide();
     $(window).on('resize', function () {
-      $('.menu .dropdown').removeClass('active').find('ul').hide();
-      if (window.innerWidth > 1500) {
-        $('body').removeAttr('style');
-        $('.body').css('overflow', '');
-      }
+      if (wide() !== wasWide) { wasWide = wide(); reset(); }
     });
 
-    $('.btn-search').on('click', function () {
-      var $li = $(this).parent();
-      $('.menu > li').not($li).not($li.parent().find('li.languange')).hide();
-      $li.addClass('active');
-      $li.find('.search-box').animate({ width: '300px' });
-    });
-    $('.btn-close').on('click', function () {
-      var $li = $(this).parent().parent();
-      $li.removeClass('active');
-      $li.find('.search-box').animate({ width: '0px' });
-      var self = this;
-      setTimeout(function () { $('.menu > li').not($(self)).fadeIn('fast'); }, 400);
-    });
-    $('.btn-search-mob').on('click', function () {
-      var $box = $(this).parent();
-      $box.addClass('active');
-      $('.menu-mob').fadeOut('fast');
-      $box.find('.search-box').animate({ width: '273px' });
-      $box.find('.search-box > input').focus();
-    });
-    $('.btn-close-search').on('click', function () {
-      var $box = $(this).parent().parent();
-      $('.menu-mob').fadeIn('fast');
-      $box.removeClass('active');
-      $box.find('.search-box').animate({ width: '0px' });
-    });
+    var $slider = $('.home-slider');
+    var $pause = $('.ph-slide-pause');
+    function setPaused(paused) {
+      $slider.slick(paused ? 'slickPause' : 'slickPlay');
+      $pause.attr('aria-pressed', paused).text(paused ? 'Putar slide' : 'Jeda slide');
+    }
+    if ($slider.hasClass('slick-initialized')) {
+      $pause.on('click', function () { setPaused($pause.attr('aria-pressed') !== 'true'); });
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPaused(true);
+    } else {
+      $pause.hide();
+    }
 
     $(document).on('click', 'a.video-box', function () {
       var $this = $(this);

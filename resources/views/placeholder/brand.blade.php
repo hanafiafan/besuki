@@ -11,7 +11,7 @@
 <section class="background">
     <img src="assets/besuki/besuki-hero.jpg" alt="">
     <div class="background-content">
-        <h4>MEREK</h4>
+        <p class="kicker">MEREK</p>
         <h1>{{ $brand['name'] }}</h1>
         <span>{{ $brand['tagline'] }}</span>
     </div>
@@ -36,7 +36,7 @@
                     <div class="boxx">
                         <div>
                             <img loading="lazy" src="assets/besuki/placeholder/product.jpg" alt="">
-                            <div class="boxx-content"><h4>{{ $product }}</h4></div>
+                            <div class="boxx-content"><h2>{{ $product }}</h2></div>
                         </div>
                     </div>
                 @endforeach

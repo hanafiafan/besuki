@@ -57,7 +57,7 @@
                     <figure><a href="#"><img src="assets/besuki/placeholder/medsos.jpg" alt=""></a></figure>
                     <div class="item-text">
                         <a href="#">
-                            <h4>Judul Postingan Placeholder {{ $n }}</h4>
+                            <h3>Judul Postingan Placeholder {{ $n }}</h3>
                             <p>Teks placeholder untuk ringkasan postingan media sosial.</p>
                         </a>
                         <a href="#">Akun media sosial (placeholder)</a>

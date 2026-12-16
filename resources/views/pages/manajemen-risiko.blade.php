@@ -11,7 +11,7 @@
 <section class="background">
     <img src="assets/besuki/besuki-hero.jpg" alt="">
     <div class="background-content">
-        <h4>TATA KELOLA PERUSAHAAN</h4>
+        <p class="kicker">TATA KELOLA PERUSAHAAN</p>
         <h1>Manajemen Risiko</h1>
         <span></span>
     </div>

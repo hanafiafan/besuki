@@ -57,9 +57,12 @@
 </head>
 <body class="@yield('body_class', 'no-alert')">
     <div class="body">
+        <a class="skip" href="{{ url()->current() }}#konten">Lompat ke konten</a>
         @include('partials.header')
 
-        @yield('content')
+        <main id="konten" tabindex="-1">
+            @yield('content')
+        </main>
 
         @include('partials.footer')
     </div>

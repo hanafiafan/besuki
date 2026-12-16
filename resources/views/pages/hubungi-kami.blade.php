@@ -9,7 +9,7 @@
 <section class="background">
     <img src="assets/besuki/besuki-hero.jpg" alt="">
     <div class="background-content">
-                <h4>INFO</h4>
+                <p class="kicker">INFO</p>
                 <h1>Hubungi Kami</h1>
         <span></span>
     </div>
@@ -18,7 +18,7 @@
     <div class="wrappers-box">
 		<div class="cs-box2">
 			<div class="box-left">
-                <h4>Kantor Pusat &amp; Pabrik</h4>
+                <h2>Kantor Pusat &amp; Pabrik</h2>
                 <span>
                     <p><span><strong>CV Besuki Jaya Hanuris Sejahtera</strong><br>
 Jl. Besuki RT 02/RW 03,<br>
@@ -37,7 +37,7 @@ Hubungi kami melalui formulir di samping.</span></p>
             </div>
             <div class="box-right">
                 <div class="item">
-					<h4>Layanan Konsumen</h4>
+					<h2>Layanan Konsumen</h2>
 					<span>Silahkan klik tombol Formulir di bawah</span>
 					<div class="call">
                                                 <img src="assets/besuki/besuki-cs.jpg" alt="Layanan pelanggan Besuki (foto placeholder)">
@@ -47,7 +47,7 @@ Hubungi kami melalui formulir di samping.</span></p>
 					</div>
 				</div>
                 <div class="item">
-					<h4>Hubungan Bisnis</h4>
+					<h2>Hubungan Bisnis</h2>
 					<span>Silahkan pilih dan klik tombol di bawah </span>
 					<div class="call">
                                                 <img src="assets/besuki/besuki-cs.jpg" alt="Layanan pelanggan Besuki (foto placeholder)">
