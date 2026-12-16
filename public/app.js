@@ -1,141 +1,101 @@
 (function () {
-  function toast(message) {
-    let el = document.getElementById('clone-toast');
-    if (!el) {
-      el = document.createElement('div');
-      el.id = 'clone-toast';
-      el.setAttribute('role', 'status');
-      el.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 14px;border-radius:8px;font:14px/1.4 system-ui,sans-serif;z-index:2147483647;opacity:0;transition:opacity .2s';
-      document.body.appendChild(el);
-    }
-    el.textContent = message;
-    el.style.opacity = '1';
-    clearTimeout(toast._t);
-    toast._t = setTimeout(() => { el.style.opacity = '0'; }, 3200);
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wide = window.matchMedia('(min-width: 1200px)');
+  const header = document.querySelector('header');
+  const menu = document.querySelector('.menu');
+  const toggle = document.querySelector('.menu-mob');
+  const groups = [...menu.children];
+
+  function setSub(group, open) {
+    group.classList.toggle('open', open);
+    group.querySelector('button').setAttribute('aria-expanded', open);
+  }
+  function setMenu(open) {
+    menu.classList.toggle('active', open);
+    toggle.setAttribute('aria-expanded', open);
+    toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    document.querySelectorAll('main, footer, .fab').forEach((el) => { el.inert = open; });
+    document.body.style.overflow = open ? 'hidden' : '';
   }
 
-  document.querySelectorAll('form').forEach((form) => {
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      toast('Formulir belum aktif. Hubungi kami melalui alamat di halaman ini.');
+  toggle.addEventListener('click', () => setMenu(!menu.classList.contains('active')));
+  wide.addEventListener('change', () => { setMenu(false); groups.forEach((g) => setSub(g, false)); });
+
+  groups.forEach((group) => {
+    group.addEventListener('mouseenter', () => { if (wide.matches) setSub(group, true); });
+    group.addEventListener('mouseleave', () => { if (wide.matches) setSub(group, false); });
+    group.addEventListener('focusout', (e) => { if (wide.matches && !group.contains(e.relatedTarget)) setSub(group, false); });
+    group.querySelector('button').addEventListener('click', (e) => {
+      // klik mouse di layar lebar: submenu sudah dibuka oleh hover, jangan ditutup
+      setSub(group, wide.matches && e.detail > 0 ? true : !group.classList.contains('open'));
     });
   });
 
-  document.querySelectorAll('a[href="#"], a[data-clone-unlinked="true"]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-      toast('Fitur ini belum aktif.');
-    });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = groups.filter((g) => g.classList.contains('open'));
+    if (open.length) {
+      open.forEach((g) => setSub(g, false));
+      open[0].querySelector('button').focus();
+    } else if (menu.classList.contains('active')) {
+      setMenu(false);
+      toggle.focus();
+    }
   });
 
-  document.querySelectorAll('.btn-contact-form').forEach((btn) => {
-    btn.addEventListener('click', () => toast('Formulir belum aktif. Hubungi kami melalui alamat di halaman ini.'));
+  menu.querySelectorAll('a').forEach((link) => {
+    if (link.href !== location.origin + location.pathname) return;
+    link.setAttribute('aria-current', 'page');
+    link.closest('.menu > li').classList.add('current');
   });
 
-  $(function () {
-    var $menu = $('.menu');
-    var $mob = $('.menu-mob');
-    var $close = $('.close-menu-mob');
-    var $logo = $('.logo');
-    var $behind = $('main, footer, .bjhs-fab');
-    function wide() { return window.innerWidth > 1500; }
+  // tombol yang fiturnya belum aktif
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.setAttribute('role', 'status');
+  document.body.appendChild(toast);
+  let timer;
+  document.querySelectorAll('[data-inactive]').forEach((btn) => btn.addEventListener('click', () => {
+    toast.textContent = 'Formulir belum aktif. Hubungi kami melalui alamat di halaman ini.';
+    clearTimeout(timer);
+    timer = setTimeout(() => { toast.textContent = ''; }, 3200);
+  }));
 
-    function setMenu(open) {
-      $menu.toggleClass('active', open);
-      $logo.toggleClass('active', open);
-      $mob.toggle(!open).attr('aria-expanded', open);
-      $close.toggle(open);
-      $behind.prop('inert', open);
-      $('body').css('overflow', open ? 'hidden' : '');
-      $('.body').css('overflow', open ? 'clip' : '');
-    }
-    function setSub($dd, open) {
-      $dd.toggleClass('active', open).children('ul').toggle(open);
-      $dd.children('button').attr('aria-expanded', open);
-    }
-    function reset() {
-      $mob.css('display', '');
-      $close.css('display', '');
-      $menu.removeClass('active');
-      $logo.removeClass('active');
-      $mob.attr('aria-expanded', false);
-      $behind.prop('inert', false);
-      $('body, .body').css('overflow', '');
-      $('.menu .dropdown').each(function () { setSub($(this), false); });
-    }
-
-    $mob.on('click', function () { setMenu(true); $close.trigger('focus'); });
-    $close.on('click', function () { setMenu(false); $mob.trigger('focus'); });
-    $('.menu a').on('click', function () { if (!wide()) setMenu(false); });
-
-    $('.menu .dropdown').each(function () {
-      var $dd = $(this);
-      $dd.on('mouseenter', function () { if (wide()) setSub($dd, true); });
-      $dd.on('mouseleave', function () { if (wide()) setSub($dd, false); });
-      $dd.on('focusout', function (e) { if (wide() && !this.contains(e.relatedTarget)) setSub($dd, false); });
-      $dd.on('click', function (e) {
-        if ($dd.children('ul')[0].contains(e.target)) return;
-        // klik mouse di layar lebar: submenu sudah dibuka oleh hover, jangan ditutup
-        setSub($dd, wide() && e.originalEvent.detail > 0 ? true : !$dd.hasClass('active'));
+  // slider
+  const slides = document.querySelectorAll('.slide');
+  if (slides.length) {
+    const dots = document.querySelectorAll('.dots button');
+    const pause = document.querySelector('.slide-pause');
+    let current = 0;
+    let auto;
+    const show = (n) => {
+      current = (n + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('on', i === current);
+        slide.setAttribute('aria-hidden', i !== current);
       });
-    });
+      dots.forEach((dot, i) => (i === current ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current')));
+    };
+    const setPaused = (paused) => {
+      clearInterval(auto);
+      if (!paused) auto = setInterval(() => show(current + 1), 5000);
+      pause.setAttribute('aria-pressed', paused);
+      pause.textContent = paused ? 'Putar slide' : 'Jeda slide';
+    };
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); setPaused(true); }));
+    pause.addEventListener('click', () => setPaused(pause.getAttribute('aria-pressed') !== 'true'));
+    setPaused(still);
+  }
 
-    $(document).on('keydown', function (e) {
-      if (e.key !== 'Escape') return;
-      var $open = $('.menu .dropdown.active');
-      if ($open.length) {
-        $open.each(function () { setSub($(this), false); });
-        $open.first().children('button').trigger('focus');
-      } else if ($menu.hasClass('active')) {
-        $close.trigger('click');
-      }
-    });
-
-    var wasWide = wide();
-    $(window).on('resize', function () {
-      if (wide() !== wasWide) { wasWide = wide(); reset(); }
-    });
-
-    var $slider = $('.home-slider');
-    var $pause = $('.ph-slide-pause');
-    function setPaused(paused) {
-      $slider.slick(paused ? 'slickPause' : 'slickPlay');
-      $pause.attr('aria-pressed', paused).text(paused ? 'Putar slide' : 'Jeda slide');
-    }
-    if ($slider.hasClass('slick-initialized')) {
-      $pause.on('click', function () { setPaused($pause.attr('aria-pressed') !== 'true'); });
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPaused(true);
-    } else {
-      $pause.hide();
-    }
-
-    $(document).on('click', 'a.video-box', function () {
-      var $this = $(this);
-      $('#popup-video img.thumb').attr('src', $this.data('cover-image'));
-      $('#popup-video .video-date').html($this.data('timestamp'));
-      $('#popup-video .video-title').html($this.data('title'));
-      openPopup('popup-video');
-    });
-
-    $('.trigger-sound').on('click', function () {
-      var vid = document.getElementById('video-html');
-      if (!vid) return;
-      if ($(this).hasClass('sound-act')) {
-        $(this).removeClass('sound-act');
-        vid.muted = true;
-      } else {
-        $(this).addClass('sound-act');
-        vid.muted = false;
-      }
-    });
+  document.querySelector('.marquee-pause')?.addEventListener('click', (event) => {
+    const button = event.currentTarget;
+    const paused = button.getAttribute('aria-pressed') !== 'true';
+    button.setAttribute('aria-pressed', paused);
+    button.textContent = paused ? 'Jalankan gerakan' : 'Jeda gerakan';
+    button.closest('.marquee').classList.toggle('paused', paused);
   });
-})();
 
-(function () {
-  const header = document.querySelector('header');
-  const steps = document.querySelectorAll('.ph-steps');
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
+  const steps = document.querySelectorAll('.steps');
   function onScroll() {
     header.classList.toggle('scrolled', window.scrollY > 10);
     if (still) return;
@@ -147,21 +107,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  document.querySelectorAll('header .menu a').forEach((link) => {
-    if (link.href !== location.origin + location.pathname) return;
-    link.setAttribute('aria-current', 'page');
-    link.closest('.dropdown')?.classList.add('current');
-  });
-
-  document.querySelector('.ph-marquee-pause')?.addEventListener('click', (event) => {
-    const paused = event.currentTarget.getAttribute('aria-pressed') !== 'true';
-    event.currentTarget.setAttribute('aria-pressed', paused);
-    event.currentTarget.textContent = paused ? 'Jalankan gerakan' : 'Jeda gerakan';
-    event.currentTarget.closest('.ph-marquee').classList.toggle('paused', paused);
-  });
-
   if (still || !('IntersectionObserver' in window)) return;
-  const targets = document.querySelectorAll('.about-content, .ph-title, .ph-lead, .ph-adv-item, .ph-steps li, .ph-split img, .ph-split-grid > div, .ph-news article, .home-medsos .headtitle, .ph-cta .wrapper, .vision-content, .grid .boxTri, .ph-brand-grid a, .news .news-box, .contentImg .boxx, .cs-box2 > div');
   const observer = new IntersectionObserver((entries) => {
     entries.filter((entry) => entry.isIntersecting).forEach((entry, i) => {
       const el = entry.target;
@@ -172,5 +118,8 @@
       setTimeout(() => { el.classList.remove('rv', 'in'); el.style.transitionDelay = ''; }, 1000 + i * 90);
     });
   }, { rootMargin: '0px 0px -8% 0px' });
-  targets.forEach((el) => { el.classList.add('rv'); observer.observe(el); });
+  document.querySelectorAll('.about-content, .title, .adv-item, .steps li, .split > *, .latest article, .cta .wrap, .vision, .value, .card, .contact > div').forEach((el) => {
+    el.classList.add('rv');
+    observer.observe(el);
+  });
 })();

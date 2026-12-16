@@ -1,4 +1,4 @@
-<ol class="ph-steps">
+<ol class="steps">
     @foreach (config('besuki.maklon_steps') as $step)
         <li>
             <h3>{{ $step['title'] }}</h3>

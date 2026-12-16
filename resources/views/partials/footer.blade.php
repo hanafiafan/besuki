@@ -1,11 +1,9 @@
 <footer>
-    <div class="wrapper">
-        <div class="logo">
-            <a href="{{ url('/') }}">
-                <img src="{{ asset('assets/logo/01-utama-navy.svg') }}" alt="CV Besuki Jaya Hanuris Sejahtera" style="max-width: 180px; margin: 0; height: auto;">
-            </a>
-        </div>
-        <nav class="ph-foot-nav" aria-label="Menu kaki halaman">
+    <div class="wrap foot">
+        <a class="foot-logo" href="{{ url('/') }}">
+            <img src="{{ asset('assets/logo/01-utama-navy.svg') }}" alt="CV Besuki Jaya Hanuris Sejahtera" width="150" height="89" loading="lazy">
+        </a>
+        <nav class="foot-nav" aria-label="Menu kaki halaman">
             <h2>JELAJAHI</h2>
             <a href="{{ url('/filosofi') }}">Filosofi</a>
             <a href="{{ url('/produk') }}">Produk</a>
@@ -13,38 +11,21 @@
             <a href="{{ url('/informasi-berita-dan-kegiatan') }}">Berita</a>
             <a href="{{ url('/hubungi-kami') }}">Hubungi Kami</a>
         </nav>
-        <div class="center">
-            <div class="call-center">
-                <h2>LAYANAN PELANGGAN</h2>
-                <img src="{{ asset('assets/6df0ef62f015760f97fca5f5.png') }}" alt="Telepon">
-                <span>Dukuh Besuki, Kec. Ampel, Kab. Boyolali, Jawa Tengah</span>
-            </div>
-            <div class="follow-us">
-                <h2>IKUTI KAMI</h2>
-                <a href="{{ url('/hubungi-kami') }}">
-                    <img src="{{ asset('assets/ab5630e5282bd37916b48f34.png') }}" alt="Instagram">
-                </a>
-                <a href="{{ url('/hubungi-kami') }}">
-                    <img src="{{ asset('assets/488b91a9fde8caae92d418c6.png') }}" alt="TikTok">
-                </a>
-                <a href="{{ url('/hubungi-kami') }}">
-                    <img src="{{ asset('assets/db0bf782eb950ff6d917e221.svg') }}" alt="Facebook">
-                </a>
-                <a href="{{ url('/hubungi-kami') }}">
-                    <img src="{{ asset('assets/2b2fbf7c710631c1642e1a3a.svg') }}" alt="YouTube">
-                </a>
-                <a href="{{ url('/hubungi-kami') }}">
-                    <img src="{{ asset('assets/9785b827028e0cfdee18469f.svg') }}" alt="LinkedIn">
-                </a>
+        <div>
+            <h2>LAYANAN PELANGGAN</h2>
+            <p>Dukuh Besuki, Kec. Ampel, Kab. Boyolali, Jawa Tengah</p>
+        </div>
+        <div>
+            <h2>IKUTI KAMI</h2>
+            <div class="social">
+                <a href="{{ url('/hubungi-kami') }}"><img src="{{ asset('assets/ab5630e5282bd37916b48f34.png') }}" alt="Instagram" width="24" height="24" loading="lazy"></a>
+                <a href="{{ url('/hubungi-kami') }}"><img src="{{ asset('assets/488b91a9fde8caae92d418c6.png') }}" alt="TikTok" width="24" height="24" loading="lazy"></a>
+                <a href="{{ url('/hubungi-kami') }}"><img src="{{ asset('assets/db0bf782eb950ff6d917e221.svg') }}" alt="Facebook" width="24" height="24" loading="lazy"></a>
+                <a href="{{ url('/hubungi-kami') }}"><img src="{{ asset('assets/2b2fbf7c710631c1642e1a3a.svg') }}" alt="YouTube" width="24" height="24" loading="lazy"></a>
+                <a href="{{ url('/hubungi-kami') }}"><img src="{{ asset('assets/9785b827028e0cfdee18469f.svg') }}" alt="LinkedIn" width="24" height="24" loading="lazy"></a>
             </div>
         </div>
-        <div class="tagline">
-            <p>LEADING IN QUALITY</p>
-        </div>
-    </div>
-    <div class="wrapper">
-        <div class="copyright">
-            © 2026 CV BESUKI JAYA HANURIS SEJAHTERA. ALL RIGHTS RESERVED.
-        </div>
+        <p class="tagline">LEADING IN QUALITY</p>
+        <p class="copyright">© 2026 CV BESUKI JAYA HANURIS SEJAHTERA. ALL RIGHTS RESERVED.</p>
     </div>
 </footer>

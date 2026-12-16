@@ -59,6 +59,12 @@ class PagesTest extends TestCase
             $response = $this->get($uri);
             $response->assertStatus(200, "Failed rendering {$uri}");
         }
+
+        foreach (config('besuki.empty_pages') as $slug => $page) {
+            $this->get('/' . $slug)->assertOk()->assertSee($page['title']);
+        }
+
+        $this->get('/home')->assertStatus(301)->assertRedirect('/');
     }
 
     public function test_placeholder_brand_and_article_pages_render(): void

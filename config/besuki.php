@@ -14,6 +14,23 @@ $lorem = [
 return [
     'slides' => [1, 2, 3],
 
+    // Halaman yang belum punya isi. Buat resources/views/pages/{slug}.blade.php lalu hapus barisnya di sini.
+    'empty_pages' => [
+        'distribusi' => ['title' => 'Distribusi', 'kicker' => 'TENTANG BESUKI'],
+        'ikhtisar-csr' => ['title' => 'Ikhtisar', 'kicker' => 'KEBERLANJUTAN'],
+        'info-karir2' => ['title' => 'Info Karir', 'kicker' => 'KARIR'],
+        'kebijakan-csr' => ['title' => 'Kebijakan CSR', 'kicker' => 'KEBERLANJUTAN'],
+        'kebijakan-k3l' => ['title' => 'Kebijakan K3L', 'kicker' => 'KEBERLANJUTAN'],
+        'kegiatan-csr' => ['title' => 'Kegiatan CSR', 'kicker' => 'KEBERLANJUTAN'],
+        'manajemen-risiko' => ['title' => 'Manajemen Risiko', 'kicker' => 'TATA KELOLA PERUSAHAAN'],
+        'penghargaan' => ['title' => 'Penghargaan', 'kicker' => 'TENTANG BESUKI'],
+        'sejarah-besuki' => ['title' => 'Sejarah Besuki', 'kicker' => 'TENTANG BESUKI'],
+        'sekilas-keberlanjutan' => ['title' => 'Sekilas Keberlanjutan', 'kicker' => 'KEBERLANJUTAN'],
+        'struktur-organisasi-id' => ['title' => 'Struktur Organisasi', 'kicker' => 'TENTANG BESUKI'],
+        'struktur-perusahaan-id' => ['title' => 'Struktur Perusahaan', 'kicker' => 'TENTANG BESUKI'],
+        'struktur-tata-kelola-id' => ['title' => 'Struktur Tata Kelola', 'kicker' => 'TATA KELOLA PERUSAHAAN'],
+    ],
+
     // Keunggulan. Ubah teks setelah klaim (izin edar, sertifikasi) dikonfirmasi.
     'advantages' => [
         ['title' => 'Berakar di Dukuh Besuki', 'text' => 'Diproduksi di sentra pangan Kecamatan Ampel, Boyolali.'],
