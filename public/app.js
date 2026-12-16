@@ -26,7 +26,6 @@
     group.addEventListener('mouseleave', () => { if (wide.matches) setSub(group, false); });
     group.addEventListener('focusout', (e) => { if (wide.matches && !group.contains(e.relatedTarget)) setSub(group, false); });
     group.querySelector('button').addEventListener('click', (e) => {
-      // klik mouse di layar lebar: submenu sudah dibuka oleh hover, jangan ditutup
       setSub(group, wide.matches && e.detail > 0 ? true : !group.classList.contains('open'));
     });
   });
@@ -61,7 +60,7 @@
     timer = setTimeout(() => { toast.textContent = ''; }, 3200);
   }));
 
-  // slider
+  // slider hero
   const slides = document.querySelectorAll('.slide');
   if (slides.length) {
     const dots = document.querySelectorAll('.dots button');
@@ -95,27 +94,45 @@
     window.open('https://wa.me/' + form.dataset.whatsapp + '?text=' + encodeURIComponent('Halo Besuki, saya ingin bertanya tentang maklon.\n' + lines.join('\n')), '_blank', 'noopener');
   });
 
-  const onScroll = () => {
-    header.classList.toggle('scrolled', window.scrollY > 10);
+  // scroll progress, header state & subtle hero parallax
+  const heroBox = document.querySelector('.hero-slider');
+  let ticking = false;
+  const updateScroll = () => {
+    const y = window.scrollY;
+    header.classList.toggle('scrolled', y > 10);
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    document.documentElement.style.setProperty('--scroll-p', max > 0 ? Math.min(1, window.scrollY / max) : 0);
+    document.documentElement.style.setProperty('--scroll-p', max > 0 ? Math.min(1, y / max) : 0);
+    if (!still && heroBox && y < 800) {
+      document.documentElement.style.setProperty('--hero-py', (y * 0.14).toFixed(1) + 'px');
+    }
+    ticking = false;
   };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(updateScroll);
+  }, { passive: true });
+  updateScroll();
 
-  // reveal saat scroll
-  const reveals = document.querySelectorAll('[data-reveal]');
-  if (reveals.length && !still && 'IntersectionObserver' in window) {
+  // staggered reveal saat scroll
+  document.querySelectorAll('[data-reveal-group]').forEach((group) => {
+    [...group.children].forEach((child, idx) => {
+      child.style.setProperty('--reveal-delay', `${Math.min(idx, 6) * 75}ms`);
+    });
+  });
+
+  const revealTargets = document.querySelectorAll('[data-reveal], [data-reveal-group]');
+  if (revealTargets.length && !still && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('is-visible');
         io.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    reveals.forEach((el) => io.observe(el));
+    }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+    revealTargets.forEach((el) => io.observe(el));
   } else {
-    reveals.forEach((el) => el.classList.add('is-visible'));
+    revealTargets.forEach((el) => el.classList.add('is-visible'));
   }
 
   // tab proses produksi interaktif

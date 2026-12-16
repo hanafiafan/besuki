@@ -32,7 +32,7 @@
 </div>
 
 <div class="hero-strip">
-    <div class="wrap strip-grid">
+    <div class="wrap strip-grid" data-reveal-group>
         <div>
             <strong>Sentra Pangan Boyolali</strong>
             <span>Dukuh Besuki, Kec. Ampel, Jawa Tengah</span>
@@ -62,8 +62,13 @@
         </div>
         <div class="about-media" data-reveal>
             <figure class="about-frame">
-                <img src="{{ asset('assets/besuki/foto/serat.jpg') }}" alt="Serat abon sapi Besuki (ilustrasi)" width="800" height="600" loading="lazy">
-                <figcaption>Tekstur serat panjang hasil pengolahan terkontrol di Dukuh Besuki, Boyolali.</figcaption>
+                <div class="frame-img">
+                    <img src="{{ asset('assets/besuki/foto/serat.jpg') }}" alt="Serat abon sapi Besuki (ilustrasi)" width="800" height="600" loading="lazy">
+                </div>
+                <figcaption>
+                    <strong>Dukuh Besuki, Boyolali</strong>
+                    <span>Tekstur serat panjang hasil pengolahan terkontrol dan higienis.</span>
+                </figcaption>
             </figure>
         </div>
     </div>
