@@ -9,7 +9,7 @@
 
 <section class="section">
     <div class="wrap split">
-        <img src="{{ asset('assets/besuki/placeholder/maklon.jpg') }}" alt="Produksi maklon (foto placeholder)" width="800" height="640">
+        <img src="{{ asset('assets/besuki/foto/maklon.jpg') }}" alt="Pengisian kemasan (ilustrasi)" width="800" height="640">
         <div>
             <h2 class="title">Apa itu maklon</h2>
             <p>Maklon berarti Besuki memproduksi abon, dendeng, atau pangan olahan untuk dijual dengan merek mitra.</p>
@@ -41,7 +41,7 @@
         <div class="cards">
             @foreach (config('besuki.maklon_packaging') as $name)
                 <div class="card">
-                    <img src="{{ asset('assets/besuki/placeholder/product.jpg') }}" alt="" width="370" height="370" loading="lazy">
+                    <img src="{{ asset('assets/besuki/foto/kemasan-' . $loop->iteration . '.jpg') }}" alt="" width="370" height="370" loading="lazy">
                     <div><h3>{{ $name }}</h3></div>
                 </div>
             @endforeach

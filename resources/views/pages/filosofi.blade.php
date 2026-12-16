@@ -8,7 +8,7 @@
 <x-hero title="Semangat Pendiri" lead="Sukses itu lahir dari kejujuran, keuletan dan ketekunan yang diiringi doa" />
 
 <section class="wrap lift vision">
-    <img src="{{ asset('assets/besuki/besuki-teamwork.jpg') }}" alt="Tim Besuki (foto placeholder)" width="1370" height="440">
+    <img src="{{ asset('assets/besuki/foto/proses.jpg') }}" alt="Proses menyuwir daging (ilustrasi)" width="1370" height="440">
     <div>
         <h2>Visi</h2>
         <p>Menjadi produsen pangan olahan dan mitra maklon terpercaya di Indonesia dengan pertumbuhan berkelanjutan melalui kualitas, kehalalan, dan inovasi.</p>

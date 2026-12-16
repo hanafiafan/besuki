@@ -24,7 +24,7 @@
         <div class="latest">
             @foreach (array_slice(config('besuki.news'), 0, 3) as $news)
                 <article>
-                    <img src="{{ asset('assets/besuki/placeholder/news-thumb.jpg') }}" alt="" width="370" height="370" loading="lazy">
+                    <img src="{{ asset('assets/besuki/foto/berita.jpg') }}" alt="" width="370" height="370" loading="lazy">
                     <div>
                         <p>{{ $news['date'] }} | {{ $news['category'] }}</p>
                         <h3><a href="{{ url('/berita/' . $news['id']) }}">{{ $news['title'] }}</a></h3>
@@ -42,7 +42,7 @@
         <div class="cards cards-4">
             @foreach (range(1, 4) as $n)
                 <div class="card">
-                    <img src="{{ asset('assets/besuki/placeholder/medsos.jpg') }}" alt="" width="420" height="165" loading="lazy">
+                    <img src="{{ asset('assets/besuki/foto/medsos.jpg') }}" alt="" width="420" height="165" loading="lazy">
                     <div>
                         <h3>Judul Postingan Placeholder {{ $n }}</h3>
                         <p>Teks placeholder untuk ringkasan postingan media sosial.</p>

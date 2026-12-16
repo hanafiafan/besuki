@@ -23,7 +23,7 @@ return [
         'Waktu produksi' => 'Placeholder. Isi perkiraan lama produksi.',
         'Sampel' => 'Placeholder. Isi biaya dan lama pembuatan sampel.',
     ],
-    'maklon_packaging' => ['Contoh kemasan 1', 'Contoh kemasan 2', 'Contoh kemasan 3'],
+    'maklon_packaging' => ['Pouch', 'Toples', 'Sachet'],
 
     // Halaman yang belum punya isi. Buat resources/views/pages/{slug}.blade.php lalu hapus barisnya di sini.
     'empty_pages' => [

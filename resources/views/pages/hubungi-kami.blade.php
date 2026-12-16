@@ -39,7 +39,7 @@
         </div>
     </div>
     <div class="wrap">
-        <img class="map" src="{{ asset('assets/besuki/besuki-factory.jpg') }}" alt="Pabrik Besuki di Boyolali (foto placeholder)" width="716" height="846" loading="lazy">
+        <img class="map" src="{{ asset('assets/besuki/foto/bahan.jpg') }}" alt="Abon sapi di mangkuk (ilustrasi)" width="716" height="846" loading="lazy">
     </div>
 </section>
 @endsection

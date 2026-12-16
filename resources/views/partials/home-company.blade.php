@@ -9,7 +9,7 @@
 
 <section class="section">
     <div class="wrap split">
-        <img src="{{ asset('assets/besuki/placeholder/fasilitas.jpg') }}" alt="Fasilitas produksi (foto placeholder)" width="800" height="560" loading="lazy">
+        <img src="{{ asset('assets/besuki/foto/dapur.jpg') }}" alt="Dapur produksi (ilustrasi)" width="800" height="560" loading="lazy">
         <div>
             <h2 class="title">Fasilitas produksi</h2>
             <p>Placeholder. Jelaskan dapur produksi, kapasitas, dan standar kebersihan dengan data asli.</p>
@@ -19,7 +19,7 @@
 
 <section class="section">
     <div class="wrap split split-reverse">
-        <img src="{{ asset('assets/besuki/placeholder/distribusi.jpg') }}" alt="Peta distribusi (placeholder)" width="800" height="560" loading="lazy">
+        <img src="{{ asset('assets/besuki/foto/pengiriman.jpg') }}" alt="Kardus siap kirim (ilustrasi)" width="800" height="560" loading="lazy">
         <div>
             <h2 class="title">Distribusi</h2>
             <p>Placeholder. Cantumkan wilayah distribusi ritel dan kanal digital yang sudah berjalan.</p>

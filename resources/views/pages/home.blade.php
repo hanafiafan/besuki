@@ -9,9 +9,9 @@
     <section class="home-slider" aria-label="Sorotan">
         @foreach (config('besuki.slides') as $n)
             <picture class="slide{{ $loop->first ? ' on' : '' }}" @unless ($loop->first) aria-hidden="true" @endunless>
-                <source media="(max-width: 575px)" srcset="{{ asset("assets/besuki/placeholder/slide-$n-small.jpg") }}" width="375" height="375">
-                <source media="(max-width: 991px)" srcset="{{ asset("assets/besuki/placeholder/slide-$n-medium.jpg") }}" width="830" height="782">
-                <img src="{{ asset("assets/besuki/placeholder/slide-$n-large.jpg") }}" alt="Hero banner {{ $n }} (placeholder)" width="1920" height="730" @unless ($loop->first) loading="lazy" @endunless>
+                <source media="(max-width: 575px)" srcset="{{ asset("assets/besuki/foto/slide-$n-small.jpg") }}" width="375" height="375">
+                <source media="(max-width: 991px)" srcset="{{ asset("assets/besuki/foto/slide-$n-medium.jpg") }}" width="830" height="782">
+                <img src="{{ asset("assets/besuki/foto/slide-$n-large.jpg") }}" alt="" width="1920" height="730" @unless ($loop->first) loading="lazy" @endunless>
             </picture>
         @endforeach
         <div class="dots">

@@ -26,6 +26,6 @@
             </div>
         </div>
         <p class="tagline">Leading in quality</p>
-        <p class="copyright">© 2026 CV Besuki Jaya Hanuris Sejahtera. Hak cipta dilindungi.</p>
+        <p class="copyright">© 2026 CV Besuki Jaya Hanuris Sejahtera. Hak cipta dilindungi. Foto di situs ini adalah ilustrasi.</p>
     </div>
 </footer>

@@ -10,7 +10,7 @@
 <x-hero :title="$brand['name']" :lead="$brand['tagline']" />
 
 <div class="wrap lift">
-    <img class="banner" src="{{ asset('assets/besuki/placeholder/brand-banner.jpg') }}" alt="" width="1370" height="440">
+    <img class="banner" src="{{ asset('assets/besuki/foto/merek.jpg') }}" alt="" width="1370" height="440">
 </div>
 
 <section class="section">
@@ -25,7 +25,7 @@
     <div class="wrap cards">
         @foreach ($brand['products'] as $product)
             <div class="card">
-                <img src="{{ asset('assets/besuki/placeholder/product.jpg') }}" alt="" width="370" height="370" loading="lazy">
+                <img src="{{ asset('assets/besuki/foto/produk-' . (($loop->index % 3) + 1) . '.jpg') }}" alt="" width="370" height="370" loading="lazy">
                 <div>
                     <h2>{{ $product['name'] }}</h2>
                     <dl>

@@ -13,7 +13,7 @@
     <div class="wrap cards">
         @foreach (config('besuki.news') as $news)
             <article class="card news-card">
-                <img src="{{ asset('assets/besuki/placeholder/news-thumb.jpg') }}" alt="" width="370" height="370" loading="lazy">
+                <img src="{{ asset('assets/besuki/foto/berita.jpg') }}" alt="" width="370" height="370" loading="lazy">
                 <div>
                     <p class="meta">{{ $news['date'] }} | {{ $news['category'] }}</p>
                     <h2><a href="{{ url('/berita/' . $news['id']) }}">{{ $news['title'] }}</a></h2>
