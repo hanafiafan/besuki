@@ -1,7 +1,7 @@
 <?php
 
 /*
- * Data placeholder untuk merek, artikel.
+ * Data placeholder untuk merek, artikel, dan slider.
  * Semua teks di sini hanya contoh. Ganti dengan konten asli Besuki.
  */
 
@@ -15,6 +15,7 @@ return [
     // Nomor WhatsApp format internasional tanpa tanda, mis. 62812xxxx. Kosong = tombol mengarah ke halaman kontak.
     'whatsapp' => preg_replace('/\D/', '', (string) env('BESUKI_WHATSAPP')),
 
+    'slides' => [1, 2, 3],
 
     // Syarat maklon dan contoh kemasan. Ganti dengan data asli.
     'maklon_terms' => [

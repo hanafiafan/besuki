@@ -20,6 +20,9 @@ Route::get('/sitemap.xml', function () {
         ->header('Content-Type', 'application/xml');
 })->name('sitemap');
 
+// Konsep desain beranda untuk dibandingkan; hapus setelah diputuskan.
+Route::view('/konsep', 'konsep');
+
 // Halaman merek dan artikel placeholder (data di config/besuki.php)
 Route::get('/merek/{id}', function (int $id) {
     $brand = collect(config('besuki.brands'))->firstWhere('id', $id);

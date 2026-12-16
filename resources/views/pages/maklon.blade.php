@@ -5,7 +5,7 @@
 @section('keywords', 'besuki, maklon abon, maklon dendeng, maklon pangan boyolali')
 
 @section('content')
-<x-hero title="Maklon" lead="Produksi pangan olahan dengan merek Anda" photo="pengiriman.jpg" />
+<x-hero title="Maklon" lead="Produksi pangan olahan dengan merek Anda" />
 
 <section class="section">
     <div class="wrap split">

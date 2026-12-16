@@ -7,7 +7,7 @@
 @section('robots', 'noindex,follow')
 
 @section('content')
-<x-hero title="Merek Kami" photo="merek.jpg" />
+<x-hero title="Merek Kami" />
 
 <section class="section">
     <div class="wrap cards">

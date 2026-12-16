@@ -52,7 +52,7 @@
     @endphp
     <script type="application/ld+json">{!! json_encode($organization, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
 </head>
-<body class="@yield('body')">
+<body>
     <a class="skip" href="#konten">Lompat ke konten</a>
     @include('partials.header')
 
