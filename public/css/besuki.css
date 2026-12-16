@@ -57,7 +57,7 @@ header.scrolled{box-shadow:0 6px 24px rgba(0,31,91,.12)}
 .menu,.menu ul{margin:0;padding:0;list-style:none}
 .menu{display:flex;gap:24px}
 .menu>li{position:relative}
-.menu>li>button{min-height:var(--header);padding:0;border:0;background:none;color:var(--navy);font-size:13px;font-weight:600}
+.menu>li>button{min-height:var(--header);padding:0;border:0;background:none;color:var(--navy);font-size:14px;font-weight:600}
 .menu>li>button::after{content:"";position:absolute;left:0;right:0;bottom:20px;height:2px;background:var(--copper);scale:0 1}
 .menu>li:hover>button::after,.menu>li.current>button::after,.menu>li.open>button::after{scale:1 1}
 .menu ul{display:none;position:absolute;right:0;top:100%;min-width:250px;padding:8px;border-radius:12px;background:#fff;box-shadow:0 14px 32px rgba(0,31,91,.16)}
@@ -108,10 +108,9 @@ header.scrolled{box-shadow:0 6px 24px rgba(0,31,91,.12)}
 }
 
 /* hero halaman dalam */
-.hero{padding:40px 20px 96px;background:linear-gradient(160deg,var(--navy),var(--navy-dark));color:#fff;text-align:center;overflow:hidden}
-.hero h1{margin:0 0 8px;color:#fff;font-family:'Kaushan Script',cursive;font-weight:400;font-size:clamp(34px,4.5vw,56px)}
-.hero p{margin:0}
-.hero .kicker{color:var(--copper-light);font-weight:700;font-size:13px}
+.hero{padding:56px 0 96px;background:linear-gradient(160deg,var(--navy),var(--navy-dark));color:#fff}
+.hero h1{margin:0 0 8px;color:#fff;font-weight:800;font-size:clamp(30px,4vw,48px)}
+.hero p{max-width:60ch;margin:0;color:var(--sky);font-size:17px}
 .lift{position:relative;margin-top:-56px}
 
 /* tentang */
@@ -127,23 +126,19 @@ header.scrolled{box-shadow:0 6px 24px rgba(0,31,91,.12)}
 .adv-item:first-child{grid-row:span 2;display:flex;flex-direction:column;justify-content:flex-end;min-height:320px;background:var(--navy) url(../assets/besuki/besuki-decor-abon.png) no-repeat right -20px top -20px/220px;border-color:var(--navy);color:var(--sky)}
 .adv-item:first-child h3{color:#fff;font-size:28px}
 
-/* merek berjalan */
-.brands{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:center}
-.marquee-view{overflow:hidden}
-.marquee-track{display:flex;width:max-content}
-.marquee ul{display:flex;margin:0;padding:0;list-style:none}
-.marquee li{padding:14px 18px}
-.marquee li a{display:block}
-.marquee img{width:140px}
-.marquee-pause{display:block;margin-left:auto;min-height:44px;padding:0 12px;border:0;background:none;color:var(--navy);font-size:13px;font-weight:600;text-decoration:underline}
+/* merek */
+.brands{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:center}
+.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin:0;padding:0;list-style:none}
+.logos a{display:block;padding:6px;border-radius:10px}
+.logos a:hover{background:var(--tint)}
+.logos img{width:100%}
 
 /* maklon */
 .section.maklon{background:var(--navy);color:var(--sky)}
 .maklon .title,.maklon h3{color:#fff}
 .maklon .script{color:var(--copper-light)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:32px 0;padding:0;list-style:none;counter-reset:step;position:relative;--p:1}
-.steps::after{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--copper-light);scale:var(--p) 1;transform-origin:left}
-.steps li{counter-increment:step;padding-top:16px;border-top:2px solid var(--mid)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:32px 0;padding:0;list-style:none;counter-reset:step}
+.steps li{counter-increment:step;padding-top:16px;border-top:2px solid var(--copper-light)}
 .steps li::before{content:counter(step);display:block;margin-bottom:12px;color:var(--copper-light);font-size:40px;font-weight:800;line-height:1}
 .steps h3{font-size:19px}
 
@@ -223,6 +218,7 @@ footer{padding:40px 0 0;background:var(--navy-dark);color:var(--sky);font-size:1
 .copyright{padding:18px 0;border-top:1px solid var(--mid);text-align:center;font-size:12px}
 
 @media (max-width:991px){
+  .logos{grid-template-columns:repeat(3,1fr)}
   .brands,.split,.vision,.values,.contact,.brand-about,.adv,.latest{grid-template-columns:minmax(0,1fr)}
   .split{gap:24px}
   .split-reverse img{order:0}
@@ -238,36 +234,36 @@ footer{padding:40px 0 0;background:var(--navy-dark);color:var(--sky);font-size:1
   .title{font-size:26px}
   .about h2{font-size:30px}
   .steps,.cards-4,.foot{grid-template-columns:1fr}
-  .steps{padding-left:22px}
-  .steps li{border-top:0;padding-top:0}
-  .steps::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--mid)}
-  .steps::after{width:3px;height:100%;scale:1 var(--p);transform-origin:top}
+  .logos{grid-template-columns:repeat(2,1fr)}
   .latest article:first-child img{height:220px}
   .fab{right:12px;bottom:12px;padding:9px 18px;font-size:14px}
   footer{padding-bottom:72px}
 }
 
-/* gerak: hanya jika pengguna tidak meminta pengurangan gerak */
+/* produk, syarat maklon, formulir */
+.card dl{margin:0 0 14px;font-size:14px}
+.card dt{font-weight:600;color:var(--navy)}
+.card dd{margin:0 0 8px;color:var(--muted)}
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:0 0 48px}
+.terms div{padding-top:16px;border-top:2px solid var(--copper)}
+.terms dt{font-weight:700;font-size:17px;color:var(--navy)}
+.terms dd{margin:6px 0 0;color:var(--muted)}
+@media (max-width:991px){.terms{grid-template-columns:minmax(0,1fr)}}
+.inquiry{max-width:640px}
+.inquiry label{display:block;margin-bottom:4px;font-weight:600}
+.inquiry input,.inquiry select,.inquiry textarea{width:100%;min-height:44px;margin-bottom:16px;padding:8px 12px;border:1px solid #7b869c;border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+.inquiry :is(input,select,textarea):focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+
+/* gerak sendiri hanya di hero beranda; selain itu hanya sebagai respons */
 @media (prefers-reduced-motion:no-preference){
-  header,.slide,.pill,.card,.latest img,.menu>li>button::after{transition:.25s}
+  header,.pill,.card,.latest img,.menu>li>button::after{transition:.25s}
   .slide{transition:opacity .6s,visibility .6s}
   .slide.on img{animation:zoom 6s ease-out both}
-  .hero>*,.hero-copy>*{animation:rise .6s ease-out both}
-  .hero>:nth-child(2),.hero-copy>:nth-child(2){animation-delay:.12s}
-  .hero>:nth-child(n+3),.hero-copy>:nth-child(n+3){animation-delay:.24s}
+  .hero-copy>*{animation:rise .6s ease-out both}
+  .hero-copy>:nth-child(2){animation-delay:.12s}
+  .hero-copy>:nth-child(n+3){animation-delay:.24s}
   a.card:hover,.news-card:hover{translate:0 -4px;box-shadow:0 12px 24px rgba(0,31,91,.12)}
   .latest article:hover img{scale:1.05}
-  .marquee-view{mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-  .marquee-track{animation:scroll 32s linear infinite}
-  .marquee:hover .marquee-track,.marquee-view:focus-within .marquee-track,.marquee.paused .marquee-track{animation-play-state:paused}
-  .rv{opacity:0;translate:0 28px;transition:opacity .6s,translate .6s}
-  .rv.in{opacity:1;translate:none}
-}
-@media (prefers-reduced-motion:reduce){
-  .marquee-track{width:auto}
-  .marquee ul{flex-wrap:wrap;justify-content:center}
-  .marquee .marquee-copy,.marquee-pause{display:none}
 }
 @keyframes zoom{from{scale:1.08}}
 @keyframes rise{from{opacity:0;translate:0 20px}}
-@keyframes scroll{to{translate:-50% 0}}

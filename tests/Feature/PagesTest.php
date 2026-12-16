@@ -107,4 +107,16 @@ class PagesTest extends TestCase
     {
         $this->get('/tidak-ada')->assertNotFound()->assertSee('Halaman tidak ditemukan');
     }
+
+    public function test_order_buttons_and_maklon_form_follow_whatsapp_setting(): void
+    {
+        config(['besuki.whatsapp' => '']);
+        $this->get('/merek/1')->assertSee('Komposisi')->assertDontSee('wa.me', false);
+        $this->get('/maklon')->assertSee('Syarat kerja sama')->assertDontSee('<form', false);
+
+        config(['besuki.whatsapp' => '6200000000000']);
+        $this->get('/merek/1')->assertSee('https://wa.me/6200000000000?text=Halo', false);
+        $this->get('/maklon')->assertSee('data-whatsapp="6200000000000"', false);
+        $this->get('/hubungi-kami')->assertSee('Chat WhatsApp')->assertDontSee('data-inactive', false);
+    }
 }

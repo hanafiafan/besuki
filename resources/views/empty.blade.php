@@ -5,7 +5,7 @@
 @section('robots', 'noindex,follow')
 
 @section('content')
-<x-hero :kicker="$kicker" :title="$title" />
+<x-hero :title="$title" />
 <div class="empty wrap">
     <h2>Halaman ini sedang disusun</h2>
     <p>Isinya belum tersedia. Untuk pertanyaan tentang topik ini, hubungi tim Besuki.</p>

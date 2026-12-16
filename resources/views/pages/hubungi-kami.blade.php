@@ -5,7 +5,7 @@
 @section('keywords', 'besuki, cv besuki jaya hanuris sejahtera, bjhs, abon besuki, dendeng, maklon pangan')
 
 @section('content')
-<x-hero kicker="INFO" title="Hubungi Kami" />
+<x-hero title="Hubungi Kami" />
 
 <section class="section">
     <div class="wrap contact">
@@ -17,17 +17,25 @@
                 Kecamatan Ampel,<br>
                 Kabupaten Boyolali,<br>
                 Jawa Tengah 57352</p>
-            <p>Layanan Pelanggan &amp; Kemitraan Maklon<br>Hubungi kami melalui formulir di samping.</p>
+            <p>Layanan Pelanggan &amp; Kemitraan Maklon<br>Pilih layanan yang sesuai.</p>
         </div>
         <div class="contact-card">
             <h2>Layanan Konsumen</h2>
-            <p>Silakan klik tombol Formulir di bawah.</p>
-            <button type="button" class="pill" data-inactive>Formulir</button>
+            <p>{{ config('besuki.whatsapp') ? 'Hubungi kami lewat WhatsApp.' : 'Silakan klik tombol Formulir di bawah.' }}</p>
+            @if (config('besuki.whatsapp'))
+                <x-order message="Halo Besuki, saya ingin bertanya tentang produk." label="Chat WhatsApp" />
+            @else
+                <button type="button" class="pill" data-inactive>Formulir</button>
+            @endif
         </div>
         <div class="contact-card">
             <h2>Hubungan Bisnis</h2>
-            <p>Silakan klik tombol Formulir di bawah.</p>
-            <button type="button" class="pill" data-inactive>Formulir</button>
+            <p>{{ config('besuki.whatsapp') ? 'Hubungi kami lewat WhatsApp.' : 'Silakan klik tombol Formulir di bawah.' }}</p>
+            @if (config('besuki.whatsapp'))
+                <x-order message="Halo Besuki, saya ingin membahas kerja sama bisnis." label="Chat WhatsApp" />
+            @else
+                <button type="button" class="pill" data-inactive>Formulir</button>
+            @endif
         </div>
     </div>
     <div class="wrap">

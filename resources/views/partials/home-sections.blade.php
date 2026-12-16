@@ -4,24 +4,15 @@
             <h2 class="title">Merek Kami</h2>
             <a class="more" href="{{ url('/produk') }}">Lihat Semua</a>
         </div>
-        <div class="marquee">
-            <div class="marquee-view">
-                <div class="marquee-track">
-                    @foreach ([false, true] as $copy)
-                        <ul @if ($copy) aria-hidden="true" class="marquee-copy" @endif>
-                            @foreach (config('besuki.brands') as $brand)
-                                <li>
-                                    <a href="{{ url('/merek/' . $brand['id']) }}" @if ($copy) tabindex="-1" @endif>
-                                        <img src="{{ asset('assets/besuki/placeholder/brand-' . $brand['id'] . '.png') }}" alt="{{ $brand['name'] }}" width="250" height="118">
-                                    </a>
-                                </li>
-                            @endforeach
-                        </ul>
-                    @endforeach
-                </div>
-            </div>
-            <button type="button" class="marquee-pause" aria-pressed="false">Jeda gerakan</button>
-        </div>
+        <ul class="logos">
+            @foreach (config('besuki.brands') as $brand)
+                <li>
+                    <a href="{{ url('/merek/' . $brand['id']) }}">
+                        <img src="{{ asset('assets/besuki/placeholder/brand-' . $brand['id'] . '.png') }}" alt="{{ $brand['name'] }}" width="250" height="118" loading="lazy">
+                    </a>
+                </li>
+            @endforeach
+        </ul>
     </div>
 </section>
 

@@ -7,7 +7,7 @@
 @section('robots', 'noindex,follow')
 
 @section('content')
-<x-hero kicker="MEREK" :title="$brand['name']" :lead="$brand['tagline']" />
+<x-hero :title="$brand['name']" :lead="$brand['tagline']" />
 
 <div class="wrap lift">
     <img class="banner" src="{{ asset('assets/besuki/placeholder/brand-banner.jpg') }}" alt="" width="1370" height="440">
@@ -26,7 +26,16 @@
         @foreach ($brand['products'] as $product)
             <div class="card">
                 <img src="{{ asset('assets/besuki/placeholder/product.jpg') }}" alt="" width="370" height="370" loading="lazy">
-                <div><h2>{{ $product }}</h2></div>
+                <div>
+                    <h2>{{ $product['name'] }}</h2>
+                    <dl>
+                        <dt>Komposisi</dt>
+                        <dd>{{ $product['composition'] }}</dd>
+                        <dt>Ukuran kemasan</dt>
+                        <dd>{{ $product['sizes'] }}</dd>
+                    </dl>
+                    <x-order :message="'Halo Besuki, saya ingin memesan ' . $product['name'] . '.'" />
+                </div>
             </div>
         @endforeach
     </div>

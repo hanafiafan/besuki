@@ -7,7 +7,7 @@
         <nav aria-label="Menu utama">
         <ul class="menu" id="menu-utama">
             <li class="dropdown">
-                <button type="button" aria-expanded="false" aria-controls="sub-1">TENTANG BESUKI</button>
+                <button type="button" aria-expanded="false" aria-controls="sub-1">Tentang Besuki</button>
                 <ul id="sub-1">
                     <li><a href="{{ url('/filosofi') }}">Filosofi</a></li>
                     <li><a href="{{ url('/sejarah-besuki') }}">Sejarah Besuki</a></li>
@@ -20,14 +20,14 @@
                 </ul>
             </li>
             <li class="dropdown">
-                <button type="button" aria-expanded="false" aria-controls="sub-2">TATA KELOLA PERUSAHAAN</button>
+                <button type="button" aria-expanded="false" aria-controls="sub-2">Tata Kelola</button>
                 <ul id="sub-2">
                     <li><a href="{{ url('/struktur-tata-kelola-id') }}">Struktur Tata Kelola</a></li>
                     <li><a href="{{ url('/manajemen-risiko') }}">Manajemen Risiko</a></li>
                 </ul>
             </li>
             <li class="dropdown">
-                <button type="button" aria-expanded="false" aria-controls="sub-3">KEBERLANJUTAN</button>
+                <button type="button" aria-expanded="false" aria-controls="sub-3">Keberlanjutan</button>
                 <ul id="sub-3">
                     <li><a href="{{ url('/sekilas-keberlanjutan') }}">Sekilas Keberlanjutan</a></li>
                     <li><a href="{{ url('/kegiatan-csr') }}">Kegiatan CSR</a></li>
@@ -37,19 +37,19 @@
                 </ul>
             </li>
             <li class="dropdown">
-                <button type="button" aria-expanded="false" aria-controls="sub-4">BERITA DAN KEGIATAN</button>
+                <button type="button" aria-expanded="false" aria-controls="sub-4">Berita dan Kegiatan</button>
                 <ul id="sub-4">
                     <li><a href="{{ url('/informasi-berita-dan-kegiatan') }}">Informasi Berita dan Kegiatan</a></li>
                 </ul>
             </li>
             <li class="dropdown">
-                <button type="button" aria-expanded="false" aria-controls="sub-5">KARIR</button>
+                <button type="button" aria-expanded="false" aria-controls="sub-5">Karir</button>
                 <ul id="sub-5">
                     <li><a href="{{ url('/info-karir2') }}">Info Karir</a></li>
                 </ul>
             </li>
             <li class="dropdown">
-                <button type="button" aria-expanded="false" aria-controls="sub-6">INFO</button>
+                <button type="button" aria-expanded="false" aria-controls="sub-6">Info</button>
                 <ul id="sub-6">
                     <li><a href="{{ url('/hubungi-kami') }}">Hubungi Kami</a></li>
                 </ul>

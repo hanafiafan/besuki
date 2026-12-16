@@ -1,6 +1,6 @@
 <section class="section maklon">
     <div class="wrap">
-        <h2 class="title">Maklon <span class="script">bersama</span> Besuki</h2>
+        <h2 class="title">Maklon bersama Besuki</h2>
         <p>Produksi abon dan dendeng dengan merek Anda sendiri.</p>
         @include('partials.maklon-steps')
         <a class="pill pill-light" href="{{ url('/maklon') }}">Pelajari layanan maklon</a>

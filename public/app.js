@@ -87,39 +87,15 @@
     setPaused(still);
   }
 
-  document.querySelector('.marquee-pause')?.addEventListener('click', (event) => {
-    const button = event.currentTarget;
-    const paused = button.getAttribute('aria-pressed') !== 'true';
-    button.setAttribute('aria-pressed', paused);
-    button.textContent = paused ? 'Jalankan gerakan' : 'Jeda gerakan';
-    button.closest('.marquee').classList.toggle('paused', paused);
+  // formulir maklon: susun pesan lalu buka WhatsApp
+  document.querySelector('form[data-whatsapp]')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const lines = [...new FormData(form)].filter(([, value]) => value.trim()).map(([key, value]) => key + ': ' + value.trim());
+    window.open('https://wa.me/' + form.dataset.whatsapp + '?text=' + encodeURIComponent('Halo Besuki, saya ingin bertanya tentang maklon.\n' + lines.join('\n')), '_blank', 'noopener');
   });
 
-  const steps = document.querySelectorAll('.steps');
-  function onScroll() {
-    header.classList.toggle('scrolled', window.scrollY > 10);
-    if (still) return;
-    steps.forEach((el) => {
-      const p = (window.innerHeight * 0.85 - el.getBoundingClientRect().top) / (window.innerHeight * 0.45);
-      el.style.setProperty('--p', Math.min(1, Math.max(0, p)));
-    });
-  }
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 10);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-
-  if (still || !('IntersectionObserver' in window)) return;
-  const observer = new IntersectionObserver((entries) => {
-    entries.filter((entry) => entry.isIntersecting).forEach((entry, i) => {
-      const el = entry.target;
-      el.style.transitionDelay = i * 90 + 'ms';
-      el.classList.add('in');
-      observer.unobserve(el);
-      // lepas kelas agar hover tidak ikut tertunda
-      setTimeout(() => { el.classList.remove('rv', 'in'); el.style.transitionDelay = ''; }, 1000 + i * 90);
-    });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.about-content, .title, .adv-item, .steps li, .split > *, .latest article, .cta .wrap, .vision, .value, .card, .contact > div').forEach((el) => {
-    el.classList.add('rv');
-    observer.observe(el);
-  });
 })();

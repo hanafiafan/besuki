@@ -5,7 +5,7 @@
 @section('keywords', 'Filosofi Besuki, CV Besuki Jaya Hanuris Sejahtera, BJHS')
 
 @section('content')
-<x-hero kicker="TENTANG BESUKI" title="Semangat Pendiri" lead="Sukses itu lahir dari kejujuran, keuletan dan ketekunan yang diiringi doa" />
+<x-hero title="Semangat Pendiri" lead="Sukses itu lahir dari kejujuran, keuletan dan ketekunan yang diiringi doa" />
 
 <section class="wrap lift vision">
     <img src="{{ asset('assets/besuki/besuki-teamwork.jpg') }}" alt="Tim Besuki (foto placeholder)" width="1370" height="440">

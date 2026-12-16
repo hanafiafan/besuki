@@ -7,7 +7,7 @@
 @section('robots', 'noindex,follow')
 
 @section('content')
-<x-hero kicker="BERITA DAN KEGIATAN" title="Informasi Berita dan Kegiatan" />
+<x-hero title="Informasi Berita dan Kegiatan" />
 
 <section class="section">
     <div class="wrap cards">

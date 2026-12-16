@@ -12,23 +12,34 @@ $lorem = [
 ];
 
 return [
+    // Nomor WhatsApp format internasional tanpa tanda, mis. 62812xxxx. Kosong = tombol mengarah ke halaman kontak.
+    'whatsapp' => preg_replace('/\D/', '', (string) env('BESUKI_WHATSAPP')),
+
     'slides' => [1, 2, 3],
+
+    // Syarat maklon dan contoh kemasan. Ganti dengan data asli.
+    'maklon_terms' => [
+        'Jumlah pesanan minimum' => 'Placeholder. Isi jumlah minimum per produk.',
+        'Waktu produksi' => 'Placeholder. Isi perkiraan lama produksi.',
+        'Sampel' => 'Placeholder. Isi biaya dan lama pembuatan sampel.',
+    ],
+    'maklon_packaging' => ['Contoh kemasan 1', 'Contoh kemasan 2', 'Contoh kemasan 3'],
 
     // Halaman yang belum punya isi. Buat resources/views/pages/{slug}.blade.php lalu hapus barisnya di sini.
     'empty_pages' => [
-        'distribusi' => ['title' => 'Distribusi', 'kicker' => 'TENTANG BESUKI'],
-        'ikhtisar-csr' => ['title' => 'Ikhtisar', 'kicker' => 'KEBERLANJUTAN'],
-        'info-karir2' => ['title' => 'Info Karir', 'kicker' => 'KARIR'],
-        'kebijakan-csr' => ['title' => 'Kebijakan CSR', 'kicker' => 'KEBERLANJUTAN'],
-        'kebijakan-k3l' => ['title' => 'Kebijakan K3L', 'kicker' => 'KEBERLANJUTAN'],
-        'kegiatan-csr' => ['title' => 'Kegiatan CSR', 'kicker' => 'KEBERLANJUTAN'],
-        'manajemen-risiko' => ['title' => 'Manajemen Risiko', 'kicker' => 'TATA KELOLA PERUSAHAAN'],
-        'penghargaan' => ['title' => 'Penghargaan', 'kicker' => 'TENTANG BESUKI'],
-        'sejarah-besuki' => ['title' => 'Sejarah Besuki', 'kicker' => 'TENTANG BESUKI'],
-        'sekilas-keberlanjutan' => ['title' => 'Sekilas Keberlanjutan', 'kicker' => 'KEBERLANJUTAN'],
-        'struktur-organisasi-id' => ['title' => 'Struktur Organisasi', 'kicker' => 'TENTANG BESUKI'],
-        'struktur-perusahaan-id' => ['title' => 'Struktur Perusahaan', 'kicker' => 'TENTANG BESUKI'],
-        'struktur-tata-kelola-id' => ['title' => 'Struktur Tata Kelola', 'kicker' => 'TATA KELOLA PERUSAHAAN'],
+        'distribusi' => ['title' => 'Distribusi'],
+        'ikhtisar-csr' => ['title' => 'Ikhtisar'],
+        'info-karir2' => ['title' => 'Info Karir'],
+        'kebijakan-csr' => ['title' => 'Kebijakan CSR'],
+        'kebijakan-k3l' => ['title' => 'Kebijakan K3L'],
+        'kegiatan-csr' => ['title' => 'Kegiatan CSR'],
+        'manajemen-risiko' => ['title' => 'Manajemen Risiko'],
+        'penghargaan' => ['title' => 'Penghargaan'],
+        'sejarah-besuki' => ['title' => 'Sejarah Besuki'],
+        'sekilas-keberlanjutan' => ['title' => 'Sekilas Keberlanjutan'],
+        'struktur-organisasi-id' => ['title' => 'Struktur Organisasi'],
+        'struktur-perusahaan-id' => ['title' => 'Struktur Perusahaan'],
+        'struktur-tata-kelola-id' => ['title' => 'Struktur Tata Kelola'],
     ],
 
     // Keunggulan. Ubah teks setelah klaim (izin edar, sertifikasi) dikonfirmasi.
@@ -54,7 +65,11 @@ return [
             "Teks placeholder tentang Merek $n. Isi bagian ini dengan sejarah, positioning, dan keunggulan merek.",
             'Teks placeholder kedua. Jelaskan komitmen merek, segmen konsumen, dan kanal distribusinya.',
         ],
-        'products' => collect(range(1, 4))->map(fn ($p) => "Produk Placeholder $n.$p")->all(),
+        'products' => collect(range(1, 4))->map(fn ($p) => [
+            'name' => "Produk Placeholder $n.$p",
+            'composition' => 'Placeholder. Isi daftar bahan.',
+            'sizes' => 'Placeholder. Isi berat bersih.',
+        ])->all(),
     ])->all(),
 
     'news' => collect(range(1, 6))->map(fn ($n) => [
