@@ -1,10 +1,9 @@
 (function () {
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wide = window.matchMedia('(min-width: 1200px)');
   const header = document.querySelector('header');
   const menu = document.querySelector('.menu');
   const toggle = document.querySelector('.menu-mob');
-  const groups = [...menu.children];
+  const groups = [...menu.querySelectorAll('.dropdown')];
 
   function setSub(group, open) {
     group.classList.toggle('open', open);
@@ -60,32 +59,6 @@
     clearTimeout(timer);
     timer = setTimeout(() => { toast.textContent = ''; }, 3200);
   }));
-
-  // slider
-  const slides = document.querySelectorAll('.slide');
-  if (slides.length) {
-    const dots = document.querySelectorAll('.dots button');
-    const pause = document.querySelector('.slide-pause');
-    let current = 0;
-    let auto;
-    const show = (n) => {
-      current = (n + slides.length) % slides.length;
-      slides.forEach((slide, i) => {
-        slide.classList.toggle('on', i === current);
-        slide.setAttribute('aria-hidden', i !== current);
-      });
-      dots.forEach((dot, i) => (i === current ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current')));
-    };
-    const setPaused = (paused) => {
-      clearInterval(auto);
-      if (!paused) auto = setInterval(() => show(current + 1), 5000);
-      pause.setAttribute('aria-pressed', paused);
-      pause.textContent = paused ? 'Putar slide' : 'Jeda slide';
-    };
-    dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); setPaused(true); }));
-    pause.addEventListener('click', () => setPaused(pause.getAttribute('aria-pressed') !== 'true'));
-    setPaused(still);
-  }
 
   // formulir maklon: susun pesan lalu buka WhatsApp
   document.querySelector('form[data-whatsapp]')?.addEventListener('submit', (event) => {

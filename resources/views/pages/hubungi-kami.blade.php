@@ -5,7 +5,7 @@
 @section('keywords', 'besuki, cv besuki jaya hanuris sejahtera, bjhs, abon besuki, dendeng, maklon pangan')
 
 @section('content')
-<x-hero title="Hubungi Kami" />
+<x-hero title="Hubungi Kami" photo="dapur.jpg" />
 
 <section class="section">
     <div class="wrap contact">

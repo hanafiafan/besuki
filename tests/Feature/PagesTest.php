@@ -73,15 +73,15 @@ class PagesTest extends TestCase
         $this->get('/berita/1')->assertOk()->assertSee('Judul Artikel Placeholder 1');
         $this->get('/produk')->assertOk()->assertSee('Merek 6');
         $this->get('/informasi-berita-dan-kegiatan')->assertOk()->assertSee('Judul Artikel Placeholder 6');
-        $this->get('/')->assertOk()->assertSee('home-slider', false)->assertSee('Update Terkini');
+        $this->get('/')->assertOk()->assertSee('lead-hero', false)->assertDontSee('Placeholder');
         $this->get('/merek/99')->assertNotFound();
         $this->get('/berita/99')->assertNotFound();
     }
 
-    public function test_maklon_page_and_home_company_sections(): void
+    public function test_maklon_page_and_home_sections(): void
     {
         $this->get('/maklon')->assertOk()->assertSee('Alur kerja sama')->assertSee('Pengiriman');
-        $this->get('/')->assertOk()->assertSeeInOrder(['Mengapa Besuki', 'Merek Kami', 'Fasilitas produksi', 'Distribusi', 'Update Terkini', 'Ada rencana produk'])->assertSee('/maklon', false);
+        $this->get('/')->assertOk()->assertSeeInOrder(['Abon sapi', 'Dari daging jadi abon', 'Resep kami, merek Anda.'])->assertSee('/maklon', false);
     }
 
     public function test_seo_sitemap_structured_data_and_noindex(): void

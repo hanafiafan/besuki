@@ -6,13 +6,13 @@
         </a>
         <nav aria-label="Menu utama">
         <ul class="menu" id="menu-utama">
+            <li><a href="{{ url('/produk') }}">Produk</a></li>
+            <li><a href="{{ url('/maklon') }}">Maklon</a></li>
             <li class="dropdown">
                 <button type="button" aria-expanded="false" aria-controls="sub-1">Tentang Besuki</button>
                 <ul id="sub-1">
                     <li><a href="{{ url('/filosofi') }}">Filosofi</a></li>
                     <li><a href="{{ url('/sejarah-besuki') }}">Sejarah Besuki</a></li>
-                    <li><a href="{{ url('/produk') }}">Produk</a></li>
-                    <li><a href="{{ url('/maklon') }}">Maklon</a></li>
                     <li><a href="{{ url('/distribusi') }}">Distribusi</a></li>
                     <li><a href="{{ url('/penghargaan') }}">Penghargaan</a></li>
                     <li><a href="{{ url('/struktur-perusahaan-id') }}">Struktur Perusahaan</a></li>

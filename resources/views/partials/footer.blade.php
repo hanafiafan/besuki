@@ -1,4 +1,7 @@
 <footer>
+    <div class="wrap">
+        <p class="word" aria-hidden="true">Besuki</p>
+    </div>
     <div class="wrap foot">
         <a class="foot-logo" href="{{ url('/') }}">
             <img src="{{ asset('assets/logo/01-utama-navy.svg') }}" alt="CV Besuki Jaya Hanuris Sejahtera" width="150" height="89" loading="lazy">
