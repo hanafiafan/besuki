@@ -95,7 +95,56 @@
     window.open('https://wa.me/' + form.dataset.whatsapp + '?text=' + encodeURIComponent('Halo Besuki, saya ingin bertanya tentang maklon.\n' + lines.join('\n')), '_blank', 'noopener');
   });
 
-  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 10);
+  const onScroll = () => {
+    header.classList.toggle('scrolled', window.scrollY > 10);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    document.documentElement.style.setProperty('--scroll-p', max > 0 ? Math.min(1, window.scrollY / max) : 0);
+  };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  // reveal saat scroll
+  const reveals = document.querySelectorAll('[data-reveal]');
+  if (reveals.length && !still && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // tab proses produksi interaktif
+  const craftTabs = [...document.querySelectorAll('[data-craft-tab]')];
+  const craftPanels = [...document.querySelectorAll('.craft-panel')];
+  if (craftTabs.length && craftPanels.length) {
+    const activateCraft = (index) => {
+      craftTabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active);
+      });
+      craftPanels.forEach((panel, i) => {
+        const active = i === index;
+        panel.classList.toggle('is-active', active);
+        if (active) panel.removeAttribute('hidden');
+        else panel.setAttribute('hidden', '');
+      });
+    };
+    craftTabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => activateCraft(i));
+      tab.addEventListener('keydown', (e) => {
+        if (!['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(e.key)) return;
+        e.preventDefault();
+        const dir = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1;
+        const next = (i + dir + craftTabs.length) % craftTabs.length;
+        activateCraft(next);
+        craftTabs[next].focus();
+      });
+    });
+  }
 })();

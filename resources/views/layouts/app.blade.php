@@ -53,6 +53,7 @@
     <script type="application/ld+json">{!! json_encode($organization, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
 </head>
 <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <a class="skip" href="#konten">Lompat ke konten</a>
     @include('partials.header')
 

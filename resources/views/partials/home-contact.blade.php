@@ -1,5 +1,5 @@
 <section class="cta">
-    <div class="wrap">
+    <div class="wrap" data-reveal>
         <div>
             <h2>Ada rencana produk atau pesanan?</h2>
             <p>Sampaikan kebutuhan Anda kepada tim Besuki.</p>

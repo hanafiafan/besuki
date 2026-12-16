@@ -1,5 +1,5 @@
 <section class="section">
-    <div class="wrap brands">
+    <div class="wrap brands" data-reveal>
         <div>
             <h2 class="title">Merek Kami</h2>
             <a class="more" href="{{ url('/produk') }}">Lihat Semua</a>
@@ -19,7 +19,7 @@
 @include('partials.home-company')
 
 <section class="section">
-    <div class="wrap">
+    <div class="wrap" data-reveal>
         <h2 class="title center">Update Terkini</h2>
         <div class="latest">
             @foreach (array_slice(config('besuki.news'), 0, 3) as $news)
@@ -37,7 +37,7 @@
 </section>
 
 <section class="section tint">
-    <div class="wrap">
+    <div class="wrap" data-reveal>
         <h2 class="title center">Update Media Sosial</h2>
         <div class="cards cards-4">
             @foreach (range(1, 4) as $n)

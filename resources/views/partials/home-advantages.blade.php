@@ -1,5 +1,5 @@
 <section class="section advantages">
-    <div class="wrap">
+    <div class="wrap" data-reveal>
         <h2 class="title">Mengapa Besuki</h2>
         <div class="adv">
             @foreach (config('besuki.advantages') as $item)
