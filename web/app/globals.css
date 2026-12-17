@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cobalt: #2447b5;
+  --color-navy: #11204a;
+  --color-navy-deep: #0a1230;
+  --color-amber: #f2a93b;
+  --color-amber-soft: #fbc96b;
+  --color-brown: #8f3f17;
+  --color-brick: #c2391f;
+  --color-mist: #e8eef9;
+  --color-cream: #f3eee4;
+  --color-ink: #0d1633;
+  --color-muted: #4f5b78;
+
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { background: #fff; color: var(--color-ink); }
+::selection { background: var(--color-amber); color: var(--color-navy-deep); }
+
+/* Judul: kapital, padat, tebal seperti cetakan kemasan. */
+.display {
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+/* Satu momen gerak saat halaman dibuka. Sisanya respons terhadap tindakan pengguna. */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 1s var(--ease-out-expo) both; }
+.rise-2 { animation-delay: 0.15s; }
+.rise-3 { animation-delay: 0.3s; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* Muncul saat digulir. Elemen terlihat penuh tanpa JS; Reveal baru menyembunyikannya bila berada di bawah layar. */
+[data-reveal] {
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+  transition-delay: var(--d, 0s);
+}
+[data-reveal="up"] { transform: translateY(44px); }
+[data-reveal="left"] { transform: translateX(-56px); }
+[data-reveal="right"] { transform: translateX(56px); }
+[data-reveal="pop"] { transform: scale(0.6) rotate(-8deg); transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+[data-reveal="drop"] { transform: translateY(-70px) scale(0.8); transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+[data-reveal][data-in] { opacity: 1; transform: none; }
+
+@keyframes float { from { translate: 0 0; } to { translate: 0 -12px; } }
+.float { animation: float 3.6s ease-in-out infinite alternate; animation-delay: var(--fd, 0s); }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 32s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .float, .marquee-track { animation: none; }
+}
+
+/* Isi mega-menu masuk bergantian tiap kali dibuka atau berganti menu. */
+@keyframes menu-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.menu-in { animation: menu-in 0.5s var(--ease-out-expo) both; animation-delay: calc(var(--i, 0) * 45ms); }
+@media (prefers-reduced-motion: reduce) { .menu-in { animation: none; } }
