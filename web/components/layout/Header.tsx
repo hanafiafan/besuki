@@ -70,7 +70,7 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-3 z-50 mx-auto mt-6 -mb-[5.5rem] w-full max-w-[1664px] px-4 md:mt-8 md:-mb-[6rem] md:px-8 lg:px-12">
+    <header className="container-site sticky top-3 z-50 mt-5 -mb-[5.25rem] md:top-4 md:mt-6 md:-mb-[5.5rem]">
       <div
         ref={wrap}
         className="relative"
@@ -78,7 +78,7 @@ export default function Header() {
         onMouseEnter={() => clearTimeout(timer.current)}
         onBlur={(e) => { if (!wrap.current?.contains(e.relatedTarget as Node)) setOpenId(null); }}
       >
-        <div className={`grid grid-cols-[1fr_auto_1fr] items-center rounded-full bg-white px-5 transition-[height,box-shadow] duration-500 ease-out-expo lg:px-8 ${solid ? "h-14 shadow-[0_18px_40px_-12px_rgb(10_18_48/0.42)]" : "h-16 shadow-[0_10px_30px_-10px_rgb(10_18_48/0.28)]"}`}>
+        <div className={`grid grid-cols-[1fr_auto_1fr] items-center rounded-full border border-navy/10 bg-white/95 px-4 backdrop-blur-md transition-[height,box-shadow] duration-500 ease-out-expo lg:px-7 ${solid ? "h-14 shadow-[0_18px_40px_-14px_rgb(10_18_48/0.38)]" : "h-[3.75rem] shadow-[0_10px_28px_-12px_rgb(10_18_48/0.24)]"}`}>
           <nav aria-label="Menu utama" className="hidden items-center gap-4 lg:flex xl:gap-7">{left.map(renderTop)}</nav>
 
           <Link href="/" onClick={closeAll} onMouseEnter={() => setOpenId(null)} aria-label="Besuki, beranda" className="col-start-2 justify-self-center">

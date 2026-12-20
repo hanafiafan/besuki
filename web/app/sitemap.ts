@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { productList } from "@/lib/data";
 
-const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3100";
+const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://prod1.besukijaya.co.id";
 
 // Artikel dan kategori berita sengaja tidak dimasukkan sampai isinya asli.
 export default function sitemap(): MetadataRoute.Sitemap {

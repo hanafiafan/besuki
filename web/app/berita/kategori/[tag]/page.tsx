@@ -26,7 +26,9 @@ export default async function Page({ params }: Props) {
     <>
       <PageHero title={t} lead={`Artikel dalam kategori ${t.toLowerCase()}.`} bg="brown" images={articles.filter((a) => a.tag === t).map((a) => a.img)} />
       <SectionTabs section="Media" current={`/berita/kategori/${tag}`} />
-      <ArticleGrid items={articles.filter((a) => a.tag === t)} />
+      <section className="bg-cream px-4 py-8 md:px-12 md:py-12">
+        <div className="mx-auto max-w-[1400px]"><ArticleGrid items={articles.filter((a) => a.tag === t)} /></div>
+      </section>
     </>
   );
 }

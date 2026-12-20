@@ -14,37 +14,65 @@
   --color-muted: #4f5b78;
 
   --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-html { scroll-behavior: smooth; overflow-x: clip; }
-body { background: #fff; color: var(--color-ink); }
+/* ---------- Permukaan browser ikut warna merek ---------- */
+html { overflow-x: clip; scrollbar-color: var(--color-cobalt) var(--color-mist); }
+body { background: var(--color-cream); color: var(--color-ink); caret-color: var(--color-cobalt); font-variant-numeric: tabular-nums; }
 ::selection { background: var(--color-amber); color: var(--color-navy-deep); }
+:focus-visible { outline: 3px solid var(--color-amber); outline-offset: 3px; border-radius: 0.5rem; }
+a { text-underline-offset: 0.25em; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
 
-/* Judul: kapital, padat, tebal seperti cetakan kemasan. */
+/* Kontainer arsitektur seragam (1400px) agar tepi kiri/kanan seluruh halaman sejajar presisi. */
+.container-site {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1400px;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) { .container-site { padding-inline: 2rem; } }
+@media (min-width: 1024px) { .container-site { padding-inline: 3rem; } }
+
+/* Judul: kapital, padat, tebal seperti cetakan kemasan dengan line-height proporsional. */
 .display {
   font-weight: 800;
   font-stretch: 75%;
-  letter-spacing: -0.01em;
-  line-height: 0.92;
+  letter-spacing: -0.015em;
+  line-height: 0.96;
   text-transform: uppercase;
 }
 
-/* Satu momen gerak saat halaman dibuka. Sisanya respons terhadap tindakan pengguna. */
+/* ---------- Gerak saat halaman dibuka ---------- */
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-.rise { animation: rise 1s var(--ease-out-expo) both; }
+.rise { animation: rise 0.9s var(--ease-out-expo) both; }
 .rise-2 { animation-delay: 0.15s; }
 .rise-3 { animation-delay: 0.3s; }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .rise { animation: none; }
-  * { transition-duration: 0.01ms !important; }
-}
 
-/* Muncul saat digulir. Elemen terlihat penuh tanpa JS; Reveal baru menyembunyikannya bila berada di bawah layar. */
+/* Judul per kata: tiap kata naik dari balik garis dasarnya. */
+@keyframes word-up { from { transform: translateY(105%); } to { transform: none; } }
+.words .w { display: inline-block; overflow: clip; overflow-clip-margin: 0.12em; vertical-align: top; padding-bottom: 0.04em; }
+.words .w > span { display: inline-block; animation: word-up 0.9s var(--ease-out-expo) both; animation-delay: calc(var(--wd, 0ms) + var(--i) * 70ms); }
+[data-reveal="words"] .w > span { animation: none; transform: translateY(105%); transition: transform 0.9s var(--ease-out-expo); transition-delay: calc(var(--d, 0s) + var(--i) * 70ms); }
+[data-reveal="words"][data-in] .w > span { transform: none; }
+
+/* Kartu foto dibagikan satu per satu seperti label kemasan ditempel. */
+@keyframes deal { from { opacity: 0; transform: translate(40%, -30%) rotate(18deg) scale(0.9); } to { opacity: 1; } }
+.deal { animation: deal 1s var(--ease-out-expo) both; animation-delay: calc(0.12s + var(--i, 0) * 110ms); }
+
+/* Ban berjalan: kolom foto di hero bergerak pelan seperti lini produksi. */
+@keyframes belt-up { to { transform: translateY(-50%); } }
+.belt { animation: belt-up var(--belt, 38s) linear infinite; }
+.belt-rev { animation-direction: reverse; }
+.belt-wrap:hover .belt { animation-play-state: paused; }
+
+/* ---------- Muncul saat digulir ----------
+   Elemen terlihat penuh tanpa JS; Reveal baru menyembunyikannya bila berada di bawah layar. */
 [data-reveal] {
   opacity: 0;
-  transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+  transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo), clip-path 1.1s var(--ease-out-expo), filter 0.9s var(--ease-out-expo);
   transition-delay: var(--d, 0s);
 }
 [data-reveal="up"] { transform: translateY(44px); }
@@ -52,7 +80,47 @@ body { background: #fff; color: var(--color-ink); }
 [data-reveal="right"] { transform: translateX(56px); }
 [data-reveal="pop"] { transform: scale(0.6) rotate(-8deg); transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
 [data-reveal="drop"] { transform: translateY(-70px) scale(0.8); transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
-[data-reveal][data-in] { opacity: 1; transform: none; }
+/* Foto terbuka dari bawah ke atas seperti tutup kemasan disobek. */
+/* Klip dipasang di anak, karena klip di elemen yang diamati membuat IntersectionObserver tak pernah terpicu. */
+[data-reveal="wipe"] { opacity: 1; }
+[data-reveal="wipe"] > * { clip-path: inset(100% 0 0 0 round 2rem); transition: clip-path 1.1s var(--ease-out-expo); transition-delay: var(--d, 0s); }
+[data-reveal="wipe"] img { transform: scale(1.18); transition: transform 1.4s var(--ease-out-expo); transition-delay: var(--d, 0s); }
+[data-reveal="wipe"][data-in] > * { clip-path: inset(0 0 0 0 round 2rem); }
+[data-reveal="wipe"][data-in] img { transform: none; }
+[data-reveal="blur"] { filter: blur(14px); transform: scale(0.97); }
+[data-reveal="curtain"] { opacity: 1; clip-path: inset(0 100% 0 0); transition: clip-path 1.15s var(--ease-out-expo); transition-delay: var(--d, 0s); }
+[data-reveal="curtain"][data-in] { clip-path: inset(0 0 0 0); }
+[data-reveal="fold"] { transform: perspective(1200px) rotateX(12deg) translateY(40px) scale(0.96); transform-origin: top center; }
+[data-reveal="tilt-l"] { transform: translateX(-44px) rotate(-5deg) scale(0.95); }
+[data-reveal="tilt-r"] { transform: translateX(44px) rotate(5deg) scale(0.95); }
+[data-reveal="zoom-out"] { transform: scale(1.1); filter: blur(6px); }
+[data-reveal="rise-scale"] { transform: translateY(34px) scale(0.92); transition-timing-function: cubic-bezier(0.34, 1.4, 0.64, 1); }
+[data-reveal="skew"] { transform: translateY(32px) skewY(2.5deg); }
+[data-reveal="line"] { opacity: 1; transform: scaleX(0); transform-origin: left; transition-duration: 1.6s; }
+[data-reveal="words"] { opacity: 1; }
+[data-reveal][data-in] { opacity: 1; transform: none; filter: none; }
+
+/* Garis yang tergambar saat terlihat: menghubungkan tahap-tahap proses. */
+.draw path, .draw line { stroke-dasharray: 1; stroke-dashoffset: 0; }
+[data-reveal="draw"] { opacity: 1; }
+[data-reveal="draw"] path, [data-reveal="draw"] line { stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s var(--ease-out-expo); transition-delay: var(--d, 0s); }
+[data-reveal="draw"][data-in] path, [data-reveal="draw"][data-in] line { stroke-dashoffset: 0; }
+
+/* Gerak kontinu mengikuti guliran (--p: 0..1, --c: -1..1 dari ScrollStage). */
+.scrub-y { transform: translate3d(0, calc(var(--c, 0) * var(--sy, -44px)), 0); will-change: transform; }
+.scrub-x { transform: translate3d(calc(var(--c, 0) * var(--sx, 48px)), 0, 0); will-change: transform; }
+.scrub-tilt { transform: translate3d(0, calc(var(--c, 0) * var(--sy, -26px)), 0) rotate(calc(var(--c, 0) * var(--sr, 8deg))); will-change: transform; }
+.scrub-zoom { transform: scale(calc(1 + (1 - var(--p, 0.5)) * var(--ss, 0.14))); will-change: transform; }
+.scrub-path path, .scrub-path line { stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, (var(--p, 0) - 0.15) * 1.45, 1)); }
+.scrub-rail { transform-origin: top; transform: scaleY(clamp(0, (var(--p, 0) - 0.08) * 1.22, 1)); will-change: transform; }
+
+/* Isi garis kemajuan mengikuti guliran (hanya di browser yang mendukung). */
+@supports (animation-timeline: view()) {
+  @keyframes fill-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  .scroll-fill { transform-origin: top; animation: fill-y linear both; animation-timeline: view(); animation-range: entry 40% cover 70%; }
+  @keyframes drift { from { transform: translateY(6%); } to { transform: translateY(-6%); } }
+  .scroll-drift { animation: drift linear both; animation-timeline: view(); }
+}
 
 @keyframes float { from { translate: 0 0; } to { translate: 0 -12px; } }
 .float { animation: float 3.6s ease-in-out infinite alternate; animation-delay: var(--fd, 0s); }
@@ -61,12 +129,23 @@ body { background: #fff; color: var(--color-ink); }
 .marquee-track { animation: marquee 32s linear infinite; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal] { opacity: 1 !important; transform: none !important; }
-  .float, .marquee-track { animation: none; }
-}
+@keyframes spin { to { rotate: 360deg; } }
+.spin-slow { animation: spin 24s linear infinite; }
 
 /* Isi mega-menu masuk bergantian tiap kali dibuka atau berganti menu. */
 @keyframes menu-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .menu-in { animation: menu-in 0.5s var(--ease-out-expo) both; animation-delay: calc(var(--i, 0) * 45ms); }
-@media (prefers-reduced-motion: reduce) { .menu-in { animation: none; } }
+
+/* Gerak dikurangi: tanpa perpindahan dan putaran, tapi perubahan warna dan keadaan tetap terlihat. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise, .deal, .menu-in, .words .w > span { animation: none; }
+  .float, .marquee-track, .belt, .spin-slow, .scroll-drift { animation: none; }
+  .scroll-fill, .scrub-rail { animation: none; transform: none; }
+  .scrub-y, .scrub-x, .scrub-tilt, .scrub-zoom { transform: none !important; }
+  .scrub-path path, .scrub-path line { stroke-dashoffset: 0 !important; }
+  [data-reveal], [data-reveal] > * { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
+  [data-reveal] img, [data-reveal="words"] .w > span { transform: none !important; }
+  [data-reveal="draw"] path, [data-reveal="draw"] line { stroke-dashoffset: 0 !important; }
+  *, *::before, *::after { transition-property: color, background-color, border-color, opacity; }
+}

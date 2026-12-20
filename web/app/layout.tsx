@@ -4,13 +4,17 @@ import "./globals.css";
 import Announcement from "@/components/layout/Announcement";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import ScrollProgress from "@/components/ui/ScrollProgress";
+import SmoothScroll from "@/components/ui/SmoothScroll";
+import CursorFollower from "@/components/ui/CursorFollower";
+import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
 
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], axes: ["opsz", "wdth"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3100"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://prod1.besukijaya.co.id"),
   title: { default: "Besuki | CV Besuki Jaya Hanuris Sejahtera", template: "%s | Besuki" },
-  description: "Produsen abon dan dendeng dari Dukuh Besuki, Ampel, Boyolali, untuk merek sendiri dan mitra maklon.",
+  description: "Produsen abon sapi, abon ayam, dan dendeng sejak 1984 dari Dukuh Besuki, Ampel, Boyolali. Bersertifikat BPOM RI MD, Halal BPJPH, & CPPOB untuk merek sendiri dan mitra maklon (OEM & White Label).",
   openGraph: { images: ["/img/og-image.jpg"], locale: "id_ID", siteName: "Besuki" },
 };
 
@@ -18,10 +22,15 @@ const orgLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "CV Besuki Jaya Hanuris Sejahtera",
-  alternateName: ["Besuki", "BJHS"],
+  alternateName: ["Besuki", "BJHS", "CV Besuki Jaya Abadi"],
+  foundingDate: "1984",
+  founder: { "@type": "Person", name: "Winoto" },
+  email: "besukijayahanuris@gmail.com",
+  telephone: "+62-851-2466-9498",
+  sameAs: ["https://instagram.com/abonbesukijaya.id", "https://tiktok.com/@abonbesukijaya"],
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Dukuh Besuki, Kecamatan Ampel",
+    streetAddress: "Dukuh Besuki RT 02/RW 03, Desa Tanduk, Kecamatan Ampel",
     addressLocality: "Boyolali",
     addressRegion: "Jawa Tengah",
     postalCode: "57352",
@@ -40,13 +49,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Lompat ke konten
         </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd).replace(/</g, "\\u003c") }} />
+        <SmoothScroll />
+        <CursorFollower />
+        <ScrollProgress />
         <Announcement />
         <Header />
-        {/* Tumpukan panel: main memakai display:contents agar panel dan footer berbagi jarak yang sama. */}
-        <div className="mx-auto flex max-w-[1664px] flex-col gap-4 px-4 pb-8 pt-4 md:gap-8 md:px-8 lg:px-12">
+        {/* Tumpukan panel penuh tanpa margin/border putih di sekeliling halaman. */}
+        <div className="flex w-full flex-col">
           <main id="konten" className="contents">{children}</main>
           <Footer />
         </div>
+        <FloatingWhatsApp />
       </body>
     </html>
   );

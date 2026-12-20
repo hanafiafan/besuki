@@ -10,7 +10,9 @@ export default function Page() {
     <>
       <PageHero title="Galeri" lead="Produk, dapur, dan proses kami dalam foto." bg="navy" images={["/img/serat.jpg", "/img/proses.jpg", "/img/kemasan-2.jpg", "/img/dapur.jpg"]} />
       <SectionTabs section="Media" current="/galeri" />
-      <Gallery />
+      <section className="bg-cream px-4 py-8 md:px-12 md:py-12">
+        <div className="mx-auto max-w-[1400px]"><Gallery /></div>
+      </section>
     </>
   );
 }

@@ -1,0 +1,6 @@
+// Gaya kolom formulir bersama. Garis tepi tipis supaya kolom tetap terlihat di panel putih maupun berwarna.
+export const field =
+  "w-full rounded-2xl border-2 border-navy/12 bg-white px-5 py-4 text-lg text-ink outline-none transition-colors placeholder:text-muted/70 hover:border-navy/25 focus:border-cobalt focus-visible:outline-none";
+
+export const submit =
+  "rounded-full bg-cobalt px-9 py-4 text-sm font-extrabold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-navy active:translate-y-0 disabled:cursor-wait disabled:opacity-60";

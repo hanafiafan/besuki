@@ -16,7 +16,9 @@ export default function BeritaPage() {
         images={["/img/generated/factory-hygienic.jpg", "/img/generated/maklon-packaging.jpg", "/img/generated/csr-spices.jpg", "/img/generated/news-distribution.jpg"]}
       />
       <SectionTabs section="Media" current="/berita" />
-      <ArticleGrid items={articles} />
+      <section className="bg-cream px-4 py-8 md:px-12 md:py-12">
+        <div className="mx-auto max-w-[1400px]"><ArticleGrid items={articles} /></div>
+      </section>
     </>
   );
 }

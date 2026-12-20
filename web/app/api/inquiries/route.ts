@@ -17,7 +17,7 @@ export async function POST(req: Request) {
 
   const base = process.env.LARAVEL_API_URL;
   if (!base) {
-    return NextResponse.json({ message: "Formulir belum tersambung ke server. Silakan hubungi kami lewat WhatsApp atau datang langsung." }, { status: 503 });
+    return NextResponse.json({ message: "Formulir belum tersambung ke server. Silakan hubungi kami lewat WhatsApp 0851-2466-9498 atau email besukijayahanuris@gmail.com." }, { status: 503 });
   }
   try {
     const res = await fetch(`${base.replace(/\/$/, "")}/api/v1/inquiries`, {

@@ -1,34 +1,88 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Panel from "@/components/ui/Panel";
+import Seal from "@/components/ui/Seal";
+import { Words } from "@/components/ui/Title";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const bgs = {
-  cobalt: "bg-cobalt text-white",
-  navy: "bg-navy text-white",
-  brown: "bg-brown text-white",
-  amber: "bg-amber text-navy-deep",
+  cobalt: { panel: "bg-cobalt text-white", seal: "text-navy-deep" },
+  navy: { panel: "bg-navy text-white", seal: "text-cobalt" },
+  brown: { panel: "bg-brown text-white", seal: "text-navy-deep" },
+  amber: { panel: "bg-amber text-navy-deep", seal: "text-navy" },
 };
 
-// Panel judul untuk halaman dalam. Pil header melayang di atasnya, jadi padding atas besar.
+const fans: Record<number, string[]> = {
+  1: ["left-[22%] top-[16%] w-[52%] rotate-[-5deg]"],
+  2: ["left-[6%] top-[24%] w-[44%] rotate-[-8deg]", "left-[44%] top-[16%] w-[44%] rotate-[6deg]"],
+  3: ["left-[2%] top-[30%] w-[38%] rotate-[-10deg]", "left-[56%] top-[32%] w-[38%] rotate-[9deg]", "left-[28%] top-[18%] w-[40%] rotate-[-2deg]"],
+};
+
+// Panel judul halaman dalam dengan GSAP ScrollTrigger depth-exit & fanned photo spread.
 export default function PageHero({
   title, lead, bg = "cobalt", images = [],
 }: { title: string; lead?: string; bg?: keyof typeof bgs; images?: string[] }) {
+  const root = useRef<HTMLDivElement>(null);
+  const shown = [...new Set(images)].slice(0, 3);
+  const slots = fans[shown.length] ?? [];
+  const tone = bgs[bg];
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: 0.85 },
+      });
+      tl.to("[data-ph-copy]", { y: 42, scale: 0.95, opacity: 0.35, ease: "none" }, 0)
+        .to("[data-ph-seal]", { y: -70, rotate: 90, ease: "none" }, 0);
+
+      gsap.utils.toArray<HTMLElement>("[data-ph-card]").forEach((card, i) => {
+        tl.to(
+          card,
+          {
+            y: -55 - i * 24,
+            x: i === 0 ? -36 : i === 1 ? 36 : 0,
+            rotate: i === 0 ? -18 : i === 1 ? 18 : -6,
+            ease: "none",
+          },
+          0
+        );
+      });
+    }, el);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <Panel className={`flex min-h-[26rem] items-end md:min-h-[32rem] ${bgs[bg]}`}>
-      {images.length > 0 && (
-        <div aria-hidden="true" className="rise absolute -right-[14%] -top-[8%] hidden w-[46%] -rotate-[11deg] md:block">
-          <div className="grid grid-cols-2 gap-5 [&>*:nth-child(even)]:translate-y-12">
-            {images.slice(0, 4).map((src, i) => (
-              <div key={i} className="relative aspect-square overflow-hidden rounded-[1.5rem] shadow-[0_24px_40px_-16px_rgb(10_18_48/0.6)]">
-                <Image src={src} alt="" fill sizes="20vw" className="object-cover" />
+    <div ref={root}>
+      <Panel className={`grid min-h-[25rem] items-end md:min-h-[34rem] md:grid-cols-[1.15fr_1fr] ${tone.panel}`}>
+        <div data-ph-copy className="relative z-10 mx-auto w-full max-w-[1400px] p-6 pb-10 pt-32 will-change-transform md:p-16 md:pt-48">
+          <h1 className="display words max-w-[13ch] text-[clamp(2.5rem,7vw,5.75rem)]"><Words text={title} /></h1>
+          {lead && <p className="rise rise-3 mt-4 max-w-xl text-base leading-relaxed opacity-90 sm:text-lg md:mt-6 md:text-xl">{lead}</p>}
+        </div>
+
+        {shown.length > 0 && (
+          <div aria-hidden="true" className="relative hidden h-full min-h-[30rem] md:block">
+            {shown.map((src, i) => (
+              <div key={src} data-ph-card className={`deal absolute will-change-transform ${slots[i]}`} style={{ ["--i" as string]: i }}>
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border-[6px] border-white/95 shadow-[0_28px_50px_-18px_rgb(10_18_48/0.65)]">
+                  <Image src={src} alt="" fill sizes="22vw" priority={i === 0} className="object-cover" />
+                </div>
               </div>
             ))}
+            <div data-ph-seal className="absolute bottom-[5%] left-[-4%] z-10 will-change-transform">
+              <Seal className={`rise rise-3 size-28 ${tone.seal}`} />
+            </div>
           </div>
-        </div>
-      )}
-      <div className="relative z-10 p-7 pt-40 md:p-16 md:pt-48">
-        <h1 className="display rise max-w-[12ch] text-[clamp(3.25rem,8vw,7rem)]">{title}</h1>
-        {lead && <p className="rise rise-2 mt-6 max-w-xl text-lg leading-relaxed opacity-90 md:text-xl">{lead}</p>}
-      </div>
-    </Panel>
+        )}
+      </Panel>
+    </div>
   );
 }

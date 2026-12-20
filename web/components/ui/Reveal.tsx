@@ -2,12 +2,29 @@
 
 import { useEffect, useRef, type CSSProperties, type ElementType, type ReactNode } from "react";
 
-type Variant = "up" | "left" | "right" | "pop" | "drop";
+export type RevealVariant =
+  | "up"
+  | "left"
+  | "right"
+  | "pop"
+  | "drop"
+  | "wipe"
+  | "blur"
+  | "words"
+  | "draw"
+  | "line"
+  | "curtain"
+  | "fold"
+  | "tilt-l"
+  | "tilt-r"
+  | "zoom-out"
+  | "rise-scale"
+  | "skew";
 
 // Muncul saat digulir ke layar. Yang sudah terlihat saat dimuat dibiarkan tampil, tanpa kedip.
 export default function Reveal({
-  children, as = "div", variant = "up", delay = 0, className = "", style,
-}: { children: ReactNode; as?: ElementType; variant?: Variant; delay?: number; className?: string; style?: CSSProperties }) {
+  children, as = "div", variant = "up", delay = 0, className = "", style, ...rest
+}: { children?: ReactNode; as?: ElementType; variant?: RevealVariant; delay?: number; className?: string; style?: CSSProperties } & Record<string, unknown>) {
   const ref = useRef<HTMLElement>(null);
   const Tag = as;
 
@@ -18,10 +35,10 @@ export default function Reveal({
     el.dataset.reveal = variant;
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) { el.dataset.in = "1"; io.disconnect(); }
-    }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
     io.observe(el);
     return () => io.disconnect();
   }, [variant]);
 
-  return <Tag ref={ref} className={className} style={{ ...style, ["--d" as string]: `${delay}ms` }}>{children}</Tag>;
+  return <Tag ref={ref} {...rest} className={className} style={{ ...style, ["--d" as string]: `${delay}ms` }}>{children}</Tag>;
 }

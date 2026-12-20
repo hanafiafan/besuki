@@ -4,120 +4,164 @@ import SectionTabs from "@/components/ui/SectionTabs";
 import PageHero from "@/components/ui/PageHero";
 import Panel from "@/components/ui/Panel";
 import PillButton from "@/components/ui/PillButton";
-import Reveal from "@/components/ui/Reveal";
-import { companyMetrics, governancePillars, milestones, site } from "@/lib/data";
+import GsapPageMotion from "@/components/ui/GsapPageMotion";
+import TiltCard from "@/components/ui/TiltCard";
+import Timeline from "@/components/ui/Timeline";
+import Title from "@/components/ui/Title";
+import { certifications, companyMetrics, companyValues, governancePillars, milestones, missions, site, vision } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Tentang",
-  description: "Cerita, sejarah, tata kelola, dan kapabilitas CV Besuki Jaya Hanuris Sejahtera di Dukuh Besuki, Ampel, Boyolali.",
+  description: "Sejarah sejak 1984, visi, misi, legalitas BPOM RI MD & Halal BPJPH, serta tata kelola CV Besuki Jaya Hanuris Sejahtera di Dukuh Besuki, Ampel, Boyolali.",
 };
-
-const ways = [
-  { title: "Satu dapur terstandar", text: "Merek kami dan merek mitra diolah di dapur yang sama, dengan alur higienis dan kontrol suhu yang sama." },
-  { title: "Takaran konsisten", text: "Bumbu dan rempah nusantara ditakar presisi, menjaga rasa di setiap batch tetap seragam." },
-  { title: "Alur higienis & halal", text: "Dari perebusan hingga pengepresan minyak dan pengemasan, seluruh proses diawasi tim QC." },
-];
 
 export default function TentangPage() {
   return (
-    <>
+    <GsapPageMotion>
       <PageHero
-        title="Dari Dukuh Besuki"
-        lead="CV Besuki Jaya Hanuris Sejahtera (BJHS) tumbuh di sentra pangan olahan Kecamatan Ampel, Boyolali."
+        title="Dari Dukuh Besuki sejak 1984"
+        lead="Lebih dari 40 tahun memproduksi abon sapi, abon ayam, dan dendeng berkualitas tinggi dari Ampel, Boyolali."
         bg="brown"
-        images={["/img/generated/factory-hygienic.jpg", "/img/generated/product-abon-sapi.jpg", "/img/generated/csr-spices.jpg", "/img/generated/maklon-packaging.jpg"]}
+        images={["/img/generated/heritage-braising.jpg", "/img/generated/abon-frying-fibers.jpg", "/img/generated/qc-moisture-lab.jpg"]}
       />
       <SectionTabs section="Tentang" current="/tentang" />
 
-      <Panel className="bg-white p-6 md:p-12">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {companyMetrics.map((m) => (
-            <div key={m.label} className="rounded-[1.5rem] bg-mist/60 p-6">
-              <strong className="display block text-4xl text-cobalt">{m.value}</strong>
-              <span className="mt-1 block text-sm font-extrabold text-navy">{m.label}</span>
-              <p className="mt-2 text-xs leading-relaxed text-muted">{m.desc}</p>
+      <Panel className="bg-cream">
+        <div className="mx-auto grid max-w-[1400px] items-center gap-10 p-6 md:grid-cols-2 md:gap-16 md:p-14">
+          <div data-g-left className="will-change-transform">
+            <Title className="text-navy">Warisan kuliner 40+ tahun yang terus bertumbuh</Title>
+            <p className="mt-6 max-w-[60ch] text-base leading-relaxed text-muted md:text-lg">
+              Didirikan pada tahun {site.founded} oleh {site.founder} di Dukuh Besuki, Desa Tanduk, Kecamatan Ampel, Kabupaten Boyolali, Jawa Tengah, usaha kami tumbuh dari keahlian pengolahan abon tradisional menjadi produsen pangan olahan terstandar di bawah {site.name} ({site.shortName}) dan {site.legacyEntity}.
+            </p>
+            <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-muted md:text-lg">
+              Selain menghadirkan lini merek sendiri seperti Abon Sapi Super 99, Abon Ayam 99, Super Asli, hingga Cap Podang, kami dipercaya sebagai mitra manufaktur kontrak (OEM, white label, dan private label) bagi berbagai perusahaan, distributor, dan pemilik merek di Indonesia.
+            </p>
+          </div>
+          <div data-g-portal className="relative aspect-[4/3] overflow-hidden rounded-[2rem] will-change-[clip-path]">
+            <Image data-g-img src="/img/generated/heritage-braising.jpg" alt="Perebusan daging sapi bersama rempah di dapur Besuki sejak 1984" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover will-change-transform" />
+          </div>
+        </div>
+        <dl data-g-stagger className="mx-auto grid max-w-[1400px] grid-cols-2 border-t border-navy/15 lg:grid-cols-4">
+          {companyMetrics.map((m, i) => (
+            <div key={m.label} data-g-item className={`border-navy/15 p-6 will-change-transform md:p-10 ${i % 2 ? "border-l" : ""} ${i > 1 ? "max-lg:border-t" : ""} ${i === 2 ? "lg:border-l" : ""}`}>
+              <dt className="display text-3xl text-brick md:text-5xl">{m.value}</dt>
+              <dd className="mt-3">
+                <span className="block font-extrabold text-navy">{m.label}</span>
+                <span className="mt-1 block text-sm leading-relaxed text-muted">{m.desc}</span>
+              </dd>
             </div>
           ))}
+        </dl>
+      </Panel>
+
+      {/* Visi & Misi resmi */}
+      <Panel className="bg-navy px-6 py-14 text-white md:px-14 md:py-20">
+        <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+          <div data-g-left className="will-change-transform">
+            <span className="inline-block rounded-full bg-amber px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-navy-deep">Visi Kami</span>
+            <Title size="xl" className="mt-5">Pelopor abon &amp; dendeng terpercaya</Title>
+            <blockquote className="mt-6 border-l-4 border-amber pl-5 text-lg leading-relaxed text-white/90 md:text-xl">
+              &ldquo;{vision}&rdquo;
+            </blockquote>
+          </div>
+          <div data-g-stagger>
+            <span className="inline-block rounded-full bg-white/15 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-amber">Misi Kami</span>
+            <ol className="mt-5 divide-y divide-white/15 border-t border-white/15">
+              {missions.map((item, i) => (
+                <li key={item} data-g-item className="flex gap-4 py-4 text-base leading-relaxed text-white/90 will-change-transform md:text-lg">
+                  <span className="display shrink-0 text-2xl text-amber">0{i + 1}</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </Panel>
 
-      <Panel className="bg-cream">
-        <div className="grid items-center gap-10 p-6 md:grid-cols-2 md:p-14">
-          <Reveal variant="left">
-            <p className="text-xs font-extrabold uppercase tracking-widest text-cobalt">Profil Perusahaan</p>
-            <h2 className="display mt-2 text-[clamp(2.25rem,4.5vw,4rem)] text-navy">Dapur abon yang berdiri di tempat abon dibuat</h2>
-            <p className="mt-5 text-base leading-relaxed text-muted md:text-lg">
-              Dukuh Besuki dikenal sebagai sentra industri pangan di Kecamatan Ampel, Kabupaten Boyolali, Jawa Tengah. Dari sanalah Besuki mengolah abon sapi, abon ayam, dan dendeng berbumbu rempah.
-            </p>
-            <p className="mt-3 text-base leading-relaxed text-muted md:text-lg">
-              Selain mengembangkan merek mandiri, Besuki dipercaya sebagai mitra manufaktur kontrak (maklon) oleh berbagai brand kuliner di seluruh Indonesia.
-            </p>
-          </Reveal>
-          <Reveal variant="right" className="relative aspect-[16/11] overflow-hidden rounded-[2rem]">
-            <Image src="/img/generated/factory-hygienic.jpg" alt="Fasilitas dapur produksi higienis Besuki" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
-          </Reveal>
+      {/* Nilai perusahaan resmi */}
+      <Panel className="bg-amber px-6 py-14 text-navy-deep md:px-14 md:py-20">
+        <div className="mx-auto max-w-[1400px]">
+          <Title size="xl" className="max-w-[16ch]">Nilai inti perusahaan</Title>
+          <ul data-g-fan className="mt-12 grid gap-6 md:grid-cols-3">
+            {companyValues.map((w, i) => (
+              <li key={w.title} data-g-card className="will-change-transform">
+                <TiltCard className="h-full rounded-[1.75rem]">
+                  <div className="h-full rounded-[1.75rem] border border-navy-deep/15 bg-cream/90 p-7 shadow-sm">
+                    <span className="display text-lg text-brick">0{i + 1}</span>
+                    <h3 className="display mt-2 text-3xl text-navy md:text-4xl">{w.title}</h3>
+                    <p className="mt-3 text-base leading-relaxed text-navy-deep/80 md:text-lg">{w.text}</p>
+                  </div>
+                </TiltCard>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Panel>
+
+      {/* Legalitas & Sertifikasi Resmi */}
+      <Panel id="legalitas" className="scroll-mt-28 bg-cream p-6 md:p-14">
+        <div className="mx-auto max-w-[1400px]">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <span className="inline-block rounded-full bg-mist px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-cobalt">Terverifikasi Resmi</span>
+              <Title size="xl" className="mt-3 max-w-[16ch] text-navy">Legalitas &amp; sertifikasi</Title>
+            </div>
+            <PillButton href="/tentang/proses-produksi" variant="cobalt">Lihat SOP &amp; kontrol CCP</PillButton>
+          </div>
+          <dl data-g-stagger className="grid gap-5 md:grid-cols-2">
+            {certifications.map((c) => (
+              <div key={c.code} data-g-item className="will-change-transform">
+                <TiltCard className="h-full rounded-[1.75rem]">
+                  <div className="h-full rounded-[1.75rem] border border-navy/15 bg-mist/60 p-6">
+                    <dt className="text-xs font-extrabold uppercase tracking-wider text-cobalt">{c.category}</dt>
+                    <dd className="mt-2">
+                      <span className="display block text-xl text-navy md:text-2xl">{c.code}</span>
+                      <span className="mt-2 block text-sm leading-relaxed text-muted">{c.detail}</span>
+                    </dd>
+                  </div>
+                </TiltCard>
+              </div>
+            ))}
+          </dl>
         </div>
       </Panel>
 
       <Panel className="bg-mist p-6 md:p-14">
-        <div className="mb-10 max-w-2xl">
-          <p className="text-xs font-extrabold uppercase tracking-widest text-cobalt">Sejarah &amp; Pertumbuhan</p>
-          <h2 className="display mt-2 text-[clamp(2.25rem,4.5vw,3.75rem)] text-navy">Tonggak Perjalanan Besuki</h2>
-        </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {milestones.map((m, i) => (
-            <Reveal key={m.year} delay={i * 90} className="rounded-[1.75rem] bg-white p-6">
-              <span className="inline-block rounded-full bg-navy px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white">{m.year}</span>
-              <h3 className="display mt-4 text-xl text-navy">{m.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{m.text}</p>
-            </Reveal>
-          ))}
+        <div className="mx-auto max-w-[1400px]">
+          <Title size="xl" className="mb-12 max-w-[16ch] text-navy md:mb-16">Tonggak perjalanan Besuki</Title>
+          <Timeline items={milestones.map((m) => ({ title: m.title, text: m.text, tag: m.year }))} />
         </div>
       </Panel>
 
-      <Panel className="bg-amber px-6 py-14 text-navy-deep md:px-14 md:py-20">
-        <h2 className="display max-w-[16ch] text-[clamp(2.5rem,5.5vw,4.75rem)]">Cara kami bekerja</h2>
-        <ul className="mt-10 grid gap-5 md:grid-cols-3">
-          {ways.map((w, i) => (
-            <Reveal as="li" key={w.title} delay={i * 110} className="rounded-[2rem] bg-white p-7">
-              <h3 className="display text-3xl">{w.title}</h3>
-              <p className="mt-3 text-base text-muted">{w.text}</p>
-            </Reveal>
-          ))}
-        </ul>
-      </Panel>
-
-      <Panel id="tata-kelola" className="bg-white p-6 md:p-14">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-extrabold uppercase tracking-widest text-cobalt">GCG &amp; Keberlanjutan</p>
-            <h2 className="display mt-2 text-[clamp(2.25rem,4.5vw,3.75rem)] text-navy">Tata Kelola, Risiko &amp; K3L</h2>
+      <Panel id="tata-kelola" className="scroll-mt-28 bg-cream p-6 md:p-14">
+        <div className="mx-auto max-w-[1400px]">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+            <Title size="xl" className="max-w-[14ch] text-navy">Tata kelola, risiko, dan K3L</Title>
+            <PillButton href="/tentang/fasilitas" variant="cobalt">Lihat fasilitas &amp; QC</PillButton>
           </div>
-          <PillButton href="/tentang/fasilitas" variant="cobalt">Lihat Fasilitas &amp; QC</PillButton>
-        </div>
-        <div className="grid gap-5 md:grid-cols-2">
-          {governancePillars.map((g, i) => (
-            <div key={g.title} className="rounded-[1.75rem] border border-mist bg-mist/40 p-6 md:p-7">
-              <span className="text-xs font-extrabold uppercase tracking-widest text-cobalt">Pilar 0{i + 1}</span>
-              <h3 className="display mt-2 text-2xl text-navy">{g.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{g.desc}</p>
-            </div>
-          ))}
+          <ul data-g-stagger className="grid border-t-2 border-navy md:grid-cols-2">
+            {governancePillars.map((g, i) => (
+              <li key={g.title} data-g-item className={`group border-b border-navy/15 py-7 will-change-transform md:py-9 ${i % 2 ? "md:pl-10" : "md:border-r md:pr-10"}`}>
+                <h3 className="display text-2xl text-navy transition-colors duration-300 group-hover:text-cobalt md:text-3xl">{g.title}</h3>
+                <p className="mt-3 max-w-[52ch] leading-relaxed text-muted">{g.desc}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </Panel>
 
       <Panel className="bg-navy text-white">
-        <Reveal className="grid items-center gap-8 p-6 md:grid-cols-[1.5fr_1fr] md:p-14">
-          <div>
-            <h2 className="display text-[clamp(2.5rem,5.5vw,4.75rem)]">Kunjungi dapurnya</h2>
+        <div className="mx-auto grid max-w-[1400px] items-center gap-8 p-6 md:grid-cols-[1.5fr_1fr] md:p-14">
+          <div data-g-left className="will-change-transform">
+            <Title size="xl">Kunjungi dapurnya</Title>
             <address className="mt-4 text-base not-italic text-white/85 md:text-lg">{site.address}</address>
           </div>
-          <div className="flex flex-wrap gap-3 md:justify-end">
+          <div data-g-right className="flex flex-wrap gap-3 will-change-transform md:justify-end">
             <PillButton href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`} variant="amber">Buka di peta</PillButton>
             <PillButton href="/hubungi-kami" variant="white">Hubungi kami</PillButton>
           </div>
-        </Reveal>
+        </div>
       </Panel>
-    </>
+    </GsapPageMotion>
   );
 }

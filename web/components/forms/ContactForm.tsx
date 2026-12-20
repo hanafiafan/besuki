@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { subjects } from "@/lib/data";
+import { site, subjects, waLink } from "@/lib/data";
+import { field, submit } from "@/components/forms/field";
 
-type State = { status: "idle" | "sending" | "ok" | "error"; message?: string };
-
-const field = "w-full rounded-2xl border-2 border-transparent bg-white px-5 py-4 text-lg text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-cobalt";
+type State = { status: "idle" | "sending" | "ok" | "error"; message?: string; waUrl?: string };
 
 export default function ContactForm({ defaultSubject = "", note = "" }: { defaultSubject?: string; note?: string }) {
   const [state, setState] = useState<State>({ status: "idle" });
@@ -13,14 +12,28 @@ export default function ContactForm({ defaultSubject = "", note = "" }: { defaul
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
+    const payload = Object.fromEntries(new FormData(form)) as Record<string, string>;
     setState({ status: "sending" });
     try {
       const res = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => ({}));
+      if (res.status === 503) {
+        const waText = [
+          `Halo Besuki (${payload.subjek || "Pertanyaan"}),`,
+          `Nama: ${payload.nama}`,
+          `Kontak: ${payload.kontak}`,
+          `Pesan:\n${payload.pesan}`,
+        ].join("\n");
+        return setState({
+          status: "ok",
+          message: "Pesan Anda sudah siap dikirim langsung ke WhatsApp tim Besuki:",
+          waUrl: waLink(waText),
+        });
+      }
       if (!res.ok) return setState({ status: "error", message: data.message ?? "Pesan belum terkirim. Coba lagi sebentar." });
       form.reset();
       setState({ status: "ok", message: data.message ?? "Pesan terkirim. Kami akan membalas secepatnya." });
@@ -54,13 +67,23 @@ export default function ContactForm({ defaultSubject = "", note = "" }: { defaul
       <button
         type="submit"
         disabled={state.status === "sending"}
-        className="rounded-full bg-cobalt px-9 py-4 text-sm font-extrabold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-navy disabled:opacity-60"
+        className={submit}
       >
         {state.status === "sending" ? "Mengirim..." : "Kirim pesan"}
       </button>
-      <p role="status" aria-live="polite" className={`min-h-6 font-semibold ${state.status === "error" ? "text-brick" : "text-cobalt"}`}>
-        {state.message}
-      </p>
+      <div role="status" aria-live="polite" className={`min-h-6 font-semibold ${state.status === "error" ? "text-brick" : "text-cobalt"}`}>
+        {state.message && <p>{state.message}</p>}
+        {state.waUrl && (
+          <a
+            href={state.waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex items-center gap-2 rounded-full bg-amber px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-navy-deep shadow-sm transition-colors hover:bg-navy hover:text-white"
+          >
+            Kirim via WhatsApp {site.phoneDisplay} &rarr;
+          </a>
+        )}
+      </div>
     </form>
   );
 }
