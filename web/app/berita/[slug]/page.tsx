@@ -18,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const a = articles.find((x) => x.slug === slug);
-  return a ? { title: a.title, description: a.text } : {};
+  return a ? { title: a.title, description: a.text, openGraph: { type: "website", locale: "id_ID", siteName: "Besuki", images: [a.img] } } : {};
 }
 
 export default async function ArticlePage({ params }: Props) {
@@ -32,7 +32,7 @@ export default async function ArticlePage({ params }: Props) {
       <Panel className="bg-brown text-white">
         <div className="container-site pb-12 pt-32 md:pb-16 md:pt-44">
           <p className="font-bold text-amber-soft">{a.tag}, {a.date}</p>
-          <h1 className="display words mt-4 max-w-[22ch] text-[clamp(2.4rem,6.4vw,5.75rem)]"><Words text={a.title} /></h1>
+          <h1 className="display words mt-4 max-w-[10.4em] lg:max-w-[9.4em] text-[clamp(2.4rem,6.4vw,5.75rem)]"><Words text={a.title} /></h1>
         </div>
         <div className="serrated-top relative h-64 overflow-hidden sm:h-96 md:h-[34rem]">
           <Image data-g-zoom src={a.img} alt={a.title} fill sizes="100vw" className="object-cover will-change-transform" priority />

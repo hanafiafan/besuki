@@ -74,7 +74,8 @@ export default function PageHero({
         {pita && <Pita shape="sudut" seed={title} words={pita} tone={tapes[bg][0]} tone2={tapes[bg][1]} />}
         <div className={`container-site grid items-end ${photo || shown.length ? "md:min-h-[34rem] md:grid-cols-[1.15fr_1fr]" : ""}`}>
         <div className={`relative z-10 pb-10 pt-32 md:pr-8 ${photo || shown.length ? "md:pb-16 md:pt-48" : "md:pb-14 md:pt-44"}`}>
-          <h1 className={`display words text-[clamp(2.5rem,7vw,5.75rem)] ${photo || shown.length ? "max-w-[13ch]" : pita ? "max-w-[24ch] lg:max-w-[11ch]" : "max-w-[24ch]"}`}><Words text={title} /></h1>
+          {/* Lebar judul dalam em, bukan ch: ch berubah saat huruf asli menggantikan cadangan, dan judulnya ikut berganti baris. */}
+          <h1 className={`display words text-[clamp(2.5rem,7vw,5.75rem)] ${photo || shown.length ? "max-w-[6.1em] lg:max-w-[5.55em]" : pita ? "max-w-[11em] lg:max-w-[4.7em]" : "max-w-[11em]"}`}><Words text={title} /></h1>
           {lead && <p className="rise rise-3 mt-4 max-w-xl text-base leading-relaxed opacity-90 sm:text-lg md:mt-6 md:text-xl">{lead}</p>}
         </div>
 
@@ -83,7 +84,7 @@ export default function PageHero({
             {shown.map((src, i) => (
               <div key={src} data-ph-card className={`deal absolute will-change-transform ${slots[i]}`} style={{ ["--i" as string]: i }}>
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border-[6px] border-white/95 shadow-[0_28px_50px_-18px_rgb(10_18_48/0.65)]">
-                  <Image src={src} alt="" fill sizes="22vw" priority={i === 0} className="object-cover" />
+                  <Image src={src} alt="" fill sizes="(min-width: 768px) 22vw, 1px" priority={i === 0} className="object-cover" />
                 </div>
               </div>
             ))}

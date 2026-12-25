@@ -17,7 +17,7 @@ export default function ProdukPage() {
       <PageHero title="Produk Besuki" lead="Abon sapi dan abon ayam. Diolah di satu dapur, dari rebusan sampai kemasan." images={["/img/generated/product-abon-sapi.jpg", "/img/generated/product-abon-ayam.jpg", "/img/generated/abon-frying-fibers.jpg"]} />
       <SectionTabs section="Produk" current="/produk" />
       <ProductGrid />
-      <Pita seed="produk" shape="silang" tone="brick" tone2="amber" from="bg-cream" to="bg-navy" words={["Manis", "Pedas", "Original", "Serat panjang", "Ringan", "Gurih", "Renyah"]} />
+      <Pita seed="produk" shape="silang" tone="brick" tone2="amber" from="bg-navy" to="bg-navy" words={["Manis", "Pedas", "Original", "Serat panjang", "Ringan", "Gurih", "Renyah"]} />
       <BrandLines />
       <CtaPanel title="Ingin produk dengan merek Anda?" text="Besuki menerima pesanan maklon abon sapi dan abon ayam." href="/maklon" label="Lihat alur maklon" />
     </>

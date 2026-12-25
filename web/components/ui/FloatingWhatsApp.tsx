@@ -1,21 +1,25 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site, waLink } from "@/lib/data";
 
 // Tombol WhatsApp ringkas: nomornya baru terbuka saat disorot atau difokus, dan ia menyingkir
-// ketika footer (yang sudah memuat kontak lengkap) terlihat, supaya tidak menutupi isi halaman.
+// ketika ajakan penutup atau footer (yang sudah memuat kontak lengkap) terlihat, supaya tidak menutupi isi halaman.
 export default function FloatingWhatsApp() {
+  const pathname = usePathname();
   const [hidden, setHidden] = useState(false);
   const href = waLink("Halo Besuki, saya ingin berkonsultasi mengenai produk / layanan maklon.");
 
   useEffect(() => {
-    const footer = document.querySelector("footer");
-    if (!footer) return;
-    const io = new IntersectionObserver(([e]) => setHidden(e.isIntersecting));
-    io.observe(footer);
+    const seen = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+      setHidden(seen.size > 0);
+    });
+    document.querySelectorAll("footer, [data-cta]").forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [pathname]);
 
   if (!href) return null;
 

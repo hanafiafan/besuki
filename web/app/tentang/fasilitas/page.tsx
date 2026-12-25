@@ -29,7 +29,7 @@ export default function Page() {
           </li>
         ))}
       </ul>
-      <Pita seed="fasilitas" shape="miring" tone="brick" from="bg-mist" to="bg-navy" words={["Ketel stainless food-grade", "Moisture analyzer", "Continuous band sealer", "APD lengkap", "FIFO/FEFO", "CPPOB"]} />
+      <Pita seed="fasilitas" shape="miring" tone="brick" from="bg-navy" to="bg-navy" words={["Ketel stainless food-grade", "Moisture analyzer", "Continuous band sealer", "APD lengkap", "FIFO/FEFO", "CPPOB"]} />
       <CtaPanel bg="navy" title="Ingin berkunjung?" text="Hubungi kami lebih dulu agar kami bisa menyiapkan waktunya." href="/hubungi-kami" label="Hubungi kami" />
     </GsapPageMotion>
   );

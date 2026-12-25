@@ -25,7 +25,9 @@ export default function GsapPageMotion({ children }: { children: ReactNode }) {
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     // Yang sudah terlihat saat dimuat dibiarkan apa adanya, tanpa kedip.
-    const below = (node: Element) => node.getBoundingClientRect().top > window.innerHeight * 0.9;
+    // Semua posisi dibaca sekali di awal, sebelum ada gaya yang diubah.
+    const lower = new Set(Array.from(el.querySelectorAll("[data-g-portal], [data-g-left], [data-g-right], [data-g-stagger], [data-g-fan], [data-g-grow], [data-g-ink]")).filter((node) => node.getBoundingClientRect().top > window.innerHeight * 0.9));
+    const below = (node: Element) => lower.has(node);
 
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>("[data-g-portal]", el).filter(below).forEach((portal) => {

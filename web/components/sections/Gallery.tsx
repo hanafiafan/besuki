@@ -28,7 +28,7 @@ export default function Gallery() {
                 onClick={() => show(n)}
                 className="group relative block size-full overflow-hidden rounded-[1.25rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt"
               >
-                <Image src={g.src} alt="" fill sizes={span[n]?.includes("col") ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"} className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105" />
+                <Image priority={n === 0} src={g.src} alt="" fill sizes={span[n]?.includes("col") ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"} className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105" />
                 <span className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-navy-deep/85 to-transparent p-4 pt-10 text-left text-xs font-bold text-white transition-transform duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0 sm:text-sm">{g.alt}</span>
               </button>
           </Reveal>

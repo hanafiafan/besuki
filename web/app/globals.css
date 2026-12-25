@@ -13,9 +13,14 @@
   --color-ink: #0d1633;
   --color-muted: #4f5b78;
 
-  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-bricolage), "Besuki Cadangan", ui-sans-serif, system-ui, sans-serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+/* Huruf cadangan selama Bricolage dimuat, disamakan lebarnya supaya baris tidak berpindah saat huruf aslinya datang.
+   Judul memakai versi sempitnya karena .display dipadatkan 75%. */
+@font-face { font-family: "Besuki Cadangan"; src: local("Arial"), local("Roboto"); size-adjust: 103.7%; ascent-override: 89.7%; descent-override: 26%; line-gap-override: 0%; }
+@font-face { font-family: "Besuki Cadangan Sempit"; font-weight: 100 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Arial"); size-adjust: 69%; ascent-override: 134.8%; descent-override: 39.1%; line-gap-override: 0%; }
 
 /* Panggung gulir: hanya bila layar cukup lebar dan tinggi, dan gerak tidak dikurangi. */
 @custom-variant stage (@media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference));
@@ -27,7 +32,6 @@ body { background: var(--color-cream); color: var(--color-ink); caret-color: var
 :focus-visible { outline: 3px solid var(--color-amber); outline-offset: 3px; border-radius: 0.5rem; }
 a { text-underline-offset: 0.25em; }
 h1, h2, h3 { text-wrap: balance; }
-p { text-wrap: pretty; }
 
 /* Kontainer arsitektur seragam (1400px) agar tepi kiri/kanan seluruh halaman sejajar presisi. */
 .container-site {
@@ -42,6 +46,7 @@ p { text-wrap: pretty; }
 
 /* Judul: kapital, padat, tebal seperti cetakan kemasan dengan line-height proporsional. */
 .display {
+  font-family: var(--font-bricolage), "Besuki Cadangan Sempit", sans-serif;
   font-weight: 800;
   font-stretch: 75%;
   letter-spacing: -0.015em;

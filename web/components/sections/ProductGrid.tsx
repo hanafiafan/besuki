@@ -17,12 +17,12 @@ export default function ProductGrid() {
               <span className="relative block h-80 overflow-hidden sm:h-[28rem] md:absolute md:inset-x-0 md:top-0 md:h-[34rem]">
                 <Image src={p.img} alt="" fill sizes="(min-width: 768px) 60vw, 100vw" priority={i === 0} className="object-cover transition-transform duration-1000 ease-out-expo group-hover:scale-105" />
               </span>
-              <span className={`serrated-top relative -mt-6 flex flex-1 items-end justify-between gap-6 px-5 pb-8 pt-12 sm:px-8 md:mt-auto md:h-72 md:flex-none md:px-12 md:pb-10 ${tones[i % 2]}`}>
+              <span className={`serrated-top relative -mt-6 flex flex-1 items-end justify-between gap-5 px-5 pb-8 pt-12 sm:px-8 md:mt-auto md:h-80 md:flex-none md:px-8 md:pb-10 lg:h-72 lg:px-12 ${tones[i % 2]}`}>
                 <span className="md:self-start">
                   <span className="display block text-[clamp(3rem,6.4vw,6rem)] leading-[0.86]">{p.name}</span>
-                  <span className="mt-4 block max-w-[46ch] leading-relaxed opacity-90 md:min-w-[18rem]">{p.text}</span>
+                  <span className="mt-4 block max-w-[46ch] leading-relaxed opacity-90 lg:min-w-[18rem]">{p.text}</span>
                 </span>
-                <span className={`grid size-14 shrink-0 place-items-center rounded-full transition-transform duration-500 ease-out-expo group-hover:-rotate-45 md:size-20 ${pill[i % 2]}`}><ArrowIcon className="size-6 md:size-8" /></span>
+                <span className={`grid size-14 shrink-0 place-items-center rounded-full transition-transform duration-500 ease-out-expo group-hover:-rotate-45 lg:size-20 ${pill[i % 2]}`}><ArrowIcon className="size-6 lg:size-8" /></span>
               </span>
             </Link>
           </li>

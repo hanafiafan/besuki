@@ -13,7 +13,8 @@ export default function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Layar sentuh sudah punya guliran halus sendiri.
+    if (window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
 
     const lenis = new Lenis({
       duration: 1.15,
@@ -31,19 +32,18 @@ export default function SmoothScroll() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    // Refresh ScrollTrigger setelah font/gambar siap.
-    const t = setTimeout(() => ScrollTrigger.refresh(), 250);
-
     return () => {
-      clearTimeout(t);
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
   }, []);
 
   useEffect(() => {
-    const t = setTimeout(() => ScrollTrigger.refresh(), 180);
-    return () => clearTimeout(t);
+    // Ukur ulang sekali, setelah huruf siap dan halaman baru terpasang.
+    let t: ReturnType<typeof setTimeout>;
+    let gone = false;
+    document.fonts.ready.then(() => { if (!gone) t = setTimeout(() => ScrollTrigger.refresh(), 180); });
+    return () => { gone = true; clearTimeout(t); };
   }, [pathname]);
 
   return null;

@@ -8,6 +8,7 @@ import GsapPageMotion from "@/components/ui/GsapPageMotion";
 import Pita from "@/components/ui/Pita";
 import Milestones from "@/components/sections/Milestones";
 import Title from "@/components/ui/Title";
+import CopyNumber from "@/components/ui/CopyNumber";
 import { certifications, companyMetrics, companyValues, governancePillars, missions, site, vision } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -104,7 +105,7 @@ export default function TentangPage() {
             {certifications.map((c) => (
               <li key={c.code} data-g-item className="border-b border-navy/20 py-6">
                 <p className="text-sm font-bold text-cobalt">{c.category}</p>
-                <p className="display mt-1.5 text-2xl text-navy [overflow-wrap:anywhere] md:text-3xl">{c.code}</p>
+                <div className="mt-2 space-y-2">{c.code.split(" · ").map((n) => <CopyNumber key={n} text={n} />)}</div>
                 <p className="mt-2 max-w-[60ch] leading-relaxed text-muted">{c.detail}</p>
               </li>
             ))}

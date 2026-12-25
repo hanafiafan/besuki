@@ -32,11 +32,12 @@ export default function ProcessStage() {
         </div>
         <ol>
           {steps.map((s, i) => (
-            <li key={s.name} data-step className="flex flex-col justify-center border-t border-white/25 px-5 py-12 first:border-t-0 sm:px-8 lg:min-h-[86svh] lg:px-16 xl:pl-24">
-              <div className="relative mb-7 aspect-[16/10] overflow-hidden rounded-[1.5rem] lg:hidden">
-                <Image src={s.img} alt={s.name} fill sizes="100vw" className="object-cover" />
+            <li key={s.name} data-step className="flex flex-col justify-center border-t border-white/25 px-5 py-12 first:border-t-0 sm:px-8 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:items-center md:max-lg:gap-x-10 lg:min-h-[86svh] lg:px-16 xl:pl-24">
+              <div className="relative mb-7 aspect-[16/10] md:mb-0 md:aspect-square overflow-hidden rounded-[1.5rem] lg:hidden">
+                <Image src={s.img} alt={s.name} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
                 <span aria-hidden="true" className="display absolute bottom-0 left-0 bg-amber px-5 pb-1 pt-3 text-6xl text-navy-deep">{i + 1}</span>
               </div>
+              <div>
               <h2 className="display text-[clamp(2.1rem,4vw,3.75rem)]">{s.name}</h2>
               {s.temp && (
                 <div className="mt-6 max-w-lg border-y-[3px] border-amber py-4">
@@ -46,6 +47,7 @@ export default function ProcessStage() {
               )}
               <p className="mt-5 max-w-lg text-base leading-relaxed text-white/90 md:text-lg">{s.text}</p>
               <ul className="mt-5 max-w-lg space-y-2">{s.points.map((p) => <li key={p} className="flex gap-3 font-semibold"><span aria-hidden="true" className="mt-2.5 size-2 shrink-0 bg-amber" />{p}</li>)}</ul>
+              </div>
             </li>
           ))}
         </ol>

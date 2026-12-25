@@ -53,10 +53,6 @@ export default function Footer() {
           <p>NIB {site.nibBjhs}, Halal {site.halalNumber}</p>
           <MotionToggle className="py-0.5 font-bold text-white underline underline-offset-4 transition-colors hover:text-amber-soft motion-reduce:hidden" />
         </div>
-        {/* Nama merek selebar halaman, berdiri di tepi bawah layar. */}
-        <div aria-hidden="true" className="@container mt-4 overflow-hidden">
-          <p className="display h-[0.7em] whitespace-nowrap text-[48cqw] leading-[0.8] text-amber">Besuki</p>
-        </div>
       </div>
     </Panel>
   );

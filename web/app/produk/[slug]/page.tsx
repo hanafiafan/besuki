@@ -21,7 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = productList.find((x) => x.slug === slug);
-  return p ? { title: p.name, description: p.text } : {};
+  return p ? { title: p.name, description: p.text, openGraph: { type: "website", locale: "id_ID", siteName: "Besuki", images: [p.img] } } : {};
 }
 
 export default async function ProductPage({ params }: Props) {

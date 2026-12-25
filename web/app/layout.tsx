@@ -8,7 +8,7 @@ import ScrollProgress from "@/components/ui/ScrollProgress";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
 
-const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], axes: ["opsz", "wdth"] });
+const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], axes: ["opsz", "wdth"], adjustFontFallback: false }); // Huruf cadangannya diatur di globals.css.
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://prod1.besukijaya.co.id"),
@@ -25,6 +25,8 @@ const orgLd = {
   "@type": "Organization",
   name: "CV Besuki Jaya Hanuris Sejahtera",
   alternateName: ["Besuki", "BJHS", "CV Besuki Jaya Abadi"],
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://prod1.besukijaya.co.id",
+  logo: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://prod1.besukijaya.co.id"}/logo/05-horizontal-navy.svg`,
   foundingDate: "1984",
   founder: { "@type": "Person", name: "Winoto" },
   email: "besukijayahanuris@gmail.com",

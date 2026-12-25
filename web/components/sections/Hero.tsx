@@ -61,7 +61,7 @@ export default function Hero() {
           ))}
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-cobalt via-cobalt/90 to-cobalt/10 md:hidden" aria-hidden="true" />
-        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,var(--color-cobalt)_36%,rgb(36_71_181/0.85)_50%,transparent_70%)] md:block" aria-hidden="true" />
+        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,var(--color-cobalt)_56%,rgb(36_71_181/0.8)_68%,transparent_92%)] md:block lg:bg-[linear-gradient(90deg,var(--color-cobalt)_36%,rgb(36_71_181/0.85)_50%,transparent_70%)]" aria-hidden="true" />
 
         {/* Label miring maklon yang mengayun saat digulir */}
         <div aria-hidden="true" data-hero-tag className="deal absolute left-[50%] top-[17%] hidden will-change-transform xl:block" style={{ ["--i" as string]: 6 }}>

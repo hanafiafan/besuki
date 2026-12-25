@@ -79,8 +79,8 @@ export default function Pita({
       strips.forEach((s) => { s.unit = s.node.scrollWidth / 2; });
       paths.forEach((p) => { p.unit = p.node.getComputedTextLength() / p.reps; });
     };
-    measure();
-    document.fonts?.ready.then(measure);
+    let shown = false;
+    document.fonts?.ready.then(() => { if (shown) measure(); });
 
     let raf = 0;
     let last = 0;
@@ -105,14 +105,16 @@ export default function Pita({
       paths.forEach((p) => p.node.setAttribute("startOffset", String(-p.pos)));
     };
 
-    // Hanya bergerak saat terlihat.
+    // Hanya bergerak, dan baru diukur, saat terlihat.
     const io = new IntersectionObserver(([e]) => {
       cancelAnimationFrame(raf);
-      if (e.isIntersecting) { last = performance.now(); lastY = window.scrollY; raf = requestAnimationFrame(frame); }
+      shown = e.isIntersecting;
+      if (shown) { measure(); last = performance.now(); lastY = window.scrollY; raf = requestAnimationFrame(frame); }
     }, { rootMargin: "10% 0px" });
     io.observe(el);
-    window.addEventListener("resize", measure);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); window.removeEventListener("resize", measure); };
+    const onResize = () => { if (shown) measure(); };
+    window.addEventListener("resize", onResize);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); window.removeEventListener("resize", onResize); };
   }, []);
 
   const strip = { words, speed, phase };
@@ -126,13 +128,7 @@ export default function Pita({
     );
   }
 
-  const seam = (
-    <>
-      <span className={`absolute inset-x-0 top-0 h-1/2 ${from}`} />
-      <span className={`absolute inset-x-0 bottom-0 h-1/2 ${to}`} />
-    </>
-  );
-
+  // Pertemuan warna seksi atas (`from`) dan bawah (`to`) mengikuti garis tengah pita, jadi selalu tertutup pita.
   if (shape === "gelombang") {
     const chars = words.join("").length + words.length * 5;
     const reps = Math.ceil(105 / chars) + 2;
@@ -141,9 +137,10 @@ export default function Pita({
     const a = amp * flip;
     const d = `M-160 ${mid} C 40 ${mid - a * 2}, 220 ${mid - a * 1.5}, 420 ${mid} S 800 ${mid + a * 1.7}, 980 ${mid} S 1380 ${mid - a * 1.6}, 1620 ${mid + a * 0.5}`;
     return (
-      <div ref={root} aria-hidden="true" className="relative select-none overflow-hidden">
-        {seam}
+      <div ref={root} aria-hidden="true" className={`relative select-none overflow-hidden ${from}`}>
+        <span className={`absolute inset-x-0 bottom-0 h-1 ${to}`} />
         <svg viewBox="0 0 1440 320" className="relative left-1/2 block w-[max(100%,56rem)] -translate-x-1/2">
+          <path d={`${d} V 330 H -160 Z`} fill={`var(--color-${to.slice(3)})`} />
           <path d={d} fill="none" stroke="var(--color-navy-deep)" strokeOpacity="0.18" strokeWidth="78" transform="translate(0 12)" />
           <path id={uid} d={d} fill="none" stroke="currentColor" strokeWidth="78" className={tones[tone].ribbon} />
           <text dy="14" className={`display text-[42px] ${tones[tone].ink}`} style={{ whiteSpace: "pre" }}>
@@ -157,8 +154,8 @@ export default function Pita({
   const place = "absolute left-1/2 top-1/2 w-[112vw]";
   const turn = (deg: number) => ({ transform: `translate(-50%,-50%) rotate(${deg}deg)` });
   return (
-    <div ref={root} aria-hidden="true" className={`relative select-none overflow-hidden ${shape === "silang" ? "h-44 md:h-72" : "h-36 md:h-56"}`}>
-      {seam}
+    <div ref={root} aria-hidden="true" className={`relative select-none overflow-hidden ${from} ${shape === "silang" ? "h-44 md:h-72" : "h-36 md:h-56"}`}>
+      <span className={`absolute left-1/2 top-1/2 h-[60vw] w-[120vw] origin-top ${to}`} style={{ transform: `translateX(-50%) rotate(${flip * angle}deg)` }} />
       {shape === "silang" && <div className={place} style={turn(-flip * (angle + 1.2))}><Strip {...strip} tone={tone2} dir={-dir} phase={phase + 4} /></div>}
       <div className={`${place} shadow-[0_18px_30px_-14px_rgb(10_18_48/0.45)]`} style={turn(flip * angle)}><Strip {...strip} tone={tone} dir={dir} /></div>
     </div>
