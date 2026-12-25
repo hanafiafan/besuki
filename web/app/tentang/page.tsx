@@ -5,9 +5,10 @@ import PageHero from "@/components/ui/PageHero";
 import Panel from "@/components/ui/Panel";
 import PillButton from "@/components/ui/PillButton";
 import GsapPageMotion from "@/components/ui/GsapPageMotion";
-import Timeline from "@/components/ui/Timeline";
+import Pita from "@/components/ui/Pita";
+import Milestones from "@/components/sections/Milestones";
 import Title from "@/components/ui/Title";
-import { certifications, companyMetrics, companyValues, governancePillars, milestones, missions, site, vision } from "@/lib/data";
+import { certifications, companyMetrics, companyValues, governancePillars, missions, site, vision } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Tentang",
@@ -53,41 +54,36 @@ export default function TentangPage() {
         </dl>
       </Panel>
 
-      {/* Visi & Misi resmi */}
-      <Panel className="bg-navy py-14 text-white md:py-20">
-        <div className="container-site grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
-          <div data-g-left className="will-change-transform">
-            <Title size="xl">Visi kami</Title>
-            <blockquote className="mt-6 border-l-4 border-amber pl-5 text-lg leading-relaxed text-white/90 md:text-xl">
-              &ldquo;{vision}&rdquo;
-            </blockquote>
-          </div>
-          <div data-g-stagger>
+      <Pita seed="tentang" shape="gelombang" tone="brick" from="bg-cream" to="bg-navy" words={["Sejak 1984", "Dari dapur Pak Winoto", "Besuki, Ampel", "Boyolali", "Abon sapi", "Abon ayam"]} />
+
+      {/* Visi & Misi resmi: visinya dibaca besar, kata demi kata terisi saat digulir. */}
+      <Panel className="bg-navy pb-16 pt-6 text-white md:pb-24">
+        <div className="container-site">
+          <h2 className="font-extrabold text-amber md:text-lg">Visi kami</h2>
+          <p data-g-ink className="mt-4 max-w-[30ch] text-[clamp(1.75rem,4.1vw,3.75rem)] font-extrabold leading-[1.08] tracking-[-0.02em] [font-stretch:85%]">
+            {vision.split(" ").map((w, i) => <span key={i}>{w} </span>)}
+          </p>
+          <div className="mt-16 grid gap-8 md:mt-24 lg:grid-cols-[1fr_2.2fr] lg:gap-16">
             <Title size="xl">Misi kami</Title>
-            <ol className="mt-6 divide-y divide-white/15 border-t border-white/15">
+            <ul data-g-stagger className="grid gap-x-12 sm:grid-cols-2">
               {missions.map((item, i) => (
-                <li key={item} data-g-item className="flex gap-4 py-4 text-base leading-relaxed text-white/90 will-change-transform md:text-lg">
-                  <span className="display shrink-0 text-2xl text-amber">0{i + 1}</span>
-                  <span>{item}</span>
-                </li>
+                <li key={item} data-g-item className={`border-t border-white/30 py-6 text-base leading-relaxed text-white/90 md:text-lg ${i === missions.length - 1 ? "sm:col-span-2" : ""}`}>{item}</li>
               ))}
-            </ol>
+            </ul>
           </div>
         </div>
       </Panel>
 
-      {/* Nilai perusahaan resmi */}
-      <Panel className="bg-amber py-14 text-navy-deep md:py-20">
+      {/* Nilai perusahaan resmi: kartu menumpuk seperti kemasan di rak. */}
+      <Panel sticky className="bg-amber py-14 text-navy-deep md:py-20">
         <div className="container-site">
           <Title size="xl" className="max-w-[16ch]">Nilai inti perusahaan</Title>
-          <ul data-g-fan className="mt-12 grid gap-6 md:grid-cols-3">
-            {companyValues.map((w) => (
-              <li key={w.title} data-g-card className="will-change-transform">
-                <div className="h-full rounded-[1.75rem]">
-                  <div className="h-full rounded-[1.75rem] border border-navy-deep/15 bg-cream/90 p-7 shadow-sm">
-                    <h3 className="display text-3xl text-navy md:text-4xl">{w.title}</h3>
-                    <p className="mt-3 text-base leading-relaxed text-navy-deep/80 md:text-lg">{w.text}</p>
-                  </div>
+          <ul className="mt-10">
+            {companyValues.map((w, i) => (
+              <li key={w.title} className="mb-5 last:mb-0 md:sticky" style={{ top: `calc(6.5rem + ${i * 1.75}rem)` }}>
+                <div className={`grid gap-6 rounded-[2rem] p-7 md:min-h-[24rem] md:grid-cols-[1.6fr_1fr] md:items-end md:p-12 ${["bg-cream text-navy", "bg-cobalt text-white", "bg-navy-deep text-white"][i]}`}>
+                  <h3 className="display self-start text-[clamp(2.9rem,9.5vw,8.5rem)] leading-[0.86]">{w.title}</h3>
+                  <p className="text-base leading-relaxed opacity-90 md:text-lg">{w.text}</p>
                 </div>
               </li>
             ))}
@@ -116,12 +112,7 @@ export default function TentangPage() {
         </div>
       </Panel>
 
-      <Panel className="bg-mist py-12 md:py-16">
-        <div className="container-site">
-          <Title size="xl" className="mb-12 max-w-[16ch] text-navy md:mb-16">Tonggak perjalanan Besuki</Title>
-          <Timeline items={milestones.map((m) => ({ title: m.title, text: m.text, tag: m.year }))} />
-        </div>
-      </Panel>
+      <Milestones />
 
       <Panel id="tata-kelola" className="scroll-mt-28 bg-cream py-12 md:py-16">
         <div className="container-site">

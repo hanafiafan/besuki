@@ -5,6 +5,8 @@ import PageHero from "@/components/ui/PageHero";
 import Panel from "@/components/ui/Panel";
 import PillButton from "@/components/ui/PillButton";
 import Reveal from "@/components/ui/Reveal";
+import GsapPageMotion from "@/components/ui/GsapPageMotion";
+import Pita from "@/components/ui/Pita";
 import Title from "@/components/ui/Title";
 import Accordion from "@/components/ui/Accordion";
 import CtaPanel from "@/components/ui/CtaPanel";
@@ -20,7 +22,7 @@ const tilt = ["-rotate-6", "rotate-3", "-rotate-2"];
 
 export default function MaklonPage() {
   return (
-    <>
+    <GsapPageMotion>
       <PageHero
         title="Merek Anda, dapur kami"
         lead="Layanan maklon (OEM), white label, dan private label abon sapi dan abon ayam berstandar BPOM RI MD, Halal BPJPH, dan CPPOB."
@@ -32,8 +34,10 @@ export default function MaklonPage() {
       {/* 8 Tahap Alur Kerja Sama Resmi */}
       <MaklonWorkflowStage />
 
+      <Pita seed="maklon" shape="silang" tone="brick" tone2="cobalt" from="bg-navy" to="bg-navy" words={["OEM", "White label", "Private label", "MOQ fleksibel", "Resep dirahasiakan", "Merek Anda"]} />
+
       {/* Keunggulan Bermitra dengan Besuki */}
-      <Panel className="bg-navy py-16 text-white md:py-20">
+      <Panel className="bg-navy pb-20 pt-8 text-white md:pb-28">
         <div className="container-site">
           <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <div>
@@ -41,14 +45,26 @@ export default function MaklonPage() {
             </div>
             <Reveal delay={200}><PillButton href="/tentang#legalitas" variant="amber">Lihat sertifikasi</PillButton></Reveal>
           </div>
-          <ul className="grid gap-x-10 border-t border-white/25 sm:grid-cols-2 lg:grid-cols-3">
-            {maklonAdvantages.map((a) => (
-              <li key={a.title} className="border-b border-white/25 py-7">
-                <h3 className="display text-2xl text-amber md:text-3xl">{a.title}</h3>
-                <p className="mt-2 max-w-[44ch] leading-relaxed text-white/85">{a.text}</p>
-              </li>
+          {/* Tiga kolom bergeser beda laju; kolom tengah dibuka foto. */}
+          <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3 lg:pt-6">
+            {[0, 1, 2].map((c) => (
+              <div key={c} data-g-drift={[36, -28, 60][c]} className={`flex flex-col gap-5 will-change-transform lg:gap-8 ${["", "lg:pt-16", "sm:max-lg:col-span-2 lg:pt-28"][c]}`}>
+                {c === 1 && (
+                  <div className="relative aspect-[5/4] overflow-hidden rounded-[1.75rem] max-sm:hidden">
+                    <Image src="/img/generated/maklon-sampel.jpg" alt="Sesi konsultasi sampel dan prototipe kemasan bersama mitra" fill sizes="(min-width: 1024px) 28rem, 50vw" className="object-cover" />
+                  </div>
+                )}
+                <ul className="flex flex-col gap-5 lg:gap-8">
+                  {maklonAdvantages.slice([0, 4, 6][c], [4, 6, 9][c]).map((a) => (
+                    <li key={a.title} className="border-t-[3px] border-amber pt-4">
+                      <h3 className="display text-3xl md:text-4xl">{a.title}</h3>
+                      <p className="mt-3 max-w-[44ch] leading-relaxed text-white/85">{a.text}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </Panel>
 
@@ -91,6 +107,6 @@ export default function MaklonPage() {
       </Panel>
 
       <CtaPanel bg="navy" title="Siap memulai?" text="Isi kebutuhan Anda atau konsultasi langsung via WhatsApp, kami balas dengan penawaran." href="/maklon/penawaran" label="Minta penawaran" />
-    </>
+    </GsapPageMotion>
   );
 }

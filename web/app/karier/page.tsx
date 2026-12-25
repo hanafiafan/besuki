@@ -5,6 +5,7 @@ import Panel from "@/components/ui/Panel";
 import GsapPageMotion from "@/components/ui/GsapPageMotion";
 import Reveal from "@/components/ui/Reveal";
 import SectionTabs from "@/components/ui/SectionTabs";
+import Pita from "@/components/ui/Pita";
 import Title from "@/components/ui/Title";
 import CareerJobs from "@/components/sections/CareerJobs";
 import ContactForm from "@/components/forms/ContactForm";
@@ -29,18 +30,21 @@ export default function Page() {
       <Panel className="bg-cream py-12 md:py-16">
         <div className="container-site">
         <Title size="xl" className="max-w-[14ch] text-navy">Nilai dan budaya kerja</Title>
-        <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Empat blok menaik, setinggi langkah berikutnya. */}
+        <ul data-g-grow className="mt-10 grid items-end gap-3 sm:grid-cols-2 lg:-mt-10 lg:grid-cols-4 lg:gap-0">
           {careerBenefits.map((b, i) => (
-            <Reveal as="li" key={b.title} variant={i % 2 === 0 ? "tilt-l" : "rise-scale"} delay={i * 90} className="border-t-4 border-brick pt-5">
-              <h3 className="display text-2xl text-navy">{b.title}</h3>
-              <p className="mt-3 leading-relaxed text-muted">{b.text}</p>
-            </Reveal>
+            <li key={b.title} data-g-item className={`flex h-full flex-col justify-between gap-8 p-6 md:p-8 lg:h-auto ${["bg-brown text-white lg:min-h-[20rem]", "bg-amber text-navy-deep lg:min-h-[24rem]", "bg-cobalt text-white lg:min-h-[28rem]", "bg-navy text-white lg:min-h-[32rem]"][i]}`}>
+              <h3 className="display text-3xl md:text-4xl">{b.title}</h3>
+              <p className="leading-relaxed opacity-90">{b.text}</p>
+            </li>
           ))}
         </ul>
         </div>
       </Panel>
 
-      <Panel className="bg-mist py-12 md:py-16">
+      <Pita seed="karier" shape="miring" tone="amber" from="bg-cream" to="bg-mist" words={["Teliti", "Jujur", "Mau belajar", "Magang SMK", "PKL mahasiswa", "Dapur", "Lab QC", "Pemasaran digital"]} />
+
+      <Panel className="bg-mist pb-14 pt-6 md:pb-20">
         <div className="container-site">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <Title size="xl" className="text-navy">Informasi rekrutmen</Title>

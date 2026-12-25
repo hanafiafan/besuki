@@ -11,7 +11,12 @@ gsap.registerPlugin(ScrollTrigger);
 // - [data-g-left/right] : masuk sekali dari sisi
 // - [data-g-stagger] : [data-g-item] masuk berurutan, sekali
 // - [data-g-fan]     : [data-g-card] dibagikan seperti kartu, sekali
-// Teks dan formulir tidak pernah diikat ke posisi gulir, supaya tidak tertahan setengah transparan.
+// - [data-g-grow]   : [data-g-item] tumbuh dari bawah berurutan, sekali
+// - [data-g-zoom]   : foto penuh mundur pelan saat bagiannya masuk
+// - [data-g-drift]  : kolom bergeser beda laju (nilai = jarak px, layar lebar saja)
+// - [data-g-slide]  : tulisan raksasa dekoratif bergeser mendatar (nilai = persen)
+// - [data-g-ink]    : satu kalimat besar terisi kata demi kata, tuntas sebelum tengah layar
+// Selain itu, teks dan formulir tidak diikat ke posisi gulir, supaya tidak tertahan setengah transparan.
 export default function GsapPageMotion({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
 
@@ -48,6 +53,30 @@ export default function GsapPageMotion({ children }: { children: ReactNode }) {
         const items = Array.from(group.querySelectorAll<HTMLElement>("[data-g-card]"));
         const mid = (items.length - 1) / 2;
         gsap.from(items, { x: (i) => (i - mid) * -60, y: 60, rotate: (i) => (i - mid) * 6, opacity: 0, stagger: 0.08, duration: 0.9, ease: "power3.out", scrollTrigger: once(group) });
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-g-grow]", el).filter(below).forEach((group) => {
+        gsap.from(group.querySelectorAll("[data-g-item]"), { clipPath: "inset(100% 0% 0% 0%)", stagger: 0.12, duration: 1, ease: "expo.out", clearProps: "clipPath", scrollTrigger: { trigger: group, start: "top 75%", once: true } });
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-g-zoom]", el).forEach((img) => {
+        gsap.fromTo(img, { scale: 1.18 }, { scale: 1, ease: "none", scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "top top", scrub: 0.6 } });
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-g-slide]", el).forEach((word) => {
+        const d = Number(word.dataset.gSlide);
+        gsap.fromTo(word, { xPercent: d }, { xPercent: -d, ease: "none", scrollTrigger: { trigger: word.parentElement, start: "top bottom", end: "bottom top", scrub: 0.6 } });
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-g-ink]", el).filter(below).forEach((text) => {
+        gsap.fromTo(text.children, { opacity: 0.3 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: text, start: "top 85%", end: "center 50%", scrub: 0.4 } });
+      });
+
+      gsap.matchMedia().add("(min-width: 1024px)", () => {
+        gsap.utils.toArray<HTMLElement>("[data-g-drift]", el).forEach((col) => {
+          const d = Number(col.dataset.gDrift);
+          gsap.fromTo(col, { y: d }, { y: -d, ease: "none", scrollTrigger: { trigger: col.parentElement, start: "top bottom", end: "bottom top", scrub: 0.6 } });
+        });
       });
     }, el);
 

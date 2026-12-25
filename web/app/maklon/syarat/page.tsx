@@ -5,7 +5,9 @@ import SectionTabs from "@/components/ui/SectionTabs";
 import GsapPageMotion from "@/components/ui/GsapPageMotion";
 import CtaPanel from "@/components/ui/CtaPanel";
 import Title from "@/components/ui/Title";
-import { maklonTerms, prepare } from "@/lib/data";
+import Pita from "@/components/ui/Pita";
+import PrepareChecklist from "@/components/sections/PrepareChecklist";
+import { maklonTerms } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Syarat Kerja Sama Maklon", description: "Ketentuan maklon Besuki, pembagian peran pabrik vs mitra, dan data yang perlu Anda siapkan." };
 
@@ -21,7 +23,7 @@ const responsibilities = [
 export default function Page() {
   return (
     <GsapPageMotion>
-      <PageHero title="Syarat kerja sama" lead="Ketentuan maklon (OEM & White Label), pembagian peran pabrik vs mitra, serta data yang sebaiknya Anda siapkan." bg="brown" />
+      <PageHero title="Syarat kerja sama" lead="Ketentuan maklon (OEM & White Label), pembagian peran pabrik vs mitra, serta data yang sebaiknya Anda siapkan." bg="brown" pita={["MOQ fleksibel", "Formula dirahasiakan", "CPPOB", "Sampel dulu"]} />
       <SectionTabs section="Maklon & Mitra" current="/maklon/syarat" />
       <Panel className="bg-cream">
         <div className="container-site grid gap-12 py-12 md:grid-cols-2 md:py-16">
@@ -38,16 +40,7 @@ export default function Page() {
           </div>
           <div data-g-right className="will-change-transform">
             <Title size="xl" className="text-navy">Yang perlu disiapkan</Title>
-            <ul data-g-stagger className="mt-8 space-y-4">
-              {prepare.map((p) => (
-                <li key={p} data-g-item className="flex gap-4 text-base will-change-transform md:text-lg">
-                  <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-cobalt text-white" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 5 5L20 7" /></svg>
-                  </span>
-                  {p}
-                </li>
-              ))}
-            </ul>
+            <PrepareChecklist />
           </div>
         </div>
       </Panel>
@@ -81,6 +74,7 @@ export default function Page() {
         </div>
       </Panel>
 
+      <Pita seed="syarat" shape="miring" tone="cobalt" from="bg-mist" to="bg-amber" words={["Bahan baku", "Formulasi", "Produksi", "Uji kadar air", "Kemasan", "Legalitas", "Pengiriman"]} />
       <CtaPanel title="Sudah punya datanya?" text="Kirim permintaan penawaran. Yang belum lengkap kita bahas bersama." href="/maklon/penawaran" label="Minta penawaran" />
     </GsapPageMotion>
   );

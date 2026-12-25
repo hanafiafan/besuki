@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Panel from "@/components/ui/Panel";
+import Pita, { type PitaTone } from "@/components/ui/Pita";
 import Seal from "@/components/ui/Seal";
 import { Words } from "@/components/ui/Title";
 
@@ -17,6 +18,10 @@ const bgs = {
   amber: { panel: "bg-amber text-navy-deep", seal: "text-navy" },
 };
 
+const tapes: Record<keyof typeof bgs, [PitaTone, PitaTone]> = {
+  cobalt: ["amber", "navy"], navy: ["amber", "cobalt"], brown: ["amber", "navy"], amber: ["cobalt", "brick"],
+};
+
 const fans: Record<number, string[]> = {
   1: ["left-[22%] top-[16%] w-[52%] rotate-[-5deg]"],
   2: ["left-[6%] top-[24%] w-[44%] rotate-[-8deg]", "left-[44%] top-[16%] w-[44%] rotate-[6deg]"],
@@ -26,10 +31,10 @@ const fans: Record<number, string[]> = {
 // Tiga bentuk, dipilih menurut tugas halaman:
 // - `photo`: satu foto besar bertepi gerigi sachet, untuk halaman cerita dan tempat.
 // - `images`: kipas foto, untuk produk dan galeri.
-// - tanpa keduanya: ringkas, supaya formulir dan daftar langsung terlihat.
+// - tanpa keduanya: ringkas, supaya formulir dan daftar langsung terlihat. `pita` mengisi sisi kanannya.
 export default function PageHero({
-  title, lead, bg = "cobalt", images = [], photo,
-}: { title: string; lead?: string; bg?: keyof typeof bgs; images?: string[]; photo?: string }) {
+  title, lead, bg = "cobalt", images = [], photo, pita,
+}: { title: string; lead?: string; bg?: keyof typeof bgs; images?: string[]; photo?: string; pita?: string[] }) {
   const root = useRef<HTMLDivElement>(null);
   const shown = [...new Set(images)].slice(0, 3);
   const slots = fans[shown.length] ?? [];
@@ -66,9 +71,10 @@ export default function PageHero({
   return (
     <div ref={root}>
       <Panel className={`relative overflow-hidden ${tone.panel}`}>
+        {pita && <Pita shape="sudut" seed={title} words={pita} tone={tapes[bg][0]} tone2={tapes[bg][1]} />}
         <div className={`container-site grid items-end ${photo || shown.length ? "md:min-h-[34rem] md:grid-cols-[1.15fr_1fr]" : ""}`}>
         <div className={`relative z-10 pb-10 pt-32 md:pr-8 ${photo || shown.length ? "md:pb-16 md:pt-48" : "md:pb-14 md:pt-44"}`}>
-          <h1 className={`display words text-[clamp(2.5rem,7vw,5.75rem)] ${photo || shown.length ? "max-w-[13ch]" : "max-w-[24ch]"}`}><Words text={title} /></h1>
+          <h1 className={`display words text-[clamp(2.5rem,7vw,5.75rem)] ${photo || shown.length ? "max-w-[13ch]" : pita ? "max-w-[24ch] lg:max-w-[11ch]" : "max-w-[24ch]"}`}><Words text={title} /></h1>
           {lead && <p className="rise rise-3 mt-4 max-w-xl text-base leading-relaxed opacity-90 sm:text-lg md:mt-6 md:text-xl">{lead}</p>}
         </div>
 

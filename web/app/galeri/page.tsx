@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/ui/PageHero";
 import SectionTabs from "@/components/ui/SectionTabs";
+import Pita from "@/components/ui/Pita";
 import CtaPanel from "@/components/ui/CtaPanel";
 import Gallery from "@/components/sections/Gallery";
 
@@ -14,6 +15,7 @@ export default function Page() {
       <section className="bg-cream py-8 md:py-12">
         <div className="container-site"><Gallery /></div>
       </section>
+      <Pita seed="galeri" shape="silang" tone="cobalt" tone2="brick" from="bg-cream" to="bg-amber" words={["Dapur", "Rempah", "Serat", "Pengemasan", "Lab QC", "Gudang"]} />
       <CtaPanel title="Mau lihat langsung?" text="Kabari kami lebih dulu, supaya ada yang menyambut dan menemani Anda berkeliling." href="/hubungi-kami" label="Atur kunjungan" />
     </>
   );

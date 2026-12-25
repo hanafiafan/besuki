@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import MotionToggle from "@/components/ui/MotionToggle";
 import Panel from "@/components/ui/Panel";
 import { site, waLink } from "@/lib/data";
 import { mainNav } from "@/lib/nav";
@@ -50,6 +51,7 @@ export default function Footer() {
         <div className="flex flex-wrap justify-between gap-x-8 gap-y-1 border-t border-white/25 py-6 text-sm text-white/85">
           <p>© 2026 {site.name}</p>
           <p>NIB {site.nibBjhs}, Halal {site.halalNumber}</p>
+          <MotionToggle className="py-0.5 font-bold text-white underline underline-offset-4 transition-colors hover:text-amber-soft motion-reduce:hidden" />
         </div>
         {/* Nama merek selebar halaman, berdiri di tepi bawah layar. */}
         <div aria-hidden="true" className="@container mt-4 overflow-hidden">

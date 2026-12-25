@@ -5,6 +5,7 @@ import PageHero from "@/components/ui/PageHero";
 import Panel from "@/components/ui/Panel";
 import PillButton from "@/components/ui/PillButton";
 import GsapPageMotion from "@/components/ui/GsapPageMotion";
+import Pita from "@/components/ui/Pita";
 import Title from "@/components/ui/Title";
 import ContactForm from "@/components/forms/ContactForm";
 import { site, subjects, waLink } from "@/lib/data";
@@ -29,7 +30,7 @@ export default function ContactPage({ searchParams }: Props) {
 
   return (
     <GsapPageMotion>
-      <PageHero title="Hubungi Besuki" lead="Tanya produk, rencanakan maklon (OEM & White Label), atau ajak kami bekerja sama distribusi." bg="amber" />
+      <PageHero title="Hubungi Besuki" lead="Tanya produk, rencanakan maklon (OEM & White Label), atau ajak kami bekerja sama distribusi." bg="amber" pita={["WhatsApp", "Email", "Kunjungan", "Halo Besuki"]} />
       <SectionTabs section="Kontak & Karier" current="/hubungi-kami" />
       <Panel sticky className="bg-mist">
         <div className="container-site grid gap-12 py-12 md:grid-cols-[1fr_1.3fr] md:py-16">
@@ -76,6 +77,7 @@ export default function ContactPage({ searchParams }: Props) {
           </div>
         </div>
       </Panel>
+      <Pita seed="kontak" shape="gelombang" tone="amber" from="bg-mist" to="bg-cobalt" words={["Halo Besuki", "Tanya produk", "Rencanakan maklon", "Atur kunjungan", "0851-2466-9498"]} />
     </GsapPageMotion>
   );
 }

@@ -7,7 +7,7 @@ import { brandLines } from "@/lib/data";
 export default function BrandLines() {
   return (
     <Panel className="bg-navy text-white">
-      <div className="container-site grid gap-8 py-14 md:py-20 lg:grid-cols-[1fr_2.2fr] lg:gap-16">
+      <div className="container-site grid gap-8 pb-14 pt-8 md:pb-24 lg:grid-cols-[1fr_2.2fr] lg:gap-16">
         <div>
           <Title size="xl">Merek dari dapur kami</Title>
           <p className="mt-4 max-w-sm leading-relaxed text-white/85 md:text-lg">Cari nama ini di kemasannya. Semuanya abon yang kami masak sendiri.</p>

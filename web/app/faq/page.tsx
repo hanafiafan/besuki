@@ -5,6 +5,7 @@ import SectionTabs from "@/components/ui/SectionTabs";
 import Accordion from "@/components/ui/Accordion";
 import CtaPanel from "@/components/ui/CtaPanel";
 import GsapPageMotion from "@/components/ui/GsapPageMotion";
+import Pita from "@/components/ui/Pita";
 import Title from "@/components/ui/Title";
 import { faqs, generalFaqs } from "@/lib/data";
 
@@ -13,7 +14,7 @@ export const metadata: Metadata = { title: "Tanya Jawab", description: "Jawaban 
 export default function Page() {
   return (
     <GsapPageMotion>
-      <PageHero title="Tanya jawab" lead="Jawaban untuk pertanyaan yang paling sering kami terima seputar produk, legalitas, dan maklon." bg="cobalt" />
+      <PageHero title="Tanya jawab" lead="Jawaban untuk pertanyaan yang paling sering kami terima seputar produk, legalitas, dan maklon." bg="cobalt" pita={["Halal?", "MOQ?", "Bisa kunjungan?", "Bisa sampel?"]} />
       <SectionTabs section="Kontak & Karier" current="/faq" />
       <Panel sticky className="bg-cream py-12 md:py-16">
         <div className="container-site">
@@ -31,6 +32,7 @@ export default function Page() {
           </div>
         </div>
       </Panel>
+      <Pita seed="faq" shape="gelombang" tone="brick" from="bg-cream" to="bg-amber" words={["Halal?", "Ada BPOM?", "Minimal pesan berapa?", "Bisa minta sampel?", "Boleh berkunjung?", "Bisa pakai merek sendiri?"]} />
       <CtaPanel title="Belum terjawab?" text="Kirim pertanyaan Anda, tim kami membalas secepatnya." href="/hubungi-kami" label="Hubungi kami" />
     </GsapPageMotion>
   );

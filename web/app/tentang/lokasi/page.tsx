@@ -4,6 +4,7 @@ import Panel from "@/components/ui/Panel";
 import PillButton from "@/components/ui/PillButton";
 import SectionTabs from "@/components/ui/SectionTabs";
 import GsapPageMotion from "@/components/ui/GsapPageMotion";
+import Pita from "@/components/ui/Pita";
 import Title from "@/components/ui/Title";
 import { site, waLink } from "@/lib/data";
 
@@ -15,7 +16,7 @@ export default function Page() {
   const wa = waLink("Halo Besuki, saya ingin menjadwalkan kunjungan ke pabrik di Ampel, Boyolali.");
   return (
     <GsapPageMotion>
-      <PageHero title="Lokasi" lead="Pabrik dan dapur kami berada di Besuki, Desa Tanduk, Kecamatan Ampel, Boyolali." bg="amber" />
+      <PageHero title="Lokasi" lead="Pabrik dan dapur kami berada di Besuki, Desa Tanduk, Kecamatan Ampel, Boyolali." bg="amber" pita={["Ampel, Boyolali", "57352", "Jawa Tengah"]} />
       <SectionTabs section="Tentang" current="/tentang/lokasi" />
       <Panel className="bg-mist">
         <div className="relative">
@@ -42,6 +43,7 @@ export default function Page() {
           </div>
         </div>
       </Panel>
+      <Pita seed="lokasi" shape="miring" tone="amber" from="bg-mist" to="bg-cobalt" words={["Kabari dulu lewat WhatsApp", "Besuki RT 02/RW 03", "Desa Tanduk", "Kecamatan Ampel", "Boyolali 57352"]} />
     </GsapPageMotion>
   );
 }

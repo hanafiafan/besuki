@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/ui/PageHero";
+import Pita from "@/components/ui/Pita";
 import SectionTabs from "@/components/ui/SectionTabs";
 import ArticleGrid from "@/components/sections/ArticleGrid";
 import { articles, tagSlug } from "@/lib/data";
@@ -24,11 +25,12 @@ export default async function Page({ params }: Props) {
   if (!t) notFound();
   return (
     <>
-      <PageHero title={t} lead={`Artikel dalam kategori ${t.toLowerCase()}.`} bg="brown"  />
+      <PageHero title={t} lead={`Artikel dalam kategori ${t.toLowerCase()}.`} bg="brown" pita={[t, "Kabar dari Besuki"]} />
       <SectionTabs section="Media" current={`/berita/kategori/${tag}`} />
       <section className="bg-cream py-8 md:py-12">
         <div className="container-site"><ArticleGrid items={articles.filter((a) => a.tag === t)} /></div>
       </section>
+      <Pita seed={tag} shape="gelombang" tone="amber" from="bg-cream" to="bg-cobalt" words={[t, "Kabar dari Besuki", "Ampel, Boyolali"]} />
     </>
   );
 }
