@@ -13,11 +13,11 @@ export const metadata: Metadata = { title: "Mitra Distribusi", description: "Jua
 export default function Page() {
   return (
     <GsapPageMotion>
-      <PageHero title="Mitra distribusi" lead="Ingin menjual abon dan dendeng Besuki di wilayah Anda? Ceritakan usaha Anda kepada tim kami." bg="amber" images={["/img/generated/news-distribution.jpg", "/img/generated/packaging-lineup.jpg", "/img/generated/maklon-consultation.jpg"]} />
+      <PageHero title="Mitra distribusi" lead="Ingin menjual abon Besuki di wilayah Anda? Ceritakan usaha Anda kepada tim kami." bg="amber" images={["/img/generated/news-distribution.jpg", "/img/generated/packaging-lineup.jpg", "/img/generated/maklon-consultation.jpg"]} />
       <SectionTabs section="Maklon & Mitra" current="/mitra-distribusi" />
       <Panel sticky className="bg-mist">
-        <div className="mx-auto grid max-w-[1400px] gap-12 p-6 md:grid-cols-[1fr_1.3fr] md:p-14">
-          <div data-g-left className="will-change-transform md:sticky md:top-28 md:self-start">
+        <div className="mx-auto grid max-w-[1400px] gap-10 p-6 md:p-12 lg:grid-cols-[1fr_1.3fr] lg:gap-12 lg:p-14">
+          <div data-g-left className="min-w-0 will-change-transform lg:sticky lg:top-28 lg:self-start">
             <Title size="xl" className="text-navy">Yang kami perlu tahu</Title>
             <ol data-g-stagger className="mt-8 border-t-2 border-navy">
               {needs.map((n, i) => (
@@ -29,7 +29,7 @@ export default function Page() {
             </ol>
             <p className="mt-6 text-muted">Tim kami akan menghubungi Anda untuk membahas syarat distribusi, dukungan materi, dan penawaran harga mitra.</p>
           </div>
-          <div data-g-right className="will-change-transform">
+          <div data-g-right className="min-w-0 will-change-transform">
             <ContactForm defaultSubject="Kerja sama distribusi" />
           </div>
         </div>

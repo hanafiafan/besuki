@@ -14,7 +14,7 @@ const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: [
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://prod1.besukijaya.co.id"),
   title: { default: "Besuki | CV Besuki Jaya Hanuris Sejahtera", template: "%s | Besuki" },
-  description: "Produsen abon sapi, abon ayam, dan dendeng sejak 1984 dari Dukuh Besuki, Ampel, Boyolali. Bersertifikat BPOM RI MD, Halal BPJPH, & CPPOB untuk merek sendiri dan mitra maklon (OEM & White Label).",
+  description: "Produsen abon sapi dan abon ayam sejak 1984 dari Besuki, Ampel, Boyolali. Bersertifikat BPOM RI MD, Halal BPJPH, & CPPOB untuk merek sendiri dan mitra maklon (OEM & White Label).",
   openGraph: { images: ["/img/og-image.jpg"], locale: "id_ID", siteName: "Besuki" },
 };
 
@@ -30,7 +30,7 @@ const orgLd = {
   sameAs: ["https://instagram.com/abonbesukijaya.id", "https://tiktok.com/@abonbesukijaya"],
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Dukuh Besuki RT 02/RW 03, Desa Tanduk, Kecamatan Ampel",
+    streetAddress: "Besuki RT 02/RW 03, Desa Tanduk, Kecamatan Ampel",
     addressLocality: "Boyolali",
     addressRegion: "Jawa Tengah",
     postalCode: "57352",

@@ -41,7 +41,7 @@ p { text-wrap: pretty; }
   font-weight: 800;
   font-stretch: 75%;
   letter-spacing: -0.015em;
-  line-height: 0.96;
+  line-height: 1.04;
   text-transform: uppercase;
 }
 
@@ -53,9 +53,9 @@ p { text-wrap: pretty; }
 
 /* Judul per kata: tiap kata naik dari balik garis dasarnya. */
 @keyframes word-up { from { transform: translateY(105%); } to { transform: none; } }
-.words .w { display: inline-block; overflow: clip; overflow-clip-margin: 0.12em; vertical-align: top; padding-bottom: 0.04em; }
-.words .w > span { display: inline-block; animation: word-up 0.9s var(--ease-out-expo) both; animation-delay: calc(var(--wd, 0ms) + var(--i) * 70ms); }
-[data-reveal="words"] .w > span { animation: none; transform: translateY(105%); transition: transform 0.9s var(--ease-out-expo); transition-delay: calc(var(--d, 0s) + var(--i) * 70ms); }
+.words .w { display: inline-block; overflow: clip; overflow-clip-margin: 0.3em; vertical-align: top; padding-bottom: 0.18em; margin-bottom: -0.14em; }
+.words .w > span { display: inline-block; animation: word-up 0.7s var(--ease-out-expo) both; animation-delay: calc(var(--wd, 0ms) + var(--i) * 45ms); }
+[data-reveal="words"] .w > span { animation: none; transform: translateY(105%); transition: transform 0.65s var(--ease-out-expo); transition-delay: calc(var(--d, 0s) + var(--i) * 45ms); }
 [data-reveal="words"][data-in] .w > span { transform: none; }
 
 /* Kartu foto dibagikan satu per satu seperti label kemasan ditempel. */

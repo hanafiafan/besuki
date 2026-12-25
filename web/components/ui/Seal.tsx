@@ -1,7 +1,7 @@
 import { useId } from "react";
 
 // Stempel bundar seperti segel di tutup kemasan. Teksnya berputar pelan.
-export default function Seal({ text = "Dapur Dukuh Besuki · Ampel · Boyolali · ", className = "" }: { text?: string; className?: string }) {
+export default function Seal({ text = "Dapur Besuki · Ampel · Boyolali · ", className = "" }: { text?: string; className?: string }) {
   const id = useId();
   return (
     <span aria-hidden="true" className={`grid place-items-center ${className}`}>

@@ -49,17 +49,17 @@ export default function ArticleGrid({ items }: { items: typeof articles }) {
               <Link
                 href={`/berita/${featured.slug}`}
                 data-cursor="BACA"
-                className="group grid overflow-hidden rounded-[2rem] border border-navy/10 bg-mist transition-transform duration-300 hover:-translate-y-1 md:grid-cols-[1.15fr_1fr]"
+                className="group grid overflow-hidden rounded-[2rem] border border-navy/10 bg-mist transition-transform duration-300 hover:-translate-y-1 lg:grid-cols-[1.15fr_1fr]"
               >
-                <span className="relative block aspect-[16/10] w-full overflow-hidden md:aspect-auto md:min-h-[20rem]">
-                  <Image data-g-img src={featured.img} alt={featured.title} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105" />
+                <span className="relative block aspect-[16/10] w-full overflow-hidden lg:aspect-auto lg:min-h-[20rem]">
+                  <Image data-g-img src={featured.img} alt={featured.title} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105" />
                 </span>
-                <span className="flex flex-col justify-center p-6 md:p-10">
+                <span className="flex min-w-0 flex-col justify-center p-6 md:p-8 lg:p-10">
                   <span className="flex items-center gap-3">
                     <span className="rounded-full bg-amber px-3 py-1 text-xs font-extrabold text-navy-deep">{featured.tag}</span>
                     <span className="text-xs font-semibold text-muted">{featured.date}</span>
                   </span>
-                  <span className="display mt-4 text-3xl text-navy group-hover:text-cobalt md:text-4xl">{featured.title}</span>
+                  <span className="display mt-4 break-words text-2xl text-navy group-hover:text-cobalt sm:text-3xl lg:text-4xl">{featured.title}</span>
                   <span className="mt-3 text-sm leading-relaxed text-muted md:text-base">{featured.text}</span>
                   <span className="mt-6 text-xs font-extrabold uppercase tracking-wider text-cobalt">Baca selengkapnya &rarr;</span>
                 </span>

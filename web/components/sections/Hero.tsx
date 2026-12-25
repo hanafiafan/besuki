@@ -14,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
 // Tiga kolom foto yang bergerak berlawanan arah, dipercepat oleh GSAP ScrollTrigger saat keluar.
 const columns = [
   ["/img/generated/product-abon-sapi.jpg", "/img/generated/factory-hygienic.jpg", "/img/generated/csr-spices.jpg"],
-  ["/img/generated/maklon-packaging.jpg", "/img/generated/product-dendeng.jpg", "/img/generated/qc-team.jpg"],
+  ["/img/generated/maklon-packaging.jpg", "/img/generated/abon-frying-fibers.jpg", "/img/generated/qc-team.jpg"],
   ["/img/generated/product-abon-ayam.jpg", "/img/generated/news-distribution.jpg", "/img/serat.jpg"],
 ];
 
@@ -61,8 +61,8 @@ export default function Hero() {
             </div>
           ))}
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-cobalt via-cobalt/90 to-cobalt/10 md:hidden" aria-hidden="true" />
-        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,var(--color-cobalt)_30%,rgb(36_71_181/0.85)_44%,transparent_66%)] md:block" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-t from-cobalt via-cobalt/90 to-cobalt/15 md:hidden" aria-hidden="true" />
+        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,var(--color-cobalt)_42%,rgb(36_71_181/0.92)_58%,transparent_80%)] md:block lg:bg-[linear-gradient(90deg,var(--color-cobalt)_32%,rgb(36_71_181/0.86)_48%,transparent_68%)]" aria-hidden="true" />
 
         {/* Label miring maklon yang mengayun saat digulir */}
         <div aria-hidden="true" data-hero-tag className="deal absolute left-[47%] top-[20%] hidden will-change-transform lg:block" style={{ ["--i" as string]: 6 }}>
@@ -74,10 +74,10 @@ export default function Hero() {
 
         <div data-hero-copy className="container-site relative z-10 pb-10 pt-32 will-change-transform md:pb-14 md:pt-40">
           <h1 className="display words max-w-[11ch] text-[clamp(2.65rem,6.4vw,5.5rem)]">
-            <Words text="Abon dari dapur Dukuh Besuki." accent={3} accentClass="text-amber" />
+            <Words text="Abon dari dapur Besuki." accent={3} accentClass="text-amber" />
           </h1>
           <p className="rise rise-2 mt-5 max-w-md text-base leading-relaxed text-white/90 md:text-lg">
-            Produsen abon sapi, abon ayam, dan dendeng sejak 1984 di Ampel, Boyolali. Bersertifikat BPOM RI MD, Halal BPJPH, &amp; CPPOB — untuk merek kami maupun maklon (OEM &amp; White Label) Anda.
+            Produsen abon sapi dan abon ayam sejak 1984 di Ampel, Boyolali. Bersertifikat BPOM RI MD, Halal BPJPH, &amp; CPPOB — untuk merek kami maupun maklon (OEM &amp; White Label) Anda.
           </p>
           <dl className="rise rise-2 mt-8 grid max-w-lg grid-cols-3 gap-4 border-t border-white/25 pt-5 md:gap-8">
             {heroFacts.map((f) => (

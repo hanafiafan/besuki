@@ -20,7 +20,7 @@ export default function Page() {
     <GsapPageMotion>
       <PageHero
         title="Karier di Besuki"
-        lead="Tumbuh bersama tim manufaktur pangan olahan di Dukuh Besuki, Boyolali. Kami menghargai ketelitian, integritas, dan semangat bertumbuh."
+        lead="Tumbuh bersama tim manufaktur pangan olahan di Besuki, Boyolali. Kami menghargai ketelitian, integritas, dan semangat bertumbuh."
         bg="brown"
         images={["/img/generated/qc-moisture-lab.jpg", "/img/generated/heritage-braising.jpg", "/img/generated/news-distribution.jpg"]}
       />

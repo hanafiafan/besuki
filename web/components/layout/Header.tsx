@@ -78,15 +78,15 @@ export default function Header() {
         onMouseEnter={() => clearTimeout(timer.current)}
         onBlur={(e) => { if (!wrap.current?.contains(e.relatedTarget as Node)) setOpenId(null); }}
       >
-        <div className={`grid grid-cols-[1fr_auto_1fr] items-center rounded-full border border-navy/10 bg-white/95 px-4 backdrop-blur-md transition-[height,box-shadow] duration-500 ease-out-expo lg:px-7 ${solid ? "h-14 shadow-[0_18px_40px_-14px_rgb(10_18_48/0.38)]" : "h-[3.75rem] shadow-[0_10px_28px_-12px_rgb(10_18_48/0.24)]"}`}>
-          <nav aria-label="Menu utama" className="hidden items-center gap-4 lg:flex xl:gap-7">{left.map(renderTop)}</nav>
+        <div className={`grid grid-cols-[1fr_auto_1fr] items-center rounded-full border border-navy/10 bg-white/95 px-4 backdrop-blur-md transition-[height,box-shadow] duration-500 ease-out-expo xl:px-7 ${solid ? "h-14 shadow-[0_18px_40px_-14px_rgb(10_18_48/0.38)]" : "h-[3.75rem] shadow-[0_10px_28px_-12px_rgb(10_18_48/0.24)]"}`}>
+          <nav aria-label="Menu utama" className="hidden items-center gap-5 xl:flex 2xl:gap-7">{left.map(renderTop)}</nav>
 
           <Link href="/" onClick={closeAll} onMouseEnter={() => setOpenId(null)} aria-label="Besuki, beranda" className="col-start-2 justify-self-center">
             <Image src="/logo/05-horizontal-navy.svg" alt="CV Besuki Jaya Hanuris Sejahtera" width={176} height={37} priority className={`w-auto transition-[height] duration-500 ease-out-expo ${solid ? "h-7" : "h-8 md:h-9"}`} />
           </Link>
 
           <div className="flex items-center justify-end gap-4 xl:gap-6">
-            <nav aria-label="Menu tambahan" className="hidden items-center gap-4 lg:flex xl:gap-6">
+            <nav aria-label="Menu tambahan" className="hidden items-center gap-5 xl:flex 2xl:gap-6">
               {right.map(renderTop)}
               <Link href={navCta.href} onMouseEnter={() => setOpenId(null)} className="whitespace-nowrap rounded-full bg-cobalt px-4 py-2 text-xs font-extrabold uppercase tracking-[0.09em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-amber hover:text-navy-deep xl:px-5">
                 {navCta.label}
@@ -94,7 +94,7 @@ export default function Header() {
             </nav>
             <button
               type="button"
-              className="grid size-10 place-items-center rounded-full bg-cobalt text-white transition-transform duration-300 active:scale-90 lg:hidden"
+              className="grid size-10 place-items-center rounded-full bg-cobalt text-white transition-transform duration-300 active:scale-90 xl:hidden"
               aria-label={mobile ? "Tutup menu" : "Buka menu"}
               aria-expanded={mobile}
               aria-controls="menu-mobile"
@@ -111,7 +111,7 @@ export default function Header() {
 
         {/* Mega-menu desktop dengan layout bervariasi per tab */}
         {active && (
-          <div id="mega" ref={panelRef} key={active.label} className="menu-in absolute inset-x-0 top-full mt-3 hidden rounded-[2rem] bg-white p-6 shadow-[0_30px_60px_-20px_rgb(10_18_48/0.5)] lg:block">
+          <div id="mega" ref={panelRef} key={active.label} className="menu-in absolute inset-x-0 top-full mt-3 hidden rounded-[2rem] bg-white p-6 shadow-[0_30px_60px_-20px_rgb(10_18_48/0.5)] xl:block">
             <div className="mb-5 flex items-baseline justify-between border-b border-mist pb-3">
               <div className="flex items-center gap-3">
                 <p className="display text-3xl text-navy">{active.label}</p>
@@ -149,7 +149,7 @@ export default function Header() {
             {/* Variant 2: Produk (3 visual showcase cards + link bar bawah) */}
             {active.variant === "showcase-cards" && (
               <div className="space-y-4">
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-2 gap-4">
                   {productList.map((p, i) => (
                     <Link key={p.slug} href={`/produk/${p.slug}`} onClick={closeAll} className="menu-in group flex items-center gap-4 rounded-2xl border border-mist bg-mist/40 p-3 transition-all hover:border-cobalt/30 hover:bg-mist" style={{ ["--i" as string]: i + 1 }}>
                       <span className="relative size-20 shrink-0 overflow-hidden rounded-xl">
@@ -269,7 +269,7 @@ export default function Header() {
           id="menu-mobile"
           aria-label="Menu seluler"
           inert={!mobile}
-          className={`absolute inset-x-0 top-full mt-3 max-h-[82svh] overflow-y-auto bg-white p-5 shadow-2xl transition-[clip-path,opacity,visibility] duration-500 ease-out-expo lg:hidden ${mobile ? "visible opacity-100 [clip-path:inset(0_0_0_0_round_1.75rem)]" : "invisible opacity-0 [clip-path:inset(0_0_100%_0_round_1.75rem)]"}`}
+          className={`absolute inset-x-0 top-full mt-3 max-h-[82svh] overflow-y-auto bg-white p-5 shadow-2xl transition-[clip-path,opacity,visibility] duration-500 ease-out-expo xl:hidden ${mobile ? "visible opacity-100 [clip-path:inset(0_0_0_0_round_1.75rem)]" : "invisible opacity-0 [clip-path:inset(0_0_100%_0_round_1.75rem)]"}`}
         >
           <ul>
             {mainNav.map((item, n) => {

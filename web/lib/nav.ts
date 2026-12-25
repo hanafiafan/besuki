@@ -19,11 +19,11 @@ export const mainNav: NavItem[] = [
       { label: "Proses Produksi & CCP", href: "/tentang/proses-produksi", desc: "6 tahap SOP dengan 2 titik kendali kritis suhu & waktu" },
       { label: "Fasilitas & QC", href: "/tentang/fasilitas", desc: "Dapur CPPOB, uji kadar air, & gudang FIFO/FEFO" },
       { label: "Tata Kelola & CSR", href: "/tentang#tata-kelola", desc: "Keamanan pangan, kerahasiaan mitra, & pemberdayaan SDM" },
-      { label: "Lokasi Pabrik", href: "/tentang/lokasi", desc: "Dukuh Besuki, Desa Tanduk, Ampel, Boyolali" },
+      { label: "Lokasi Pabrik", href: "/tentang/lokasi", desc: "Besuki, Desa Tanduk, Ampel, Boyolali" },
     ],
     feature: {
       title: "Berpengalaman Sejak 1984",
-      text: "Lebih dari 40 tahun memproduksi abon dan dendeng terstandar BPOM & Halal.",
+      text: "Lebih dari 40 tahun memproduksi abon terstandar BPOM & Halal.",
       href: "/tentang",
       img: "/img/generated/factory-hygienic.jpg",
       badge: "Profil BJHS",
@@ -34,10 +34,9 @@ export const mainNav: NavItem[] = [
     href: "/produk",
     variant: "showcase-cards",
     children: [
-      { label: "Semua Produk", href: "/produk", desc: "Rangkaian abon sapi, abon ayam, & dendeng Besuki" },
+      { label: "Semua Produk", href: "/produk", desc: "Rangkaian abon sapi & abon ayam Besuki" },
       { label: "Abon Sapi", href: "/produk/abon-sapi", desc: "Super 99 (Manis & Pedas), Super Asli, Cap Podang — BPOM RI MD", badge: "BPOM MD" },
       { label: "Abon Ayam", href: "/produk/abon-ayam", desc: "Abon Ayam 99 Super lembut & gurih — BPOM RI MD", badge: "BPOM MD" },
-      { label: "Dendeng Sapi", href: "/produk/dendeng", desc: "Irisan daging sapi berbumbu khas Jawa — Halal BPJPH", badge: "Halal" },
       { label: "Format Kemasan", href: "/produk/kemasan", desc: "Pouch, toples, sachet, dan curah plastik PP 1000 g" },
     ],
     feature: {

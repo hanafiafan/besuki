@@ -30,8 +30,8 @@ export default function SectionTabs({ section, current }: { section: string; cur
           )}
         </nav>
 
-        <nav aria-label={`Bagian ${section}`} className="flex items-center gap-2.5 overflow-x-auto [scrollbar-width:none]">
-          <span className="display shrink-0 pr-2 text-xl text-navy md:text-2xl">{section}</span>
+        <nav aria-label={`Bagian ${section}`} className="flex flex-wrap items-center gap-2">
+          <span className="display mr-1 shrink-0 text-lg text-navy sm:text-xl md:text-2xl">{section}</span>
           {item.children.map((c) => {
             const on = activeChild?.href === c.href;
             return (
@@ -39,7 +39,7 @@ export default function SectionTabs({ section, current }: { section: string; cur
                 key={c.href}
                 href={c.href}
                 aria-current={on ? "page" : undefined}
-                className={`shrink-0 rounded-full px-4 py-2 text-xs font-extrabold uppercase tracking-wide transition-colors duration-300 sm:text-sm ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wide transition-colors duration-300 sm:px-4 sm:py-2 sm:text-sm ${
                   on ? "bg-cobalt text-white shadow-sm" : "bg-mist text-ink hover:bg-amber-soft"
                 }`}
               >

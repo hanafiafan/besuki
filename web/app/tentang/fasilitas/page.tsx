@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Fasilitas & QC", description: "Dapur
 export default function Page() {
   return (
     <GsapPageMotion>
-      <PageHero title="Fasilitas & QC" lead="Dapur berstandar CPPOB, uji kadar air moisture analyzer, pengemasan higienis, dan gudang FIFO/FEFO di Dukuh Besuki." bg="navy" images={facilities.map((f) => f.img)} />
+      <PageHero title="Fasilitas & QC" lead="Dapur berstandar CPPOB, uji kadar air moisture analyzer, pengemasan higienis, dan gudang FIFO/FEFO di Besuki." bg="navy" images={facilities.map((f) => f.img)} />
       <SectionTabs section="Tentang" current="/tentang/fasilitas" />
       <ul className="grid">
         {facilities.map((f, i) => (

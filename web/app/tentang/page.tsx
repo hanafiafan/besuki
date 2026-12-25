@@ -12,15 +12,15 @@ import { certifications, companyMetrics, companyValues, governancePillars, miles
 
 export const metadata: Metadata = {
   title: "Tentang",
-  description: "Sejarah sejak 1984, visi, misi, legalitas BPOM RI MD & Halal BPJPH, serta tata kelola CV Besuki Jaya Hanuris Sejahtera di Dukuh Besuki, Ampel, Boyolali.",
+  description: "Sejarah sejak 1984, visi, misi, legalitas BPOM RI MD & Halal BPJPH, serta tata kelola CV Besuki Jaya Hanuris Sejahtera di Besuki, Ampel, Boyolali.",
 };
 
 export default function TentangPage() {
   return (
     <GsapPageMotion>
       <PageHero
-        title="Dari Dukuh Besuki sejak 1984"
-        lead="Lebih dari 40 tahun memproduksi abon sapi, abon ayam, dan dendeng berkualitas tinggi dari Ampel, Boyolali."
+        title="Dari Besuki sejak 1984"
+        lead="Lebih dari 40 tahun memproduksi abon sapi dan abon ayam berkualitas tinggi dari Ampel, Boyolali."
         bg="brown"
         images={["/img/generated/heritage-braising.jpg", "/img/generated/abon-frying-fibers.jpg", "/img/generated/qc-moisture-lab.jpg"]}
       />
@@ -31,7 +31,7 @@ export default function TentangPage() {
           <div data-g-left className="will-change-transform">
             <Title className="text-navy">Warisan kuliner 40+ tahun yang terus bertumbuh</Title>
             <p className="mt-6 max-w-[60ch] text-base leading-relaxed text-muted md:text-lg">
-              Didirikan pada tahun {site.founded} oleh {site.founder} di Dukuh Besuki, Desa Tanduk, Kecamatan Ampel, Kabupaten Boyolali, Jawa Tengah, usaha kami tumbuh dari keahlian pengolahan abon tradisional menjadi produsen pangan olahan terstandar di bawah {site.name} ({site.shortName}) dan {site.legacyEntity}.
+              Didirikan pada tahun {site.founded} oleh {site.founder} di Besuki, Desa Tanduk, Kecamatan Ampel, Kabupaten Boyolali, Jawa Tengah, usaha kami tumbuh dari keahlian pengolahan abon tradisional menjadi produsen pangan olahan terstandar di bawah {site.name} ({site.shortName}) dan {site.legacyEntity}.
             </p>
             <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-muted md:text-lg">
               Selain menghadirkan lini merek sendiri seperti Abon Sapi Super 99, Abon Ayam 99, Super Asli, hingga Cap Podang, kami dipercaya sebagai mitra manufaktur kontrak (OEM, white label, dan private label) bagi berbagai perusahaan, distributor, dan pemilik merek di Indonesia.
@@ -59,7 +59,7 @@ export default function TentangPage() {
         <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
           <div data-g-left className="will-change-transform">
             <span className="inline-block rounded-full bg-amber px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-navy-deep">Visi Kami</span>
-            <Title size="xl" className="mt-5">Pelopor abon &amp; dendeng terpercaya</Title>
+            <Title size="xl" className="mt-5">Pelopor abon terpercaya</Title>
             <blockquote className="mt-6 border-l-4 border-amber pl-5 text-lg leading-relaxed text-white/90 md:text-xl">
               &ldquo;{vision}&rdquo;
             </blockquote>
@@ -82,9 +82,9 @@ export default function TentangPage() {
       <Panel className="bg-amber px-6 py-14 text-navy-deep md:px-14 md:py-20">
         <div className="mx-auto max-w-[1400px]">
           <Title size="xl" className="max-w-[16ch]">Nilai inti perusahaan</Title>
-          <ul data-g-fan className="mt-12 grid gap-6 md:grid-cols-3">
+          <ul data-g-fan className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {companyValues.map((w, i) => (
-              <li key={w.title} data-g-card className="will-change-transform">
+              <li key={w.title} data-g-card className={`will-change-transform ${i === companyValues.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""}`}>
                 <TiltCard className="h-full rounded-[1.75rem]">
                   <div className="h-full rounded-[1.75rem] border border-navy-deep/15 bg-cream/90 p-7 shadow-sm">
                     <span className="display text-lg text-brick">0{i + 1}</span>

@@ -11,23 +11,23 @@ export const metadata: Metadata = { title: "Lokasi", description: `Alamat pabrik
 
 export default function Page() {
   const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`;
-  const embedMap = `https://www.google.com/maps?q=${encodeURIComponent("Dukuh Besuki, Desa Tanduk, Kecamatan Ampel, Kabupaten Boyolali, Jawa Tengah 57352")}&output=embed`;
+  const embedMap = `https://www.google.com/maps?q=${encodeURIComponent("Besuki, Desa Tanduk, Kecamatan Ampel, Kabupaten Boyolali, Jawa Tengah 57352")}&output=embed`;
   const wa = waLink("Halo Besuki, saya ingin menjadwalkan kunjungan ke pabrik di Ampel, Boyolali.");
   return (
     <GsapPageMotion>
-      <PageHero title="Lokasi" lead="Pabrik dan dapur Besuki berada di Dukuh Besuki, Desa Tanduk, Kecamatan Ampel, Boyolali." bg="amber" images={["/img/generated/news-distribution.jpg", "/img/generated/heritage-braising.jpg", "/img/generated/factory-hygienic.jpg"]} />
+      <PageHero title="Lokasi" lead="Pabrik dan dapur Besuki berada di Besuki, Desa Tanduk, Kecamatan Ampel, Boyolali." bg="amber" images={["/img/generated/news-distribution.jpg", "/img/generated/heritage-braising.jpg", "/img/generated/factory-hygienic.jpg"]} />
       <SectionTabs section="Tentang" current="/tentang/lokasi" />
       <Panel className="bg-mist">
-        <div className="container-site grid gap-10 py-12 md:grid-cols-2 md:py-16">
-          <div data-g-left className="will-change-transform">
+        <div className="container-site grid gap-10 py-12 lg:grid-cols-2 lg:py-16">
+          <div data-g-left className="min-w-0 will-change-transform">
             <Title size="xl" className="text-navy">Alamat pabrik</Title>
             <address className="mt-6 border-t-2 border-navy pt-5 text-lg leading-relaxed not-italic text-muted md:text-xl">
               <strong className="block font-extrabold text-navy">{site.name}</strong>
               {site.address}
             </address>
-            <div className="mt-5 space-y-1.5 text-base text-muted">
+            <div className="mt-5 space-y-1.5 break-words text-base text-muted">
               <p><strong className="text-navy">WhatsApp:</strong> <a href={wa} target="_blank" rel="noopener noreferrer" className="font-semibold text-cobalt hover:underline">{site.phoneIntl}</a></p>
-              <p><strong className="text-navy">Email:</strong> <a href={`mailto:${site.email}`} className="font-semibold text-cobalt hover:underline">{site.email}</a></p>
+              <p><strong className="text-navy">Email:</strong> <a href={`mailto:${site.email}`} className="break-all font-semibold text-cobalt hover:underline">{site.email}</a></p>
               <p><strong className="text-navy">Media Sosial:</strong>{" "}
                 <a href={site.socials.instagram.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-cobalt hover:underline">IG {site.socials.instagram.handle}</a> ·{" "}
                 <a href={site.socials.tiktok.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-cobalt hover:underline">TikTok {site.socials.tiktok.handle}</a>
@@ -38,7 +38,7 @@ export default function Page() {
               {wa && <PillButton href={wa} variant="outline">Chat WhatsApp</PillButton>}
             </div>
           </div>
-          <div data-g-right className="flex flex-col justify-between will-change-transform">
+          <div data-g-right className="flex min-w-0 flex-col justify-between will-change-transform">
             <div>
               <Title size="xl" className="text-navy">Berkunjung</Title>
               <p className="mt-6 border-t-2 border-navy pt-5 text-lg leading-relaxed text-muted md:text-xl">Jika ingin berkunjung ke pabrik untuk melihat fasilitas produksi atau mendiskusikan kerja sama maklon, hubungi kami lebih dulu agar tim kami dapat menyiapkan waktunya.</p>

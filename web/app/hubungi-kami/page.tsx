@@ -32,8 +32,8 @@ export default function ContactPage({ searchParams }: Props) {
       <PageHero title="Hubungi Besuki" lead="Tanya produk, rencanakan maklon (OEM & White Label), atau ajak kami bekerja sama distribusi." bg="amber" images={["/img/generated/maklon-consultation.jpg", "/img/generated/packaging-lineup.jpg", "/img/generated/product-abon-sapi.jpg"]} />
       <SectionTabs section="Kontak & Karir" current="/hubungi-kami" />
       <Panel sticky className="bg-mist">
-        <div className="mx-auto grid max-w-[1400px] gap-12 p-6 md:grid-cols-[1fr_1.3fr] md:p-14">
-          <div data-g-left className="will-change-transform md:sticky md:top-28 md:self-start">
+        <div className="mx-auto grid max-w-[1400px] gap-10 p-6 md:p-12 lg:grid-cols-[1fr_1.3fr] lg:gap-12 lg:p-14">
+          <div data-g-left className="min-w-0 will-change-transform lg:sticky lg:top-28 lg:self-start">
             <Title size="xl" className="text-navy">Kontak resmi</Title>
             <address className="mt-6 border-t-2 border-navy pt-5 text-lg leading-relaxed not-italic text-muted md:text-xl">
               <strong className="block font-extrabold text-navy">{site.name}</strong>
@@ -49,15 +49,15 @@ export default function ContactPage({ searchParams }: Props) {
               </div>
               <div>
                 <dt className="text-xs font-extrabold uppercase tracking-wider text-cobalt">Email Resmi</dt>
-                <dd className="mt-0.5 font-bold text-navy">
+                <dd className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 break-all font-bold text-navy">
                   <a href={`mailto:${site.email}`} className="hover:text-cobalt">{site.email}</a>
-                  <span className="mx-2 text-muted">·</span>
+                  <span className="text-muted">·</span>
                   <a href={`mailto:${site.altEmail}`} className="font-semibold text-muted hover:text-cobalt">{site.altEmail}</a>
                 </dd>
               </div>
               <div>
                 <dt className="text-xs font-extrabold uppercase tracking-wider text-cobalt">Media Sosial</dt>
-                <dd className="mt-0.5 flex flex-wrap gap-4 font-bold text-navy">
+                <dd className="mt-0.5 flex flex-wrap gap-x-4 gap-y-1 font-bold text-navy">
                   <a href={site.socials.instagram.url} target="_blank" rel="noopener noreferrer" className="hover:text-cobalt">Instagram {site.socials.instagram.handle}</a>
                   <a href={site.socials.tiktok.url} target="_blank" rel="noopener noreferrer" className="hover:text-cobalt">TikTok {site.socials.tiktok.handle}</a>
                 </dd>
@@ -70,7 +70,7 @@ export default function ContactPage({ searchParams }: Props) {
             </div>
             <p className="mt-8 max-w-sm text-muted">Ingin berkunjung ke pabrik di Boyolali? Kabari kami lebih dulu lewat WhatsApp atau formulir ini agar tim kami bisa menyiapkan waktunya.</p>
           </div>
-          <div data-g-right className="will-change-transform">
+          <div data-g-right className="min-w-0 will-change-transform">
             <Suspense fallback={<div className="min-h-[24rem] rounded-[2rem] bg-white p-8" />}>
               <ContactSection searchParams={searchParams} />
             </Suspense>

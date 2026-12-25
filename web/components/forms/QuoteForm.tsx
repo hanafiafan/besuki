@@ -4,7 +4,7 @@ import { useState } from "react";
 import { site, waLink } from "@/lib/data";
 import { field, submit } from "@/components/forms/field";
 
-const products = ["Abon sapi", "Abon ayam", "Dendeng", "Lebih dari satu produk"];
+const products = ["Abon sapi", "Abon ayam", "Keduanya (Abon sapi & ayam)"];
 const packs = ["Pouch", "Toples", "Sachet", "Belum tahu"];
 
 export default function QuoteForm() {
@@ -23,7 +23,7 @@ export default function QuoteForm() {
         body: JSON.stringify({ nama: f.nama, kontak: f.kontak, subjek: "Maklon", pesan, website: f.website }),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.status === 503) {
+      if (data.mode === "whatsapp") {
         const waText = [`Halo Besuki, saya ingin meminta penawaran maklon:`, `Nama: ${f.nama}`, `Kontak: ${f.kontak}`, pesan].join("\n");
         return setState({
           status: "ok",

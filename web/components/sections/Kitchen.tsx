@@ -114,7 +114,7 @@ export default function Kitchen() {
           </ol>
         </div>
 
-        <div className="container-site flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-navy-deep/80 sm:text-sm">
+        <div className="container-site flex flex-wrap items-center justify-between gap-3 pb-12 text-xs font-bold text-navy-deep/80 sm:pb-8 sm:pr-56 sm:text-sm">
           <span>Standar CPPOB · Perebusan 100°C (6 jam) &amp; Penggorengan 140°C (30 menit)</span>
           <Link href="/tentang/proses-produksi" className="underline underline-offset-4 hover:text-cobalt">
             Lihat detail SOP lengkap &rarr;

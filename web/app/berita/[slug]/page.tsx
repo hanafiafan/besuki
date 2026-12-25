@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return a ? { title: a.title, description: a.text } : {};
 }
 
-export default async function ArticlePage({ params }: Props) {
+async function ArticleDetail({ params }: Props) {
   const { slug } = await params;
   const a = articles.find((x) => x.slug === slug);
   if (!a) notFound();
@@ -69,5 +70,13 @@ export default async function ArticlePage({ params }: Props) {
         </div>
       </section>
     </GsapPageMotion>
+  );
+}
+
+export default function ArticlePage({ params }: Props) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-cream" />}>
+      <ArticleDetail params={params} />
+    </Suspense>
   );
 }

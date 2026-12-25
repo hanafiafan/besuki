@@ -48,7 +48,7 @@ export default function Categories() {
 
   return (
     <section ref={root} className="overflow-hidden bg-cream py-6 md:py-8">
-      <ul className="container-site grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
+      <ul className="container-site grid grid-cols-1 gap-3 sm:grid-cols-3 md:gap-6">
         {categories.map((c) => (
           <li key={c.label} data-cat-item className="will-change-transform">
             <TiltCard className="rounded-2xl">

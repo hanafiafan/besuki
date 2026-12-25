@@ -14,7 +14,7 @@ import { faqs, maklonAdvantages, maklonTerms, packaging } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Maklon (OEM & White Label)",
-  description: "Layanan maklon (OEM), white label, dan private label abon sapi, abon ayam, & dendeng dari CV Besuki Jaya Hanuris Sejahtera sejak 1984.",
+  description: "Layanan maklon (OEM), white label, dan private label abon sapi & abon ayam dari CV Besuki Jaya Hanuris Sejahtera sejak 1984.",
 };
 
 const tilt = ["-rotate-6", "rotate-3", "-rotate-2"];
@@ -24,7 +24,7 @@ export default function MaklonPage() {
     <>
       <PageHero
         title="Merek Anda, dapur kami"
-        lead="Layanan maklon (OEM), white label, dan private label abon serta dendeng berstandar BPOM RI MD, Halal BPJPH, dan CPPOB."
+        lead="Layanan maklon (OEM), white label, dan private label abon berstandar BPOM RI MD, Halal BPJPH, dan CPPOB."
         bg="navy"
         images={["/img/generated/maklon-consultation.jpg", "/img/generated/packaging-lineup.jpg", "/img/generated/news-distribution.jpg"]}
       />

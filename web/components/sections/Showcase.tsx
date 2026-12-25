@@ -64,8 +64,8 @@ export default function Showcase() {
           <span className="rounded-full bg-cobalt/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-cobalt">
             Panggung Produk · Gulir untuk mengganti
           </span>
-          <div className="flex items-center gap-3">
-            <span className="display text-xl text-navy">0{active + 1} / 0{n}</span>
+          <div className="flex shrink-0 items-center gap-3">
+            <span className="display whitespace-nowrap text-lg text-navy sm:text-xl">0{active + 1} / 0{n}</span>
             <span className="hidden h-1.5 w-24 overflow-hidden rounded-full bg-navy/15 lg:block">
               <span ref={barRef} className="block size-full origin-left rounded-full bg-cobalt" style={{ transform: "scaleX(0.33)" }} />
             </span>
@@ -84,10 +84,10 @@ export default function Showcase() {
           className="relative my-auto touch-pan-y select-none focus-visible:outline-offset-[-6px]"
         >
           {/* Nama produk aktif meluncur horizontal mengikuti guliran di belakang foto */}
-          <p ref={bgWord} key={cur.slug} aria-hidden="true" className="display words pointer-events-none px-4 pt-2 text-center text-[clamp(3.2rem,12vw,10.5rem)] leading-[0.82] text-cobalt will-change-transform md:pt-4">
+          <p ref={bgWord} key={cur.slug} aria-hidden="true" className="display words pointer-events-none px-4 pt-2 text-center text-[clamp(2.75rem,11vw,10.5rem)] leading-[0.9] text-cobalt will-change-transform md:pt-4">
             <Words text={cur.name} />
           </p>
-          <div className="relative -mt-[clamp(1.2rem,2.8vw,2.4rem)] h-[18rem] sm:h-[21rem] md:h-[23rem]">
+          <div className="relative mt-3 h-[17rem] sm:mt-0 sm:h-[21rem] md:-mt-[clamp(1.2rem,2.8vw,2.4rem)] md:h-[23rem]">
             {products.map((p, i) => (
               <div
                 key={p.slug}

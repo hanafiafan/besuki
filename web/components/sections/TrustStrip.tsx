@@ -14,17 +14,17 @@ export default function TrustStrip() {
   return (
     <section aria-label="Ringkasan legalitas dan sertifikasi" className="border-y border-navy/10 bg-navy-deep text-white">
       <div className="container-site flex flex-wrap items-center justify-between gap-4 py-4">
-        <ul className="grid flex-1 grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-5">
+        <ul className="grid flex-1 grid-cols-1 gap-x-5 gap-y-3 min-[420px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
           {items.map((it) => (
             <li key={it.code} className="flex items-start gap-2.5">
-              <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-amber/20 text-amber" aria-hidden="true">
+              <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-amber/20 text-amber" aria-hidden="true">
                 <svg viewBox="0 0 24 24" className="size-3" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                   <path d="m5 12 5 5L20 7" />
                 </svg>
               </span>
-              <span className="min-w-0">
-                <span className="block truncate text-xs font-extrabold uppercase tracking-wider text-amber">{it.code}</span>
-                <span className="block truncate text-[11px] text-white/75">{it.label}</span>
+              <span className="min-w-0 leading-snug">
+                <span className="block break-words text-xs font-extrabold uppercase tracking-wider text-amber">{it.code}</span>
+                <span className="block text-[11px] text-white/80">{it.label}</span>
               </span>
             </li>
           ))}

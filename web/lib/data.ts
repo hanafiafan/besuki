@@ -6,7 +6,7 @@ export const site = {
   legacyEntity: "CV Besuki Jaya Abadi",
   founded: 1984,
   founder: "Bapak Winoto",
-  address: "Dukuh Besuki RT 02/RW 03, Desa Tanduk, Kec. Ampel, Kab. Boyolali, Jawa Tengah 57352",
+  address: "Besuki RT 02/RW 03, Desa Tanduk, Kec. Ampel, Kab. Boyolali, Jawa Tengah 57352",
   email: "besukijayahanuris@gmail.com",
   altEmail: "abonbesukijaya@gmail.com",
   phoneDisplay: "0851-2466-9498",
@@ -23,14 +23,14 @@ export const site = {
 };
 
 export const vision =
-  "Menjadi pelopor dalam produk abon dan dendeng sapi yang paling terpercaya di Indonesia dengan menetapkan tolok ukur untuk keamanan pangan, kualitas, dan inovasi yang unggul bagi konsumen.";
+  "Menjadi pelopor dalam produk abon sapi dan abon ayam yang paling terpercaya di Indonesia dengan menetapkan tolok ukur untuk keamanan pangan, kualitas, dan inovasi yang unggul bagi konsumen.";
 
 export const missions = [
-  "Membuat abon dan dendeng sapi berkualitas tinggi menggunakan bahan-bahan terbaik untuk cita rasa dan nutrisi yang unggul.",
+  "Membuat abon sapi dan abon ayam berkualitas tinggi menggunakan bahan-bahan terbaik untuk cita rasa dan nutrisi yang unggul.",
   "Menjamin keamanan pangan dengan mengikuti standar produksi pangan yang ketat (CPPOB & kontrol CCP).",
   "Berizin edar pangan resmi (BPOM RI MD & SPP-IRT) dan sertifikat halal BPJPH yang jelas untuk membangun kepercayaan konsumen.",
   "Meningkatkan jangkauan pasar nasional dengan tetap menjaga standar tertinggi dalam produksi dan keamanan pangan.",
-  "Memberdayakan sumber daya manusia di sekitar lingkungan produksi di Dukuh Besuki, Boyolali.",
+  "Memberdayakan sumber daya manusia di sekitar lingkungan produksi di Besuki, Boyolali.",
 ];
 
 export const companyValues = [
@@ -88,7 +88,7 @@ export const heroFacts = [
 ];
 
 export const companyMetrics = [
-  { value: "1984", label: "Berdiri Sejak 1984", desc: "Dirintis Bapak Winoto di Dukuh Besuki, Ampel, Boyolali — lebih dari 40 tahun pengalaman" },
+  { value: "1984", label: "Berdiri Sejak 1984", desc: "Dirintis Bapak Winoto di Besuki, Ampel, Boyolali — lebih dari 40 tahun pengalaman" },
   { value: "BPOM & Halal", label: "Sertifikasi Lengkap", desc: "BPOM RI MD, Halal BPJPH ID33110080950910926 (62 produk), SPP-IRT, CPPOB, dan NIB" },
   { value: "6 Tahap QC", label: "Kontrol CCP Terukur", desc: "Perebusan 6 jam (100°C), penggorengan 30 menit (140°C), pengepresan, hingga uji kadar air" },
   { value: "OEM / Maklon", label: "Kapasitas Besar & Fleksibel", desc: "Layanan white label, private label, dan maklon dengan MOQ fleksibel untuk mitra nasional" },
@@ -97,14 +97,12 @@ export const companyMetrics = [
 export const categories = [
   { label: "Abon sapi", href: "/produk/abon-sapi", img: "/img/generated/product-abon-sapi.jpg" },
   { label: "Abon ayam", href: "/produk/abon-ayam", img: "/img/generated/product-abon-ayam.jpg" },
-  { label: "Dendeng", href: "/produk/dendeng", img: "/img/generated/product-dendeng.jpg" },
   { label: "Maklon", href: "/maklon", img: "/img/generated/maklon-packaging.jpg" },
 ];
 
 export const products = [
   { name: "Abon sapi", text: "Varian Super 99 (Manis & Pedas), Super Asli, Cap Podang, dan Super Top — bersertifikat BPOM RI MD & Halal.", img: "/img/generated/product-abon-sapi.jpg" },
   { name: "Abon ayam", text: "Abon Ayam 99 Super (Original & Pedas) bertekstur lembut, bersertifikat BPOM RI MD & Halal BPJPH.", img: "/img/generated/product-abon-ayam.jpg" },
-  { name: "Dendeng", text: "Irisan daging sapi berbumbu manis-gurih khas Jawa Tengah, digoreng kering dan renyah untuk ritel maupun maklon.", img: "/img/generated/product-dendeng.jpg" },
 ];
 
 export const kitchen = [
@@ -168,23 +166,6 @@ export const productList = [
       { label: "Kemasan", value: "Ritel (100 g, 250 g), curah Plastik PP 1000 g, serta pouch, toples, atau sachet maklon" },
     ],
   },
-  {
-    slug: "dendeng",
-    name: "Dendeng sapi",
-    group: "Dendeng · Halal BPJPH",
-    img: "/img/generated/product-dendeng.jpg",
-    text: "Irisan daging sapi berbumbu rempah manis-gurih khas Jawa Tengah, digoreng kering dan renyah.",
-    long: [
-      "Menjadi bagian dari visi Besuki sebagai pelopor produk abon dan dendeng sapi terpercaya di Indonesia, dendeng kami diolah dari irisan daging sapi pilihan yang dibumbui rempah khas Jawa Tengah.",
-      "Diproses higienis di dapur berstandar CPPOB dan bersertifikat Halal BPJPH, cocok sebagai lauk praktis, teman nasi hangat, oleh-oleh, maupun produk private label mitra.",
-    ],
-    facts: [
-      { label: "Bahan utama", value: "Irisan daging sapi pilihan & rempah nusantara" },
-      { label: "Sertifikat Halal", value: "Halal BPJPH ID33110080950910926" },
-      { label: "Standar mutu", value: "CPPOB (Cara Produksi Pangan Olahan yang Baik)" },
-      { label: "Kemasan", value: "Pouch, toples, sachet, atau kemasan khusus mitra maklon" },
-    ],
-  },
 ];
 
 export const packaging = [
@@ -202,7 +183,7 @@ export const maklonTerms = [
 ];
 
 export const maklonAdvantages = [
-  { title: "Berpengalaman sejak 1984", text: "Lebih dari 40 tahun keahlian mengolah abon dan dendeng di sentra pangan Dukuh Besuki." },
+  { title: "Berpengalaman sejak 1984", text: "Lebih dari 40 tahun keahlian mengolah abon di sentra pangan Besuki." },
   { title: "Resep & cita rasa konsisten", text: "Takaran bumbu dan kontrol suhu-waktu (CCP) terjaga seragam di setiap batch produksi." },
   { title: "Bahan baku berkualitas", text: "Menggunakan daging sapi dan ayam segar terkurasi serta rempah pilihan nusantara." },
   { title: "Sertifikasi lengkap", text: "Didukung BPOM RI MD, Halal BPJPH (62 produk), SPP-IRT, CPPOB, dan NIB resmi." },
@@ -214,7 +195,7 @@ export const maklonAdvantages = [
 ];
 
 export const faqs = [
-  { q: "Apa saja layanan kemitraan yang tersedia di Besuki?", a: "Kami menyediakan layanan maklon (OEM), white label, dan private label untuk produk abon sapi, abon ayam, dan dendeng bagi perusahaan, distributor, UMKM, maupun pemilik merek." },
+  { q: "Apa saja layanan kemitraan yang tersedia di Besuki?", a: "Kami menyediakan layanan maklon (OEM), white label, dan private label untuk produk abon sapi dan abon ayam bagi perusahaan, distributor, UMKM, maupun pemilik merek." },
   { q: "Apakah fasilitas produksi Besuki sudah memiliki legalitas lengkap?", a: "Ya. Produksi kami dijalankan dengan standar CPPOB serta didukung izin edar BPOM RI MD (021146000100785, 021146000500785, 021146000600785), Sertifikat Halal BPJPH ID33110080950910926 (mencakup 62 produk), SPP-IRT, dan NIB resmi." },
   { q: "Bagaimana jaminan kerahasiaan resep dan data merek klien?", a: "Partnership adalah salah satu nilai inti kami. Besuki menjaga penuh kerahasiaan formula, spesifikasi produk, dan informasi bisnis seluruh mitra maklon." },
   { q: "Berapa jumlah minimum pesanan (MOQ)?", a: "MOQ bersifat fleksibel bergantung pada jenis produk, resep khusus, dan format kemasan. Hubungi tim kami via WhatsApp 0851-2466-9498 atau formulir penawaran untuk rincian terbaru." },
@@ -231,7 +212,7 @@ export const articles = [
     img: "/img/generated/factory-hygienic.jpg",
     text: "Melanjutkan warisan sejak 1984, BJHS memperkuat lini perebusan, penggorengan, dan pengemasan continuous band sealer untuk mitra nasional.",
     body: [
-      "Berdiri sejak 1984 oleh Bapak Winoto di Dukuh Besuki, Desa Tanduk, Kecamatan Ampel, Kabupaten Boyolali, keluarga besar Besuki melalui CV Besuki Jaya Hanuris Sejahtera (BJHS) terus meningkatkan kapasitas fasilitas pengolahan pangan berstandar CPPOB.",
+      "Berdiri sejak 1984 oleh Bapak Winoto di Besuki, Desa Tanduk, Kecamatan Ampel, Kabupaten Boyolali, keluarga besar Besuki melalui CV Besuki Jaya Hanuris Sejahtera (BJHS) terus meningkatkan kapasitas fasilitas pengolahan pangan berstandar CPPOB.",
       "Penataan alur produksi satu arah memisahkan area penerimaan dan sortasi bahan baku, zona perebusan dan penggorengan terkontrol (CCP), hingga ruang pengemasan higienis menggunakan continuous band sealer.",
       "Dengan kapasitas produksi besar yang terukur, Besuki siap melayani lonjakan permintaan ritel maupun mitra maklon (OEM & White Label) di seluruh Indonesia dengan ketepatan waktu pengiriman.",
     ],
@@ -244,7 +225,7 @@ export const articles = [
     img: "/img/generated/maklon-packaging.jpg",
     text: "Pendampingan menyeluruh mulai dari konsultasi, pengembangan resep, pembuatan sampel, hingga QC dan pengiriman tepat waktu.",
     body: [
-      "Melalui divisi maklon (OEM, white label, dan private label), Besuki membuka konsultasi bagi pelaku UMKM, distributor, maupun brand ritel yang ingin menghadirkan lini produk abon dan dendeng berkualitas.",
+      "Melalui divisi maklon (OEM, white label, dan private label), Besuki membuka konsultasi bagi pelaku UMKM, distributor, maupun brand ritel yang ingin menghadirkan lini produk abon berkualitas.",
       "Seluruh proyek mengikuti 8 tahap terstruktur: Consult, Develop, Sample, Approval, Produce, QC, Packing, dan Delivery — dengan jaminan penuh atas kerahasiaan formula serta spesifikasi mitra.",
       "Didukung MOQ fleksibel dan rekam jejak legalitas BPOM RI MD serta Halal BPJPH, mitra dapat meluncurkan produk siap edar tanpa harus membangun fasilitas pabrik sendiri sejak awal.",
     ],
@@ -257,7 +238,7 @@ export const articles = [
     img: "/img/generated/csr-spices.jpg",
     text: "Mewujudkan misi perusahaan dalam memberdayakan sumber daya manusia sekitar produksi dan menjaga rantai pasok rempah lokal.",
     body: [
-      "Salah satu misi resmi Besuki adalah memberdayakan sumber daya manusia di sekitar lingkungan produksi Dukuh Besuki, Kecamatan Ampel, Kabupaten Boyolali.",
+      "Salah satu misi resmi Besuki adalah memberdayakan sumber daya manusia di sekitar lingkungan produksi Besuki, Kecamatan Ampel, Kabupaten Boyolali.",
       "Lebih dari empat dekade sejak 1984, keberlanjutan produksi kami bertumpu pada tim dapur berpengalaman dari warga sekitar serta kemitraan jangka panjang dengan pemasok daging dan rempah Jawa Tengah.",
       "Inisiatif ini memastikan kesegaran bahan baku sekaligus mendorong pertumbuhan ekonomi masyarakat di sekitar sentra industri pangan Boyolali.",
     ],
@@ -395,7 +376,7 @@ export const packagingInfo = [
 
 export const prepare = [
   "Nama merek (atau rencana nama merek Anda)",
-  "Jenis produk: abon sapi (manis/pedas), abon ayam (original/pedas), atau dendeng sapi",
+  "Jenis produk: abon sapi (manis/pedas) atau abon ayam (original/pedas)",
   "Perkiraan volume pesanan per batch / per bulan",
   "Format & ukuran kemasan: pouch, toples, sachet, atau curah PP 1000 g",
   "Konsep atau desain label kemasan (bila perlu bantuan desain, sampaikan saat konsultasi)",
@@ -403,9 +384,9 @@ export const prepare = [
 ];
 
 export const generalFaqs = [
-  { q: "Sejak kapan Besuki berdiri dan di mana lokasinya?", a: "Usaha kami dirintis sejak tahun 1984 oleh Bapak Winoto di Dukuh Besuki RT 02/RW 03, Desa Tanduk, Kecamatan Ampel, Kabupaten Boyolali, Jawa Tengah 57352 — kini beroperasi secara terlembaga melalui CV Besuki Jaya Hanuris Sejahtera (BJHS) dan CV Besuki Jaya Abadi." },
+  { q: "Sejak kapan Besuki berdiri dan di mana lokasinya?", a: "Usaha kami dirintis sejak tahun 1984 oleh Bapak Winoto di Besuki RT 02/RW 03, Desa Tanduk, Kecamatan Ampel, Kabupaten Boyolali, Jawa Tengah 57352 — kini beroperasi secara terlembaga melalui CV Besuki Jaya Hanuris Sejahtera (BJHS) dan CV Besuki Jaya Abadi." },
   { q: "Apakah produk Besuki sudah bersertifikat BPOM dan Halal?", a: "Ya. Produk kami memiliki izin edar BPOM RI MD (021146000100785, 021146000500785, 021146000600785), Sertifikat Halal BPJPH ID33110080950910926 yang mencakup 62 produk, SPP-IRT, serta menerapkan standar CPPOB." },
-  { q: "Produk apa saja yang diproduksi oleh Besuki?", a: "Kami memproduksi abon sapi (antara lain lini Abon Sapi Super 99 Manis & Pedas, Super Asli, Super Top, Cap Podang, Cap Rajawali), abon ayam (Abon Ayam 99 Super), serta dendeng sapi — baik untuk merek sendiri maupun maklon." },
+  { q: "Produk apa saja yang diproduksi oleh Besuki?", a: "Kami memproduksi abon sapi (antara lain lini Abon Sapi Super 99 Manis & Pedas, Super Asli, Super Top, Cap Podang, Cap Rajawali) dan abon ayam (Abon Ayam 99 Super) — baik untuk merek sendiri maupun maklon." },
   { q: "Bagaimana cara memesan atau berkonsultasi?", a: "Anda dapat langsung menghubungi WhatsApp resmi kami di 0851-2466-9498, mengirim email ke besukijayahanuris@gmail.com, atau mengisi formulir di halaman Hubungi Kami dan Minta Penawaran." },
   { q: "Apakah Besuki menerima pesanan dengan merek sendiri (maklon / OEM)?", a: "Ya. Kami melayani maklon (OEM), white label, dan private label dengan MOQ fleksibel serta jaminan kerahasiaan formula. Pelajari 8 tahap alur kerjanya di halaman Maklon." },
   { q: "Bagaimana jika ingin menjadi reseller atau mitra distribusi?", a: "Ceritakan wilayah pemasaran dan jenis usaha Anda melalui halaman Mitra Distribusi atau hubungi tim kami via WhatsApp 0851-2466-9498." },
@@ -415,7 +396,6 @@ export const generalFaqs = [
 export const gallery = [
   { src: "/img/generated/product-abon-sapi.jpg", alt: "Abon sapi serat panjang dengan bumbu rempah" },
   { src: "/img/generated/product-abon-ayam.jpg", alt: "Abon ayam gurih lembut" },
-  { src: "/img/generated/product-dendeng.jpg", alt: "Dendeng sapi berbumbu khas Jawa Tengah" },
   { src: "/img/generated/heritage-braising.jpg", alt: "Perebusan daging sapi 6 jam di suhu 100°C bersama rempah (CCP 1)" },
   { src: "/img/generated/abon-frying-fibers.jpg", alt: "Serat panjang renyah abon sapi hasil pengepresan & pemukulan" },
   { src: "/img/generated/packaging-lineup.jpg", alt: "Lini kemasan pouch, toples kaca, dan sachet" },
@@ -428,7 +408,7 @@ export const gallery = [
 ];
 
 export const milestones = [
-  { year: "1984", title: "Dirintis oleh Bapak Winoto", text: "Berawal pada April 1984 di Dukuh Besuki, Desa Tanduk, Kecamatan Ampel, Boyolali — menghadirkan cita rasa abon tradisional rumahan yang otentik dan konsisten." },
+  { year: "1984", title: "Dirintis oleh Bapak Winoto", text: "Berawal pada April 1984 di Besuki, Desa Tanduk, Kecamatan Ampel, Boyolali — menghadirkan cita rasa abon tradisional rumahan yang otentik dan konsisten." },
   { year: "Ekspansi Merek", title: "Lahirnya Ragam Lini Produk Unggulan", text: "Memperluas jangkauan pasar Jawa Tengah hingga nasional melalui varian Abon Sapi Super 99, Abon Ayam 99, Super Asli, Cap Podang, Super Top, hingga layanan maklon." },
   { year: "2023–2025", title: "Standarisasi Industri, BPOM & CPPOB", text: "Pelembagaan badan usaha (NIB CV Besuki Jaya Abadi 2206230095028), penerapan SOP berbasis CCP (100°C 6 jam & 140°C 30 menit), sertifikasi CPPOB, SPP-IRT, serta terbitnya izin edar BPOM RI MD." },
   { year: "2026", title: "CV Besuki Jaya Hanuris Sejahtera & 62 Produk Halal", text: "Penguatan entitas manufaktur melalui CV Besuki Jaya Hanuris Sejahtera (NIB 2309260023195, KBLI 10120) dan Sertifikat Halal BPJPH ID33110080950910926 untuk 62 produk olahan daging." },
@@ -438,7 +418,7 @@ export const governancePillars = [
   { title: "Keamanan Pangan & CPPOB", desc: "Penerapan ketat 2 titik kendali kritis (CCP: perebusan 100°C/6 jam & penggorengan 140°C/30 menit), uji moisture analyzer, serta izin edar BPOM RI MD & Halal BPJPH." },
   { title: "Kerahasiaan & Akuntabilitas Mitra", desc: "Komitmen nilai Partnership: menjaga kerahasiaan formula, spesifikasi produk, dan data bisnis mitra maklon dengan kontrak tertulis dan pengiriman tepat waktu." },
   { title: "Ketertelusuran & Manajemen Risiko", desc: "Pencatatan batch produksi, penyimpanan bahan baku dan barang jadi berbasis FIFO/FEFO, serta seleksi pemasok daging dan rempah terkurasi." },
-  { title: "Pemberdayaan SDM & K3L", desc: "Pemberdayaan warga sekitar Dukuh Besuki, kewajiban APD lengkap di zona dapur dan pengemasan, serta sanitasi peralatan stainless food-grade." },
+  { title: "Pemberdayaan SDM & K3L", desc: "Pemberdayaan warga sekitar Besuki, kewajiban APD lengkap di zona dapur dan pengemasan, serta sanitasi peralatan stainless food-grade." },
 ];
 
 export const careerBenefits = [

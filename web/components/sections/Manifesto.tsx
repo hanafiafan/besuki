@@ -90,22 +90,22 @@ export default function Manifesto() {
         data-mf-portal
         className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-navy px-6 py-24 text-center text-white will-change-[clip-path] md:px-14"
       >
-        <div data-mf-st="0" aria-hidden="true" className="absolute left-[4%] top-[10%] hidden size-44 will-change-transform md:block">
+        <div data-mf-st="0" aria-hidden="true" className="absolute left-[4%] top-[10%] hidden size-44 will-change-transform lg:block">
           <span className="float relative block size-full overflow-hidden rounded-2xl shadow-2xl">
             <Image src="/img/generated/heritage-braising.jpg" alt="" fill sizes="200px" className="object-cover" />
           </span>
         </div>
-        <div data-mf-st="1" aria-hidden="true" className="absolute bottom-[8%] left-[7%] hidden size-52 will-change-transform md:block">
+        <div data-mf-st="1" aria-hidden="true" className="absolute bottom-[8%] left-[7%] hidden size-52 will-change-transform lg:block">
           <span className="float relative block size-full overflow-hidden bg-amber" style={{ clipPath: star, ["--fd" as string]: "-0.8s" }}>
             <Image src="/img/bumbu.jpg" alt="" fill sizes="200px" className="object-cover" />
           </span>
         </div>
-        <div data-mf-st="2" aria-hidden="true" className="absolute right-[7%] top-[8%] hidden size-48 will-change-transform md:block">
+        <div data-mf-st="2" aria-hidden="true" className="absolute right-[7%] top-[8%] hidden size-48 will-change-transform lg:block">
           <span className="float relative block size-full overflow-hidden bg-amber" style={{ clipPath: star, ["--fd" as string]: "-1.4s" }}>
             <Image src="/img/bahan.jpg" alt="" fill sizes="200px" className="object-cover" />
           </span>
         </div>
-        <div data-mf-st="3" aria-hidden="true" className="absolute bottom-[10%] right-[4%] hidden h-48 w-40 will-change-transform md:block">
+        <div data-mf-st="3" aria-hidden="true" className="absolute bottom-[10%] right-[4%] hidden h-48 w-40 will-change-transform lg:block">
           <span className="float relative block size-full overflow-hidden rounded-2xl shadow-2xl" style={{ ["--fd" as string]: "-2s" }}>
             <Image src="/img/generated/abon-frying-fibers.jpg" alt="" fill sizes="200px" className="object-cover" />
           </span>

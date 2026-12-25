@@ -31,11 +31,11 @@ export default function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.98) return;
     el.dataset.reveal = variant;
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) { el.dataset.in = "1"; io.disconnect(); }
-    }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
+    }, { threshold: 0.01, rootMargin: "0px 0px 80px 0px" });
     io.observe(el);
     return () => io.disconnect();
   }, [variant]);

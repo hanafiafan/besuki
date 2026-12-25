@@ -7,8 +7,8 @@ import { burst } from "@/lib/shapes";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const wordsTop = ["Sejak 1984", "Abon Sapi", "BPOM RI MD", "OEM & Maklon", "Dukuh Besuki"];
-const wordsBottom = ["Halal BPJPH", "62 Produk", "Abon Ayam", "Dendeng Sapi", "Standar CPPOB", "Ampel Boyolali"];
+const wordsTop = ["Sejak 1984", "Abon Sapi", "BPOM RI MD", "OEM & Maklon", "Besuki"];
+const wordsBottom = ["Halal BPJPH", "62 Produk", "Abon Ayam", "MOQ Fleksibel", "Standar CPPOB", "Ampel Boyolali"];
 const star = burst(8, 0.55);
 
 // Dua pita kinetik berlawanan arah yang langsung terakselerasi oleh guliran (GSAP ScrollTrigger).

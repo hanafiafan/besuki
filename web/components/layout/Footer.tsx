@@ -10,14 +10,14 @@ export default function Footer() {
   const wa = waLink("Halo Besuki, saya ingin berkonsultasi mengenai produk / maklon.");
 
   return (
-    <Panel as="footer" className="bg-cobalt text-white">
+    <Panel as="footer" id="site-footer" className="bg-cobalt text-white">
       <div className="container-site grid gap-8 py-12 md:grid-cols-[1.35fr_1fr] md:py-16">
         <div>
           <Title as="h2" size="xl" className="max-w-[14ch]">Punya produk yang ingin dibuat?</Title>
           <p className="mt-4 max-w-md text-base text-white/85 md:text-lg">Ceritakan kebutuhan maklon (OEM &amp; White Label) atau distribusi Anda. Tim Besuki siap mendampingi dari resep hingga pengiriman.</p>
         </div>
         <div className="flex flex-wrap items-center gap-4 md:self-end md:justify-self-end">
-          <Seal text="Sejak 1984 · Dukuh Besuki · Boyolali · " className="hidden size-20 text-navy-deep sm:grid md:size-24" />
+          <Seal text="Sejak 1984 · Besuki · Boyolali · " className="hidden size-20 text-navy-deep sm:grid md:size-24" />
           <PillButton href="/maklon/penawaran" variant="white">Minta penawaran</PillButton>
         </div>
       </div>
@@ -63,7 +63,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/20">
-        <div className="container-site flex flex-wrap items-center justify-between gap-3 py-5 text-xs text-white/75 sm:text-sm">
+        <div className="container-site flex flex-wrap items-center justify-between gap-3 pb-24 pt-5 text-xs text-white/75 sm:pb-20 sm:pr-56 sm:text-sm">
           <p>© 2026 {site.name} · Sejak {site.founded}</p>
           <address className="not-italic">{site.address}</address>
         </div>

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  const wa = waLink("Halo Besuki, saya ingin meminta penawaran kerja sama maklon abon / dendeng.");
+  const wa = waLink("Halo Besuki, saya ingin meminta penawaran kerja sama maklon abon.");
   return (
     <GsapPageMotion>
       <PageHero title="Minta penawaran" lead="Isi kebutuhan maklon (OEM / White Label) sebisa Anda, atau konsultasi langsung via WhatsApp." bg="cobalt" images={["/img/generated/maklon-consultation.jpg", "/img/generated/packaging-lineup.jpg"]} />

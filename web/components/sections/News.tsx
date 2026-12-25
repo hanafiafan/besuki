@@ -17,11 +17,12 @@ gsap.registerPlugin(ScrollTrigger);
 // Di desktop, layar terkunci dan 6 kartu berita meluncur menyamping mulus saat digulir ke bawah.
 export default function News() {
   const root = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
   const rail = useRef<HTMLUListElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
   const [idx, setIdx] = useState(0);
 
-  const scrollManual = (d: number) => rail.current?.scrollBy({ left: d * 340, behavior: "smooth" });
+  const scrollManual = (d: number) => scroller.current?.scrollBy({ left: d * 340, behavior: "smooth" });
   const btn = "grid size-11 place-items-center rounded-full bg-white text-ink transition-colors hover:bg-amber";
 
   useEffect(() => {
@@ -90,7 +91,7 @@ export default function News() {
           </div>
         </div>
 
-        <div className="my-auto snap-x snap-mandatory overflow-x-auto px-5 py-6 [scrollbar-width:none] sm:px-8 lg:overflow-hidden lg:px-12">
+        <div ref={scroller} className="my-auto snap-x snap-mandatory overflow-x-auto px-5 py-6 [scrollbar-width:none] sm:px-8 lg:overflow-hidden lg:px-12">
           <ul ref={rail} className="flex w-max gap-5 will-change-transform lg:gap-7">
             {news.map((n, i) => (
               <li key={n.slug} className="w-[80vw] shrink-0 snap-center sm:w-[21rem] lg:w-[24rem]">

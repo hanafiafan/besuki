@@ -18,9 +18,9 @@ const bgs = {
 };
 
 const fans: Record<number, string[]> = {
-  1: ["left-[22%] top-[16%] w-[52%] rotate-[-5deg]"],
-  2: ["left-[6%] top-[24%] w-[44%] rotate-[-8deg]", "left-[44%] top-[16%] w-[44%] rotate-[6deg]"],
-  3: ["left-[2%] top-[30%] w-[38%] rotate-[-10deg]", "left-[56%] top-[32%] w-[38%] rotate-[9deg]", "left-[28%] top-[18%] w-[40%] rotate-[-2deg]"],
+  1: ["left-[22%] top-[24%] w-[52%] rotate-[-5deg]"],
+  2: ["left-[6%] top-[30%] w-[44%] rotate-[-8deg]", "left-[44%] top-[24%] w-[44%] rotate-[6deg]"],
+  3: ["left-[2%] top-[34%] w-[38%] rotate-[-10deg]", "left-[56%] top-[36%] w-[38%] rotate-[9deg]", "left-[28%] top-[24%] w-[40%] rotate-[-2deg]"],
 };
 
 // Panel judul halaman dalam dengan GSAP ScrollTrigger depth-exit & fanned photo spread.
@@ -62,14 +62,14 @@ export default function PageHero({
 
   return (
     <div ref={root}>
-      <Panel className={`grid min-h-[25rem] items-end md:min-h-[34rem] md:grid-cols-[1.15fr_1fr] ${tone.panel}`}>
-        <div data-ph-copy className="relative z-10 mx-auto w-full max-w-[1400px] p-6 pb-10 pt-32 will-change-transform md:p-16 md:pt-48">
+      <Panel className={`grid min-h-[24rem] items-end lg:min-h-[34rem] lg:grid-cols-[1.15fr_1fr] ${tone.panel}`}>
+        <div data-ph-copy className="relative z-10 mx-auto w-full max-w-[1400px] p-6 pb-10 pt-32 will-change-transform md:p-12 md:pt-36 lg:p-16 lg:pt-48">
           <h1 className="display words max-w-[13ch] text-[clamp(2.5rem,7vw,5.75rem)]"><Words text={title} /></h1>
           {lead && <p className="rise rise-3 mt-4 max-w-xl text-base leading-relaxed opacity-90 sm:text-lg md:mt-6 md:text-xl">{lead}</p>}
         </div>
 
         {shown.length > 0 && (
-          <div aria-hidden="true" className="relative hidden h-full min-h-[30rem] md:block">
+          <div aria-hidden="true" className="relative hidden h-full min-h-[30rem] lg:block">
             {shown.map((src, i) => (
               <div key={src} data-ph-card className={`deal absolute will-change-transform ${slots[i]}`} style={{ ["--i" as string]: i }}>
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border-[6px] border-white/95 shadow-[0_28px_50px_-18px_rgb(10_18_48/0.65)]">

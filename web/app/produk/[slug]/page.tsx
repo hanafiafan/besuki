@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return p ? { title: p.name, description: p.text } : {};
 }
 
-export default async function ProductPage({ params }: Props) {
+async function ProductDetail({ params }: Props) {
   const { slug } = await params;
   const p = productList.find((x) => x.slug === slug);
   if (!p) notFound();
@@ -35,17 +36,17 @@ export default async function ProductPage({ params }: Props) {
       <PageHero title={p.name} lead={p.text} bg="navy" images={[p.img, "/img/generated/abon-frying-fibers.jpg", "/img/generated/packaging-lineup.jpg"]} />
       <SectionTabs section="Produk" current={`/produk/${p.slug}`} />
       <Panel className="bg-mist">
-        <div className="mx-auto grid max-w-[1400px] gap-10 p-6 md:grid-cols-2 md:gap-16 md:p-14">
+        <div className="mx-auto grid max-w-[1400px] gap-10 p-6 md:p-12 lg:grid-cols-2 lg:gap-16 lg:p-14">
           <div data-g-portal className="relative aspect-square overflow-hidden rounded-[2rem] will-change-[clip-path]">
-            <Image data-g-img src={p.img} alt={p.name} fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover will-change-transform" priority />
+            <Image data-g-img src={p.img} alt={p.name} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover will-change-transform" priority />
           </div>
-          <div data-g-right className="flex flex-col justify-center will-change-transform">
+          <div data-g-right className="flex min-w-0 flex-col justify-center will-change-transform">
             {p.long.map((t) => <p key={t} className="mb-5 max-w-[58ch] text-base leading-relaxed text-muted sm:text-lg md:text-xl">{t}</p>)}
             <dl className="mt-4 border-t border-navy/20">
               {p.facts.map((f) => (
                 <div key={f.label} className="grid grid-cols-1 gap-1 border-b border-navy/20 py-4 sm:grid-cols-[10rem_1fr] sm:gap-4">
                   <dt className="text-sm font-semibold text-muted sm:text-base">{f.label}</dt>
-                  <dd className="font-bold text-navy">{f.value}</dd>
+                  <dd className="min-w-0 break-words font-bold text-navy">{f.value}</dd>
                 </div>
               ))}
             </dl>
@@ -76,7 +77,7 @@ export default async function ProductPage({ params }: Props) {
       <section aria-labelledby="lain" className="bg-cream px-4 py-10 md:px-12 md:py-14">
         <div className="mx-auto max-w-[1400px]">
           <Title id="lain" size="xl" className="text-navy">Produk lainnya</Title>
-          <ul data-g-stagger className="mt-8 grid gap-4 md:grid-cols-2 md:gap-8">
+          <ul data-g-stagger className={`mt-8 grid gap-4 md:gap-8 ${others.length === 1 ? "max-w-2xl" : "md:grid-cols-2"}`}>
             {others.map((o) => (
               <li key={o.slug} data-g-item className="will-change-transform">
                 <TiltCard className="rounded-[2rem]">
@@ -92,5 +93,13 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </section>
     </GsapPageMotion>
+  );
+}
+
+export default function ProductPage({ params }: Props) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-cream" />}>
+      <ProductDetail params={params} />
+    </Suspense>
   );
 }

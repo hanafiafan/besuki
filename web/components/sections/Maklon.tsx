@@ -74,8 +74,8 @@ export default function Maklon() {
   return (
     <div ref={root}>
       <Panel className="bg-cream py-12 md:py-16">
-        <div className="container-site grid md:min-h-[34rem] md:grid-cols-2 md:gap-8">
-          <div data-maklon-copy className="flex flex-col justify-center py-4 will-change-transform md:py-10">
+        <div className="container-site grid lg:min-h-[34rem] lg:grid-cols-2 lg:gap-8">
+          <div data-maklon-copy className="flex flex-col justify-center py-4 will-change-transform lg:py-10">
             <span className="mb-4 self-start rounded-full bg-cobalt/10 px-3.5 py-1 text-xs font-extrabold uppercase tracking-widest text-cobalt">
               OEM · White Label · Private Label
             </span>
@@ -89,8 +89,8 @@ export default function Maklon() {
             </div>
           </div>
 
-          {/* Tampilan mobile: klaster pil rapi & kinetik tanpa saling menimpa */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 px-6 pb-4 pt-2 md:hidden" aria-hidden="true">
+          {/* Tampilan mobile & tablet (<1024px): klaster pil rapi & kinetik tanpa saling menimpa */}
+          <div className="flex flex-wrap items-center justify-center gap-2.5 px-2 pb-4 pt-4 lg:hidden" aria-hidden="true">
             {maklonStickers.map((s, i) => (
               <span
                 key={s.label}
@@ -102,8 +102,8 @@ export default function Maklon() {
             ))}
           </div>
 
-          {/* Tampilan tablet/desktop: ledakan radial stiker penuh */}
-          <div className="relative hidden min-h-[28rem] md:block" aria-hidden="true">
+          {/* Tampilan desktop (>=1024px): ledakan radial stiker penuh */}
+          <div className="relative hidden min-h-[28rem] lg:block" aria-hidden="true">
             <svg data-maklon-arrow viewBox="0 0 200 90" className="absolute -left-6 top-4 w-44 text-brick" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
               <path pathLength={1} strokeDasharray={1} strokeDashoffset={1} d="M8 80C30 30 90 8 170 20" />
               <path pathLength={1} strokeDasharray={1} strokeDashoffset={1} d="M148 6l24 14-20 18" />

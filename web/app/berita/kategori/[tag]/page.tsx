@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/ui/PageHero";
@@ -15,10 +16,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { tag } = await params;
   const t = tags.find((x) => tagSlug(x) === tag);
-  return t ? { title: t, robots: { index: false, follow: true } } : {};
+  return t ? { title: t, description: `Artikel dan kabar terbaru Besuki dalam kategori ${t}.` } : {};
 }
 
-export default async function Page({ params }: Props) {
+async function CategoryArticles({ params }: Props) {
   const { tag } = await params;
   const t = tags.find((x) => tagSlug(x) === tag);
   if (!t) notFound();
@@ -30,5 +31,13 @@ export default async function Page({ params }: Props) {
         <div className="mx-auto max-w-[1400px]"><ArticleGrid items={articles.filter((a) => a.tag === t)} /></div>
       </section>
     </>
+  );
+}
+
+export default function Page({ params }: Props) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-cream" />}>
+      <CategoryArticles params={params} />
+    </Suspense>
   );
 }

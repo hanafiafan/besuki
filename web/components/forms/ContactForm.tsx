@@ -21,7 +21,7 @@ export default function ContactForm({ defaultSubject = "", note = "" }: { defaul
         body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.status === 503) {
+      if (data.mode === "whatsapp") {
         const waText = [
           `Halo Besuki (${payload.subjek || "Pertanyaan"}),`,
           `Nama: ${payload.nama}`,
@@ -30,7 +30,7 @@ export default function ContactForm({ defaultSubject = "", note = "" }: { defaul
         ].join("\n");
         return setState({
           status: "ok",
-          message: "Pesan Anda sudah siap dikirim langsung ke WhatsApp tim Besuki:",
+          message: data.message ?? "Pesan Anda sudah siap dikirim langsung ke WhatsApp tim Besuki:",
           waUrl: waLink(waText),
         });
       }

@@ -136,7 +136,7 @@ export default function CompanyOverview() {
               </span>
               <Title className="text-navy">Standar mutu, legalitas, dan tata kelola</Title>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg">
-                Berpengalaman sejak 1984 di Dukuh Besuki, CV Besuki Jaya Hanuris Sejahtera memadukan tradisi resep keluarga dengan standar CPPOB, izin edar BPOM RI MD, Sertifikat Halal BPJPH (62 produk), dan pemberdayaan SDM lokal Boyolali.
+                Berpengalaman sejak 1984 di Besuki, CV Besuki Jaya Hanuris Sejahtera memadukan tradisi resep keluarga dengan standar CPPOB, izin edar BPOM RI MD, Sertifikat Halal BPJPH (62 produk), dan pemberdayaan SDM lokal Boyolali.
               </p>
 
               {/* Indikator kartu aktif saat di-scroll (desktop) */}

@@ -15,9 +15,9 @@ export default function Page() {
       <PageHero title="Kemasan" lead="Pilihan kemasan ritel maupun curah untuk merek kami dan mitra maklon." images={packagingInfo.map((p) => p.img)} />
       <SectionTabs section="Produk" current="/produk/kemasan" />
       <section className="overflow-hidden bg-cream px-4 py-10 md:px-12 md:py-14">
-        <ul data-g-fan className="mx-auto grid max-w-[1400px] gap-6 md:grid-cols-3 md:gap-8">
+        <ul data-g-fan className="mx-auto grid max-w-[1400px] gap-6 sm:grid-cols-2 lg:grid-cols-3 md:gap-8">
           {packagingInfo.map((p, i) => (
-            <li key={p.name} data-g-card className="will-change-transform">
+            <li key={p.name} data-g-card className={`will-change-transform ${i === packagingInfo.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""}`}>
               <TiltCard className="h-full rounded-[2rem]">
                 <div className={`group h-full rounded-[2rem] border border-navy/10 p-4 ${["bg-mist", "bg-amber-soft/50", "bg-mist"][i]}`}>
                   <span className="relative block aspect-square overflow-hidden rounded-[1.5rem] bg-white">
