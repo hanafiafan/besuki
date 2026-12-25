@@ -2,13 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Panel from "@/components/ui/Panel";
+import Pita, { type PitaTone } from "@/components/ui/Pita";
 import Seal from "@/components/ui/Seal";
 import { Words } from "@/components/ui/Title";
-
-gsap.registerPlugin(ScrollTrigger);
+import { onWide } from "@/lib/motion";
 
 const bgs = {
   cobalt: { panel: "bg-cobalt text-white", seal: "text-navy-deep" },
@@ -17,16 +15,23 @@ const bgs = {
   amber: { panel: "bg-amber text-navy-deep", seal: "text-navy" },
 };
 
+const tapes: Record<keyof typeof bgs, [PitaTone, PitaTone]> = {
+  cobalt: ["amber", "navy"], navy: ["amber", "cobalt"], brown: ["amber", "navy"], amber: ["cobalt", "brick"],
+};
+
 const fans: Record<number, string[]> = {
   1: ["left-[22%] top-[16%] w-[52%] rotate-[-5deg]"],
   2: ["left-[6%] top-[24%] w-[44%] rotate-[-8deg]", "left-[44%] top-[16%] w-[44%] rotate-[6deg]"],
   3: ["left-[2%] top-[30%] w-[38%] rotate-[-10deg]", "left-[56%] top-[32%] w-[38%] rotate-[9deg]", "left-[28%] top-[18%] w-[40%] rotate-[-2deg]"],
 };
 
-// Panel judul halaman dalam dengan GSAP ScrollTrigger depth-exit & fanned photo spread.
+// Tiga bentuk, dipilih menurut tugas halaman:
+// - `photo`: satu foto besar bertepi gerigi sachet, untuk halaman cerita dan tempat.
+// - `images`: kipas foto, untuk produk dan galeri.
+// - tanpa keduanya: ringkas, supaya formulir dan daftar langsung terlihat. `pita` mengisi sisi kanannya.
 export default function PageHero({
-  title, lead, bg = "cobalt", images = [],
-}: { title: string; lead?: string; bg?: keyof typeof bgs; images?: string[] }) {
+  title, lead, bg = "cobalt", images = [], photo, pita,
+}: { title: string; lead?: string; bg?: keyof typeof bgs; images?: string[]; photo?: string; pita?: string[] }) {
   const root = useRef<HTMLDivElement>(null);
   const shown = [...new Set(images)].slice(0, 3);
   const slots = fans[shown.length] ?? [];
@@ -34,14 +39,15 @@ export default function PageHero({
 
   useEffect(() => {
     const el = root.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el) return;
 
+    return onWide(({ gsap }) => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: 0.85 },
       });
-      tl.to("[data-ph-copy]", { y: 42, scale: 0.95, opacity: 0.35, ease: "none" }, 0)
-        .to("[data-ph-seal]", { y: -70, rotate: 90, ease: "none" }, 0);
+      if (el.querySelector("[data-ph-photo]")) tl.to("[data-ph-photo]", { yPercent: 8, ease: "none" }, 0);
+      if (el.querySelector("[data-ph-seal]")) tl.to("[data-ph-seal]", { y: -70, rotate: 90, ease: "none" }, 0);
 
       gsap.utils.toArray<HTMLElement>("[data-ph-card]").forEach((card, i) => {
         tl.to(
@@ -58,13 +64,17 @@ export default function PageHero({
     }, el);
 
     return () => ctx.revert();
+    });
   }, []);
 
   return (
     <div ref={root}>
-      <Panel className={`grid min-h-[25rem] items-end md:min-h-[34rem] md:grid-cols-[1.15fr_1fr] ${tone.panel}`}>
-        <div data-ph-copy className="relative z-10 mx-auto w-full max-w-[1400px] p-6 pb-10 pt-32 will-change-transform md:p-16 md:pt-48">
-          <h1 className="display words max-w-[13ch] text-[clamp(2.5rem,7vw,5.75rem)]"><Words text={title} /></h1>
+      <Panel className={`relative overflow-hidden ${tone.panel}`}>
+        {pita && <Pita shape="sudut" seed={title} words={pita} tone={tapes[bg][0]} tone2={tapes[bg][1]} />}
+        <div className={`container-site grid items-end ${photo || shown.length ? "md:min-h-[34rem] md:grid-cols-[1.15fr_1fr]" : ""}`}>
+        <div className={`relative z-10 pb-10 pt-32 md:pr-8 ${photo || shown.length ? "md:pb-16 md:pt-48" : "md:pb-14 md:pt-44"}`}>
+          {/* Lebar judul dalam em, bukan ch: ch berubah saat huruf asli menggantikan cadangan, dan judulnya ikut berganti baris. */}
+          <h1 className={`display words text-[clamp(2.5rem,7vw,5.75rem)] ${photo || shown.length ? "max-w-[6.1em] lg:max-w-[5.55em]" : pita ? "max-w-[11em] lg:max-w-[4.7em]" : "max-w-[11em]"}`}><Words text={title} /></h1>
           {lead && <p className="rise rise-3 mt-4 max-w-xl text-base leading-relaxed opacity-90 sm:text-lg md:mt-6 md:text-xl">{lead}</p>}
         </div>
 
@@ -73,12 +83,20 @@ export default function PageHero({
             {shown.map((src, i) => (
               <div key={src} data-ph-card className={`deal absolute will-change-transform ${slots[i]}`} style={{ ["--i" as string]: i }}>
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border-[6px] border-white/95 shadow-[0_28px_50px_-18px_rgb(10_18_48/0.65)]">
-                  <Image src={src} alt="" fill sizes="22vw" priority={i === 0} className="object-cover" />
+                  <Image src={src} alt="" fill sizes="(min-width: 768px) 22vw, 1px" priority={i === 0} className="object-cover" />
                 </div>
               </div>
             ))}
             <div data-ph-seal className="absolute bottom-[5%] left-[-4%] z-10 will-change-transform">
               <Seal className={`rise rise-3 size-28 ${tone.seal}`} />
+            </div>
+          </div>
+        )}
+        </div>
+        {photo && (
+          <div aria-hidden="true" className="serrated relative aspect-[16/10] overflow-hidden md:absolute md:inset-y-0 md:left-[54%] md:right-0 md:aspect-auto">
+            <div data-ph-photo className="absolute inset-x-0 -top-[8%] bottom-0">
+              <Image src={photo} alt="" fill sizes="(min-width: 768px) 46vw, 100vw" priority className="object-cover" />
             </div>
           </div>
         )}

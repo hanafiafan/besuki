@@ -5,7 +5,9 @@ import SectionTabs from "@/components/ui/SectionTabs";
 import GsapPageMotion from "@/components/ui/GsapPageMotion";
 import CtaPanel from "@/components/ui/CtaPanel";
 import Title from "@/components/ui/Title";
-import { maklonTerms, prepare } from "@/lib/data";
+import Pita from "@/components/ui/Pita";
+import PrepareChecklist from "@/components/sections/PrepareChecklist";
+import { maklonTerms } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Syarat Kerja Sama Maklon", description: "Ketentuan maklon Besuki, pembagian peran pabrik vs mitra, dan data yang perlu Anda siapkan." };
 
@@ -21,7 +23,7 @@ const responsibilities = [
 export default function Page() {
   return (
     <GsapPageMotion>
-      <PageHero title="Syarat kerja sama" lead="Ketentuan maklon (OEM & White Label), pembagian peran pabrik vs mitra, serta data yang sebaiknya Anda siapkan." bg="brown" images={["/img/generated/packaging-lineup.jpg", "/img/generated/maklon-consultation.jpg", "/img/generated/qc-moisture-lab.jpg"]} />
+      <PageHero title="Syarat kerja sama" lead="Ketentuan maklon (OEM & White Label), pembagian peran pabrik vs mitra, serta data yang sebaiknya Anda siapkan." bg="brown" pita={["MOQ fleksibel", "Formula dirahasiakan", "CPPOB", "Sampel dulu"]} />
       <SectionTabs section="Maklon & Mitra" current="/maklon/syarat" />
       <Panel className="bg-cream">
         <div className="container-site grid gap-12 py-12 md:grid-cols-2 md:py-16">
@@ -38,16 +40,7 @@ export default function Page() {
           </div>
           <div data-g-right className="will-change-transform">
             <Title size="xl" className="text-navy">Yang perlu disiapkan</Title>
-            <ul data-g-stagger className="mt-8 space-y-4">
-              {prepare.map((p) => (
-                <li key={p} data-g-item className="flex gap-4 text-base will-change-transform md:text-lg">
-                  <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-cobalt text-white" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 5 5L20 7" /></svg>
-                  </span>
-                  {p}
-                </li>
-              ))}
-            </ul>
+            <PrepareChecklist />
           </div>
         </div>
       </Panel>
@@ -55,10 +48,7 @@ export default function Page() {
       {/* Matriks pembagian peran B2B */}
       <Panel className="bg-mist">
         <div className="container-site py-12 md:py-16">
-          <span className="inline-block rounded-full bg-cobalt/10 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-cobalt">
-            Transparansi Kemitraan B2B
-          </span>
-          <Title size="xl" className="mt-3 max-w-[18ch] text-navy">Pembagian tugas pabrik &amp; mitra</Title>
+          <Title size="xl" className="max-w-[18ch] text-navy">Pembagian tugas pabrik &amp; mitra</Title>
           <div data-g-stagger className="mt-8 overflow-hidden rounded-3xl border border-navy/15 bg-white shadow-sm">
             <div className="hidden grid-cols-[1fr_1.3fr_1.3fr] gap-6 bg-navy px-6 py-4 text-xs font-extrabold uppercase tracking-wider text-amber md:grid">
               <span>Tahap / Aspek</span>
@@ -70,11 +60,11 @@ export default function Page() {
                 <li key={r.area} data-g-item className="grid gap-3 p-5 will-change-transform md:grid-cols-[1fr_1.3fr_1.3fr] md:items-center md:gap-6 md:px-6 md:py-5">
                   <span className="font-extrabold text-navy">{r.area}</span>
                   <div>
-                    <span className="block text-[11px] font-extrabold uppercase tracking-wider text-cobalt md:hidden">Pabrik Besuki</span>
+                    <span className="block text-xs font-extrabold uppercase tracking-wider text-cobalt md:hidden">Pabrik Besuki</span>
                     <span className="text-sm leading-relaxed text-muted md:text-base">{r.factory}</span>
                   </div>
                   <div>
-                    <span className="block text-[11px] font-extrabold uppercase tracking-wider text-brick md:hidden">Mitra / Klien</span>
+                    <span className="block text-xs font-extrabold uppercase tracking-wider text-brick md:hidden">Mitra / Klien</span>
                     <span className="text-sm leading-relaxed text-muted md:text-base">{r.partner}</span>
                   </div>
                 </li>
@@ -84,6 +74,7 @@ export default function Page() {
         </div>
       </Panel>
 
+      <Pita seed="syarat" shape="miring" tone="cobalt" from="bg-mist" to="bg-amber" words={["Bahan baku", "Formulasi", "Produksi", "Uji kadar air", "Kemasan", "Legalitas", "Pengiriman"]} />
       <CtaPanel title="Sudah punya datanya?" text="Kirim permintaan penawaran. Yang belum lengkap kita bahas bersama." href="/maklon/penawaran" label="Minta penawaran" />
     </GsapPageMotion>
   );

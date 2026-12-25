@@ -2,93 +2,42 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { burst } from "@/lib/shapes";
-
-gsap.registerPlugin(ScrollTrigger);
+import { onWide } from "@/lib/motion";
 
 const star = burst();
 
-// Pinned Zoom-Portal ala Awwwards:
-// Portal navy mengembang penuh layar saat digulir, judul membesar kinetik, dan 4 stiker sudut meluncur masuk.
+// Portal navy mengembang mengikuti guliran dan foto bahan meluncur ke sudut, tanpa mengunci halaman.
 export default function Manifesto() {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = root.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el) return;
 
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px)", () => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: el,
-          start: "top top",
-          end: "+=110%",
-          pin: true,
-          scrub: 0.9,
-        },
-      });
-
-      tl.fromTo(
+    return onWide(({ gsap }) => {
+    const ctx = gsap.context(() => {
+      const scrub = { trigger: el, start: "top 85%", end: "center 55%", scrub: 0.6 };
+      gsap.fromTo(
         "[data-mf-portal]",
-        { clipPath: "inset(10% 14% 10% 14% round 3rem)" },
-        { clipPath: "inset(0% 0% 0% 0% round 0rem)", ease: "power2.inOut", duration: 0.6 },
-        0
-      )
-        .fromTo(
-          "[data-mf-title]",
-          { scale: 0.76, opacity: 0.45 },
-          { scale: 1.04, opacity: 1, ease: "power2.out", duration: 0.8 },
-          0.05
-        )
-        .fromTo(
-          "[data-mf-desc]",
-          { y: 40, opacity: 0 },
-          { y: 0, opacity: 1, ease: "power2.out", duration: 0.5 },
-          0.35
-        )
-        .fromTo("[data-mf-st='0']", { x: -240, y: -150, rotate: -35, scale: 0.5, opacity: 0 }, { x: 0, y: 0, rotate: -9, scale: 1, opacity: 1, ease: "power2.out", duration: 0.7 }, 0.15)
-        .fromTo("[data-mf-st='1']", { x: -260, y: 160, rotate: 35, scale: 0.5, opacity: 0 }, { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1, ease: "power2.out", duration: 0.7 }, 0.22)
-        .fromTo("[data-mf-st='2']", { x: 260, y: -150, rotate: -30, scale: 0.5, opacity: 0 }, { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1, ease: "power2.out", duration: 0.7 }, 0.2)
-        .fromTo("[data-mf-st='3']", { x: 240, y: 160, rotate: 32, scale: 0.5, opacity: 0 }, { x: 0, y: 0, rotate: 10, scale: 1, opacity: 1, ease: "power2.out", duration: 0.7 }, 0.28);
-
-      return () => {
-        tl.scrollTrigger?.kill();
-        tl.kill();
-      };
-    });
-
-    mm.add("(max-width: 1023px)", () => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: el,
-          start: "top 85%",
-          end: "center 35%",
-          scrub: 0.8,
-        },
+        { clipPath: "inset(8% 12% 8% 12% round 3rem)" },
+        { clipPath: "inset(0% 0% 0% 0% round 0rem)", ease: "none", scrollTrigger: scrub }
+      );
+      gsap.fromTo("[data-mf-title]", { scale: 0.8 }, { scale: 1, ease: "none", scrollTrigger: scrub });
+      gsap.utils.toArray<HTMLElement>("[data-mf-st]").forEach((st, i) => {
+        gsap.from(st, { x: i < 2 ? -160 : 160, y: i % 2 ? 120 : -120, rotate: i % 2 ? 30 : -30, scale: 0.6, ease: "none", scrollTrigger: scrub });
       });
-      tl.fromTo(
-        "[data-mf-portal]",
-        { clipPath: "inset(6% 6% 6% 6% round 2rem)" },
-        { clipPath: "inset(0% 0% 0% 0% round 0rem)", ease: "none" },
-        0
-      ).fromTo("[data-mf-title]", { scale: 0.86, opacity: 0.5 }, { scale: 1, opacity: 1, ease: "none" }, 0);
-      return () => {
-        tl.scrollTrigger?.kill();
-        tl.kill();
-      };
-    });
+    }, el);
 
-    return () => mm.revert();
+    return () => ctx.revert();
+    });
   }, []);
 
   return (
     <div ref={root} className="bg-cream">
       <section
         data-mf-portal
-        className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-navy px-6 py-24 text-center text-white will-change-[clip-path] md:px-14"
+        className="relative flex min-h-[min(100svh,56rem)] items-center justify-center overflow-hidden bg-navy px-6 py-24 text-center text-white will-change-[clip-path] md:px-14"
       >
         <div data-mf-st="0" aria-hidden="true" className="absolute left-[4%] top-[10%] hidden size-44 will-change-transform md:block">
           <span className="float relative block size-full overflow-hidden rounded-2xl shadow-2xl">
@@ -111,15 +60,12 @@ export default function Manifesto() {
           </span>
         </div>
 
-        <div className="relative z-10 mx-auto max-w-4xl">
-          <span className="mb-6 inline-block rounded-full border border-amber/40 bg-amber/15 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-amber">
-            Filosofi Dapur · Sejak 1984
-          </span>
-          <h2 data-mf-title className="display mx-auto max-w-[11ch] text-[clamp(3.2rem,8.4vw,6.8rem)] will-change-transform">
-            Rebus <span className="text-amber">6 jam.</span> Suwir <span className="text-amber">searah serat.</span>
+        <div className="relative z-10 mx-auto max-w-5xl">
+          <h2 data-mf-title className="display mx-auto text-[clamp(3.4rem,10.5vw,9rem)] will-change-transform">
+            <span className="block">Rebus 6 jam.</span> <span className="block text-amber">Suwir searah serat.</span>
           </h2>
           <p data-mf-desc className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl">
-            Cita rasa yang konsisten sejak 1984 tidak lahir secara instan. Daging direbus 6 jam di suhu 100°C bersama rempah, disuwir searah serat, digoreng 30 menit di suhu 140°C, lalu dipres dan diuji kadar airnya.
+            Serat panjang tidak bisa diburu-buru. Daging dimasak bersama daun salam, lengkuas, dan sereh sampai empuk merata, baru disuwir mengikuti seratnya, bukan dicincang.
           </p>
         </div>
       </section>

@@ -5,6 +5,7 @@ import PageHero from "@/components/ui/PageHero";
 import Panel from "@/components/ui/Panel";
 import PillButton from "@/components/ui/PillButton";
 import GsapPageMotion from "@/components/ui/GsapPageMotion";
+import Pita from "@/components/ui/Pita";
 import Title from "@/components/ui/Title";
 import ContactForm from "@/components/forms/ContactForm";
 import { site, subjects, waLink } from "@/lib/data";
@@ -29,10 +30,10 @@ export default function ContactPage({ searchParams }: Props) {
 
   return (
     <GsapPageMotion>
-      <PageHero title="Hubungi Besuki" lead="Tanya produk, rencanakan maklon (OEM & White Label), atau ajak kami bekerja sama distribusi." bg="amber" images={["/img/generated/maklon-consultation.jpg", "/img/generated/packaging-lineup.jpg", "/img/generated/product-abon-sapi.jpg"]} />
-      <SectionTabs section="Kontak & Karir" current="/hubungi-kami" />
+      <PageHero title="Hubungi Besuki" lead="Tanya produk, rencanakan maklon (OEM & White Label), atau ajak kami bekerja sama distribusi." bg="amber" pita={["WhatsApp", "Email", "Kunjungan", "Halo Besuki"]} />
+      <SectionTabs section="Kontak & Karier" current="/hubungi-kami" />
       <Panel sticky className="bg-mist">
-        <div className="mx-auto grid max-w-[1400px] gap-12 p-6 md:grid-cols-[1fr_1.3fr] md:p-14">
+        <div className="container-site grid gap-12 py-12 md:grid-cols-[1fr_1.3fr] md:py-16">
           <div data-g-left className="will-change-transform md:sticky md:top-28 md:self-start">
             <Title size="xl" className="text-navy">Kontak resmi</Title>
             <address className="mt-6 border-t-2 border-navy pt-5 text-lg leading-relaxed not-italic text-muted md:text-xl">
@@ -50,14 +51,13 @@ export default function ContactPage({ searchParams }: Props) {
               <div>
                 <dt className="text-xs font-extrabold uppercase tracking-wider text-cobalt">Email Resmi</dt>
                 <dd className="mt-0.5 font-bold text-navy">
-                  <a href={`mailto:${site.email}`} className="hover:text-cobalt">{site.email}</a>
-                  <span className="mx-2 text-muted">·</span>
-                  <a href={`mailto:${site.altEmail}`} className="font-semibold text-muted hover:text-cobalt">{site.altEmail}</a>
+                  <a href={`mailto:${site.email}`} className="block py-0.5 hover:text-cobalt">{site.email}</a>
+                  <a href={`mailto:${site.altEmail}`} className="block py-0.5 font-semibold text-muted hover:text-cobalt">{site.altEmail}</a>
                 </dd>
               </div>
               <div>
                 <dt className="text-xs font-extrabold uppercase tracking-wider text-cobalt">Media Sosial</dt>
-                <dd className="mt-0.5 flex flex-wrap gap-4 font-bold text-navy">
+                <dd className="mt-0.5 flex flex-wrap gap-x-4 gap-y-1 font-bold text-navy">
                   <a href={site.socials.instagram.url} target="_blank" rel="noopener noreferrer" className="hover:text-cobalt">Instagram {site.socials.instagram.handle}</a>
                   <a href={site.socials.tiktok.url} target="_blank" rel="noopener noreferrer" className="hover:text-cobalt">TikTok {site.socials.tiktok.handle}</a>
                 </dd>
@@ -77,6 +77,7 @@ export default function ContactPage({ searchParams }: Props) {
           </div>
         </div>
       </Panel>
+      <Pita seed="kontak" shape="gelombang" tone="amber" from="bg-mist" to="bg-cobalt" words={["Halo Besuki", "Tanya produk", "Rencanakan maklon", "Atur kunjungan", "0851-2466-9498"]} />
     </GsapPageMotion>
   );
 }

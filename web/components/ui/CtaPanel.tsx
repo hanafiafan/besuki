@@ -10,9 +10,9 @@ export default function CtaPanel({
   const dark = bg === "navy";
   return (
     <Panel className={dark ? "bg-navy text-white" : "bg-amber text-navy-deep"}>
-      <div className="container-site grid items-center gap-8 py-12 md:grid-cols-[1.4fr_1fr] md:py-16">
+      <div data-cta className="container-site grid items-center gap-8 py-12 md:grid-cols-[1.4fr_1fr] md:py-16">
         <div>
-          <Title size="xl" className="max-w-[14ch]">{title}</Title>
+          <Title size="xl" className="max-w-[20ch]">{title}</Title>
           <Reveal as="p" delay={180} className="mt-4 max-w-lg text-base opacity-90 md:text-lg">{text}</Reveal>
         </div>
         <Reveal delay={260} className="flex items-center gap-5 md:justify-self-end">

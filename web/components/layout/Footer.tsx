@@ -1,71 +1,57 @@
+import Image from "next/image";
 import Link from "next/link";
+import MotionToggle from "@/components/ui/MotionToggle";
 import Panel from "@/components/ui/Panel";
-import PillButton from "@/components/ui/PillButton";
-import Seal from "@/components/ui/Seal";
-import Title from "@/components/ui/Title";
 import { site, waLink } from "@/lib/data";
 import { mainNav } from "@/lib/nav";
 
+const label = "text-sm text-white/80";
+const link = "inline-block py-1 transition-colors hover:text-amber-soft";
+
+// Footer hanya memuat navigasi dan kontak. Ajakan bertindak ada di tiap halaman (CtaPanel), supaya tidak dobel.
 export default function Footer() {
   const wa = waLink("Halo Besuki, saya ingin berkonsultasi mengenai produk / maklon.");
 
   return (
     <Panel as="footer" className="bg-cobalt text-white">
-      <div className="container-site grid gap-8 py-12 md:grid-cols-[1.35fr_1fr] md:py-16">
+      <div className="container-site grid gap-12 py-14 md:py-20 lg:grid-cols-[1fr_2.4fr] lg:gap-16">
         <div>
-          <Title as="h2" size="xl" className="max-w-[14ch]">Punya produk yang ingin dibuat?</Title>
-          <p className="mt-4 max-w-md text-base text-white/85 md:text-lg">Ceritakan kebutuhan maklon (OEM &amp; White Label) atau distribusi Anda. Tim Besuki siap mendampingi dari resep hingga pengiriman.</p>
+          <Link href="/" aria-label="Besuki, beranda" className="inline-block">
+            <Image src="/logo/05-horizontal-navy.svg" alt="" width={1431} height={300} className="h-11 w-auto brightness-0 invert" />
+          </Link>
+          <address className="mt-6 max-w-xs leading-relaxed not-italic text-white/90">{site.address}</address>
+          <dl className="mt-6 space-y-3">
+            <div><dt className={label}>WhatsApp</dt><dd><a href={wa} target="_blank" rel="noopener noreferrer" className={`${link} font-bold`}>{site.phoneIntl}</a></dd></div>
+            <div><dt className={label}>Email</dt><dd><a href={`mailto:${site.email}`} className={`${link} font-bold`}>{site.email}</a></dd></div>
+            <div>
+              <dt className={label}>Media sosial</dt>
+              <dd className="flex flex-wrap gap-x-5 font-bold">
+                <a href={site.socials.instagram.url} target="_blank" rel="noopener noreferrer" className={link}>Instagram</a>
+                <a href={site.socials.tiktok.url} target="_blank" rel="noopener noreferrer" className={link}>TikTok</a>
+              </dd>
+            </div>
+          </dl>
         </div>
-        <div className="flex flex-wrap items-center gap-4 md:self-end md:justify-self-end">
-          <Seal text="Sejak 1984 · Dukuh Besuki · Boyolali · " className="hidden size-20 text-navy-deep sm:grid md:size-24" />
-          <PillButton href="/maklon/penawaran" variant="white">Minta penawaran</PillButton>
-        </div>
-      </div>
 
-      <nav aria-label="Peta situs" className="border-t border-white/20">
-        <div className="container-site grid grid-cols-2 gap-x-6 gap-y-8 py-10 md:py-14 lg:grid-cols-5">
+        <nav aria-label="Peta situs" className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 xl:grid-cols-5">
           {mainNav.map((item) => (
             <div key={item.label}>
-              <h2 className="mb-3"><Link href={item.href} className="display text-xl transition-colors hover:text-amber md:text-2xl">{item.label}</Link></h2>
-              <ul className="space-y-2 text-sm text-white/85">
+              <h2 className="mb-2"><Link href={item.href} className="display inline-block py-1 text-xl transition-colors hover:text-amber-soft">{item.label}</Link></h2>
+              <ul className="text-[0.95rem] text-white/90">
                 {item.children.map((c) => (
-                  <li key={c.href + c.label}><Link href={c.href} className="transition-colors hover:text-amber">{c.label}</Link></li>
+                  <li key={c.href + c.label}><Link href={c.href} className={link}>{c.label}</Link></li>
                 ))}
               </ul>
             </div>
           ))}
-        </div>
-      </nav>
-
-      {/* Kontak resmi & media sosial */}
-      <div className="border-t border-white/20">
-        <div className="container-site grid gap-5 py-6 text-sm text-white/90 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <span className="block text-[11px] font-extrabold uppercase tracking-wider text-amber">WhatsApp</span>
-            <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block font-bold hover:text-amber">{site.phoneIntl}</a>
-          </div>
-          <div>
-            <span className="block text-[11px] font-extrabold uppercase tracking-wider text-amber">Email Resmi</span>
-            <a href={`mailto:${site.email}`} className="mt-1 inline-block font-bold hover:text-amber">{site.email}</a>
-          </div>
-          <div>
-            <span className="block text-[11px] font-extrabold uppercase tracking-wider text-amber">Media Sosial</span>
-            <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 font-bold">
-              <a href={site.socials.instagram.url} target="_blank" rel="noopener noreferrer" className="hover:text-amber">IG {site.socials.instagram.handle}</a>
-              <a href={site.socials.tiktok.url} target="_blank" rel="noopener noreferrer" className="hover:text-amber">TikTok {site.socials.tiktok.handle}</a>
-            </div>
-          </div>
-          <div>
-            <span className="block text-[11px] font-extrabold uppercase tracking-wider text-amber">Legalitas</span>
-            <p className="mt-1 font-semibold text-white/85">NIB {site.nibBjhs} · Halal {site.halalNumber}</p>
-          </div>
-        </div>
+        </nav>
       </div>
 
-      <div className="border-t border-white/20">
-        <div className="container-site flex flex-wrap items-center justify-between gap-3 py-5 text-xs text-white/75 sm:text-sm">
-          <p>© 2026 {site.name} · Sejak {site.founded}</p>
-          <address className="not-italic">{site.address}</address>
+      <div className="container-site">
+        <div className="flex flex-wrap justify-between gap-x-8 gap-y-1 border-t border-white/25 py-6 text-sm text-white/85">
+          <p>© 2026 {site.name}</p>
+          <p>NIB {site.nibBjhs}, Halal {site.halalNumber}</p>
+          <MotionToggle className="py-0.5 font-bold text-white underline underline-offset-4 transition-colors hover:text-amber-soft motion-reduce:hidden" />
         </div>
       </div>
     </Panel>

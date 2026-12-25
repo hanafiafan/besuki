@@ -1,110 +1,70 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Panel from "@/components/ui/Panel";
+import { useEffect, useRef } from "react";
 import PillButton from "@/components/ui/PillButton";
-import TiltCard from "@/components/ui/TiltCard";
 import Title from "@/components/ui/Title";
 import { stepDetails } from "@/lib/data";
 
-gsap.registerPlugin(ScrollTrigger);
+const ROLLERS = 26;
 
-// Pinned Horizontal 8-Stage Maklon Deck untuk halaman /maklon (desktop) + swipe snap (mobile).
+// Delapan kardus lewat di atas rol berjalan selama bagian ini digulir. Panggung memakai position: sticky, bukan pin.
+// Layar kecil, layar pendek, atau gerak dikurangi: daftar biasa yang terbaca sekaligus.
 export default function MaklonWorkflowStage() {
-  const root = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLOListElement>(null);
-  const bar = useRef<HTMLSpanElement>(null);
-  const [idx, setIdx] = useState(0);
 
   useEffect(() => {
     const el = root.current;
     const list = track.current;
-    if (!el || !list || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px)", () => {
-      const getDist = () => Math.max(0, list.scrollWidth - window.innerWidth + 140);
-
-      const tween = gsap.to(list, {
-        x: () => -getDist(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: el,
-          start: "top top",
-          end: () => `+=${Math.max(1000, getDist())}`,
-          pin: true,
-          scrub: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const cur = Math.min(stepDetails.length - 1, Math.floor(self.progress * stepDetails.length));
-            setIdx((prev) => (prev === cur ? prev : cur));
-            if (bar.current) bar.current.style.transform = `scaleX(${Math.max(0.08, self.progress)})`;
-          },
-        },
-      });
-
-      return () => {
-        tween.scrollTrigger?.kill();
-        tween.kill();
-      };
-    });
-
-    return () => mm.revert();
+    if (!el || !list) return;
+    const mq = window.matchMedia("(min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)");
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      if (!mq.matches) { list.style.transform = ""; return; }
+      const r = el.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / (r.height - window.innerHeight)));
+      // Kardus pertama mulai segaris judul, kardus terakhir berhenti segaris tepi kanan yang sama.
+      const first = list.firstElementChild as HTMLElement;
+      const end = list.lastElementChild as HTMLElement;
+      const gutter = Math.max(48, (window.innerWidth - 1400) / 2 + 48);
+      const x = p * (end.offsetLeft + end.offsetWidth - first.offsetLeft + gutter * 2 - document.documentElement.clientWidth);
+      list.style.transform = `translate3d(${-x}px,0,0)`;
+      el.style.setProperty("--roll", `${-x * 1.6}deg`);
+    };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", ask); window.removeEventListener("resize", ask); };
   }, []);
 
   return (
-    <div ref={root}>
-      <Panel className="flex flex-col justify-between bg-amber pb-12 pt-24 text-navy-deep lg:min-h-[100svh] lg:pb-14 lg:pt-28">
-        <div className="mx-auto flex w-full max-w-[1400px] flex-wrap items-end justify-between gap-6 px-6 md:px-14">
-          <div>
-            <span className="inline-block rounded-full bg-navy-deep px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-amber">
-              8 Tahap Terstruktur · Horizontal Track
+    <section ref={root} className="relative bg-amber text-navy-deep stage:h-[calc(100svh+170rem)]">
+      <div className="py-16 stage:sticky stage:top-0 stage:flex stage:h-[100svh] stage:flex-col stage:overflow-hidden stage:pb-0 stage:pt-[clamp(6rem,14svh,7rem)]">
+        <div className="container-site flex flex-wrap items-end justify-between gap-6">
+          <Title size="xl" className="max-w-[24ch]">Delapan tahap sampai ke gudang Anda</Title>
+          <PillButton href="/maklon/alur-kerja" variant="white">Rincian tiap tahap</PillButton>
+        </div>
+        <ol ref={track} className="mx-auto mt-10 grid w-full max-w-[1400px] px-5 sm:px-8 lg:px-12 gap-5 sm:grid-cols-2 lg:grid-cols-4 stage:mx-0 stage:mt-auto stage:flex stage:w-max stage:max-w-none stage:items-end stage:gap-10 stage:px-[max(3rem,calc((100vw-1400px)/2+3rem))] stage:will-change-transform">
+          {stepDetails.map((s, i) => (
+            <li key={s.code} className={`relative flex flex-col border-[3px] border-navy-deep bg-cream p-6 pt-14 stage:w-[25rem] stage:shrink-0 stage:border-b-0 stage:p-[clamp(1.25rem,3.5svh,2rem)] stage:pt-[clamp(1.5rem,6svh,4rem)] ${["stage:min-h-[45svh]", "stage:min-h-[51svh]", "stage:min-h-[48svh]"][i % 3]}`}>
+              {/* Pita segel di atas kardus */}
+              <span aria-hidden="true" className={`absolute left-1/2 top-0 h-10 w-16 -translate-x-1/2 ${["bg-brick", "bg-cobalt"][i % 2]}`} />
+              <span aria-hidden="true" className="display text-7xl stage:text-[clamp(5rem,16svh,9rem)]">{i + 1}</span>
+              <h3 className="display mt-3 text-2xl md:text-3xl stage:mt-auto stage:text-[clamp(1.75rem,4.4svh,2.25rem)]">{s.title}</h3>
+              <p className="mt-2 leading-relaxed text-navy-deep/85 stage:text-lg">{s.we}</p>
+            </li>
+          ))}
+        </ol>
+        <div aria-hidden="true" className="hidden h-[clamp(4rem,10.5svh,6rem)] shrink-0 items-center justify-between overflow-hidden border-t-[10px] border-navy-deep bg-navy px-3 stage:flex">
+          {Array.from({ length: ROLLERS }, (_, i) => (
+            <span key={i} className="grid size-11 shrink-0 place-items-center rounded-full bg-amber" style={{ transform: "rotate(var(--roll, 0deg))" }}>
+              <span className="h-1.5 w-full bg-navy" />
             </span>
-            <Title size="xl" className="mt-3">Alur kerja sama</Title>
-          </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <div className="hidden items-center gap-3 lg:flex">
-              <span className="display text-3xl text-navy-deep">0{idx + 1} / 0{stepDetails.length}</span>
-              <span className="h-2 w-36 overflow-hidden rounded-full bg-navy-deep/20">
-                <span ref={bar} className="block size-full origin-left rounded-full bg-navy-deep" style={{ transform: "scaleX(0.125)" }} />
-              </span>
-            </div>
-            <PillButton href="/maklon/alur-kerja" variant="white">Rincian tiap tahap</PillButton>
-          </div>
+          ))}
         </div>
-
-        <div className="my-auto snap-x snap-mandatory overflow-x-auto px-6 py-8 [scrollbar-width:none] lg:overflow-hidden lg:px-14">
-          <ol ref={track} className="flex w-max gap-5 will-change-transform lg:gap-7">
-            {stepDetails.map((s, i) => (
-              <li key={s.code} className="w-[82vw] shrink-0 snap-center sm:w-[22rem] lg:w-[24rem]">
-                <TiltCard className="h-full rounded-[1.75rem]">
-                  <article className="flex h-full flex-col justify-between rounded-[1.75rem] bg-white/95 p-6 shadow-[0_20px_38px_-22px_rgb(10_18_48/0.45)] md:p-7">
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="display grid size-12 place-items-center rounded-full bg-navy-deep text-xl text-amber">0{i + 1}</span>
-                        <span className="rounded-full bg-brick/10 px-3 py-1 text-xs font-extrabold uppercase tracking-widest text-brick">{s.code}</span>
-                      </div>
-                      <h3 className="display mt-5 text-2xl text-navy md:text-3xl">{s.title}</h3>
-                      <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">{s.we}</p>
-                    </div>
-                    <div className="mt-5 border-t border-navy/10 pt-3">
-                      <span className="block text-[11px] font-extrabold uppercase tracking-wider text-cobalt">Peran Mitra</span>
-                      <p className="mt-1 text-xs leading-relaxed text-navy/80">{s.you}</p>
-                    </div>
-                  </article>
-                </TiltCard>
-              </li>
-            ))}
-          </ol>
-        </div>
-
-        <p className="mx-auto w-full max-w-[1400px] px-6 text-xs font-extrabold uppercase tracking-wider text-navy-deep/75 md:px-14">
-          <span className="hidden lg:inline">Gulir ke bawah untuk menyusuri 8 tahap kemitraan maklon &rarr;</span>
-          <span className="lg:hidden">Geser ke samping untuk melihat 8 tahap kemitraan &rarr;</span>
-        </p>
-      </Panel>
-    </div>
+      </div>
+    </section>
   );
 }
