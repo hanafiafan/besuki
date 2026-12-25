@@ -44,7 +44,7 @@ const orgLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className={`${bricolage.variable} antialiased`}>
+    <html lang="id" className={`${bricolage.variable} bertahap antialiased`}>
       <body className="font-sans">
         <a
           href="#konten"

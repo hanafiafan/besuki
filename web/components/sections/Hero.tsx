@@ -2,13 +2,10 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Panel from "@/components/ui/Panel";
 import PillButton from "@/components/ui/PillButton";
 import { Words } from "@/components/ui/Title";
-
-gsap.registerPlugin(ScrollTrigger);
+import { onWide } from "@/lib/motion";
 
 // Tiga kolom foto yang bergerak berlawanan arah, dipercepat oleh GSAP ScrollTrigger saat keluar.
 const columns = [
@@ -22,8 +19,9 @@ export default function Hero() {
 
   useEffect(() => {
     const el = root.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el) return;
 
+    return onWide(({ gsap }) => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -42,6 +40,7 @@ export default function Hero() {
     }, el);
 
     return () => ctx.revert();
+    });
   }, []);
 
   return (

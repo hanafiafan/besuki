@@ -137,7 +137,7 @@ export default function Pita({
     const a = amp * flip;
     const d = `M-160 ${mid} C 40 ${mid - a * 2}, 220 ${mid - a * 1.5}, 420 ${mid} S 800 ${mid + a * 1.7}, 980 ${mid} S 1380 ${mid - a * 1.6}, 1620 ${mid + a * 0.5}`;
     return (
-      <div ref={root} aria-hidden="true" className={`relative select-none overflow-hidden ${from}`}>
+      <div ref={root} aria-hidden="true" className={`pita relative select-none overflow-hidden ${from}`}>
         <span className={`absolute inset-x-0 bottom-0 h-1 ${to}`} />
         <svg viewBox="0 0 1440 320" className="relative left-1/2 block w-[max(100%,56rem)] -translate-x-1/2">
           <path d={`${d} V 330 H -160 Z`} fill={`var(--color-${to.slice(3)})`} />
@@ -154,7 +154,7 @@ export default function Pita({
   const place = "absolute left-1/2 top-1/2 w-[112vw]";
   const turn = (deg: number) => ({ transform: `translate(-50%,-50%) rotate(${deg}deg)` });
   return (
-    <div ref={root} aria-hidden="true" className={`relative select-none overflow-hidden ${from} ${shape === "silang" ? "h-44 md:h-72" : "h-36 md:h-56"}`}>
+    <div ref={root} aria-hidden="true" className={`pita relative select-none overflow-hidden ${from} ${shape === "silang" ? "h-44 md:h-72" : "h-36 md:h-56"}`}>
       <span className={`absolute left-1/2 top-1/2 h-[60vw] w-[120vw] origin-top ${to}`} style={{ transform: `translateX(-50%) rotate(${flip * angle}deg)` }} />
       {shape === "silang" && <div className={place} style={turn(-flip * (angle + 1.2))}><Strip {...strip} tone={tone2} dir={-dir} phase={phase + 4} /></div>}
       <div className={`${place} shadow-[0_18px_30px_-14px_rgb(10_18_48/0.45)]`} style={turn(flip * angle)}><Strip {...strip} tone={tone} dir={dir} /></div>

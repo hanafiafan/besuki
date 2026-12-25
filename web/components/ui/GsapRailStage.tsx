@@ -1,10 +1,8 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { revealOnPhone } from "@/components/ui/Reveal";
+import { onWide } from "@/lib/motion";
 
 // Pembungkus rel progres vertikal berbasis GSAP ScrollTrigger untuk halaman Proses Produksi & Alur Kerja.
 export default function GsapRailStage({
@@ -24,8 +22,10 @@ export default function GsapRailStage({
   useEffect(() => {
     const el = root.current;
     const bar = rail.current;
-    if (!el || !bar || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || !bar) return;
 
+    const light = revealOnPhone(el, "[data-rail-item]");
+    const stop = onWide(({ gsap }) => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         bar,
@@ -58,6 +58,8 @@ export default function GsapRailStage({
     }, el);
 
     return () => ctx.revert();
+    });
+    return () => { light(); stop(); };
   }, []);
 
   return (

@@ -137,3 +137,21 @@ h1, h2, h3 { text-wrap: balance; }
   [data-reveal] img, [data-reveal="words"] .w > span { transform: none !important; scale: 1 !important; }
   *, *::before, *::after { transition-property: color, background-color, border-color, opacity; }
 }
+
+/* HP: halaman ditata bertahap. Selama `bertahap` terpasang, bagian yang belum terlihat ditunda dan foto berjalan menunggu.
+   lib/motion.ts menata sisanya saat browser luang, lalu melepas kelas ini. Tautan berjangkar (#) tidak ditunda supaya mendarat tepat. */
+@media (max-width: 767px) {
+  html.bertahap:not(:has(:target)) :is(#konten section:not(:has(h1)), .pita, footer) { content-visibility: auto; contain-intrinsic-block-size: auto 44rem; }
+  html.bertahap:not(:has(:target)) .pita { contain-intrinsic-block-size: auto 12.45rem; }
+  html.bertahap .belt { animation-play-state: paused; }
+  /* Teks pembuka langsung terbaca, hanya bergeser naik. */
+  @keyframes rise-phone { from { transform: translateY(20px); } }
+  .rise { animation-name: rise-phone; }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes portal { from { clip-path: inset(6% 8% 6% 8% round 2.5rem); } }
+    [data-mf-portal] { animation: portal linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .rise { animation: none; } }

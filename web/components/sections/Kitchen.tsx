@@ -3,13 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Panel from "@/components/ui/Panel";
 import Title from "@/components/ui/Title";
 import { stages } from "@/lib/data";
-
-gsap.registerPlugin(ScrollTrigger);
+import { onWide } from "@/lib/motion";
 
 // Ban berjalan dapur: satu-satunya bagian beranda yang mengunci guliran. Enam tahap lewat dari kanan ke kiri.
 // Bila layar terlalu pendek, sempit, atau pengunjung memilih gerak dikurangi, jalurnya digulir manual seperti biasa.
@@ -24,8 +21,9 @@ export default function Kitchen() {
     const el = root.current;
     const list = track.current;
     const box = scroller.current;
-    if (!el || !list || !box || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || !list || !box) return;
 
+    return onWide(({ gsap }) => {
     const mm = gsap.matchMedia();
     mm.add("(min-width: 1024px)", () => {
       // Jangan kunci bagian yang lebih tinggi dari layar: bawahnya tidak akan pernah terlihat.
@@ -62,6 +60,7 @@ export default function Kitchen() {
     });
 
     return () => mm.revert();
+    });
   }, []);
 
   return (

@@ -1,12 +1,10 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { revealOnPhone } from "@/components/ui/Reveal";
+import { onWide } from "@/lib/motion";
 
-gsap.registerPlugin(ScrollTrigger);
-
-// Gerak halaman dalam:
+// Gerak halaman dalam. Di HP, unsur yang masuk sekali memakai gerak CSS yang ringan (revealOnPhone):
 // - [data-g-portal]  : bingkai foto melebar mengikuti guliran, [data-g-img] di dalamnya mundur
 // - [data-g-left/right] : masuk sekali dari sisi
 // - [data-g-stagger] : [data-g-item] masuk berurutan, sekali
@@ -22,8 +20,11 @@ export default function GsapPageMotion({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const el = root.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el) return;
 
+    const light = revealOnPhone(el, "[data-g-left], [data-g-right], [data-g-stagger] [data-g-item], [data-g-fan] [data-g-card], [data-g-grow] [data-g-item]");
+
+    const stop = onWide(({ gsap }) => {
     // Yang sudah terlihat saat dimuat dibiarkan apa adanya, tanpa kedip.
     // Semua posisi dibaca sekali di awal, sebelum ada gaya yang diubah.
     const lower = new Set(Array.from(el.querySelectorAll("[data-g-portal], [data-g-left], [data-g-right], [data-g-stagger], [data-g-fan], [data-g-grow], [data-g-ink]")).filter((node) => node.getBoundingClientRect().top > window.innerHeight * 0.9));
@@ -83,6 +84,8 @@ export default function GsapPageMotion({ children }: { children: ReactNode }) {
     }, el);
 
     return () => ctx.revert();
+    });
+    return () => { light(); stop(); };
   }, []);
 
   return <div ref={root}>{children}</div>;

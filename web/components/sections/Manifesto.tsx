@@ -2,11 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { burst } from "@/lib/shapes";
-
-gsap.registerPlugin(ScrollTrigger);
+import { onWide } from "@/lib/motion";
 
 const star = burst();
 
@@ -16,8 +13,9 @@ export default function Manifesto() {
 
   useEffect(() => {
     const el = root.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el) return;
 
+    return onWide(({ gsap }) => {
     const ctx = gsap.context(() => {
       const scrub = { trigger: el, start: "top 85%", end: "center 55%", scrub: 0.6 };
       gsap.fromTo(
@@ -32,6 +30,7 @@ export default function Manifesto() {
     }, el);
 
     return () => ctx.revert();
+    });
   }, []);
 
   return (

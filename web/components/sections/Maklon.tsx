@@ -1,14 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Panel from "@/components/ui/Panel";
 import PillButton from "@/components/ui/PillButton";
 import Title from "@/components/ui/Title";
 import { maklonStickers } from "@/lib/data";
-
-gsap.registerPlugin(ScrollTrigger);
+import { revealOnPhone } from "@/components/ui/Reveal";
+import { onWide } from "@/lib/motion";
 
 // Ledakan radial stiker layanan maklon (desktop) + klaster pil kinetik rapi tanpa tumpang tindih (mobile).
 export default function Maklon() {
@@ -16,8 +14,10 @@ export default function Maklon() {
 
   useEffect(() => {
     const el = root.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el) return;
 
+    const light = revealOnPhone(el, "[data-maklon-mob]", "pop");
+    const stop = onWide(({ gsap }) => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -47,22 +47,11 @@ export default function Maklon() {
           i * 0.04
         );
       });
-
-      const mobileStickers = gsap.utils.toArray<HTMLElement>("[data-maklon-mob]");
-      if (mobileStickers.length) {
-        gsap.from(mobileStickers, {
-          y: 36,
-          scale: 0.75,
-          opacity: 0,
-          stagger: 0.06,
-          duration: 0.55,
-          ease: "back.out(1.6)",
-          scrollTrigger: { trigger: el, start: "top 75%" },
-        });
-      }
     }, el);
 
     return () => ctx.revert();
+    });
+    return () => { light(); stop(); };
   }, []);
 
   return (

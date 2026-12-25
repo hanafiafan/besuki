@@ -2,14 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Panel from "@/components/ui/Panel";
 import Pita, { type PitaTone } from "@/components/ui/Pita";
 import Seal from "@/components/ui/Seal";
 import { Words } from "@/components/ui/Title";
-
-gsap.registerPlugin(ScrollTrigger);
+import { onWide } from "@/lib/motion";
 
 const bgs = {
   cobalt: { panel: "bg-cobalt text-white", seal: "text-navy-deep" },
@@ -42,8 +39,9 @@ export default function PageHero({
 
   useEffect(() => {
     const el = root.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el) return;
 
+    return onWide(({ gsap }) => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: 0.85 },
@@ -66,6 +64,7 @@ export default function PageHero({
     }, el);
 
     return () => ctx.revert();
+    });
   }, []);
 
   return (
