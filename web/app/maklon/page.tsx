@@ -25,8 +25,8 @@ export default function MaklonPage() {
         title="Merek Anda, dapur kami"
         lead="Layanan maklon (OEM), white label, dan private label abon sapi dan abon ayam berstandar BPOM RI MD, Halal BPJPH, dan CPPOB."
         bg="navy"
-        images={["/img/generated/maklon-sampel.jpg", "/img/generated/packaging-lineup.jpg", "/img/generated/news-distribution.jpg"]}
-      />
+        photo="/img/generated/packaging-lineup.jpg"
+     />
       <SectionTabs section="Maklon & Mitra" current="/maklon" />
 
       {/* 8 Tahap Alur Kerja Sama Resmi */}

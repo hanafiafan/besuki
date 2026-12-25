@@ -22,8 +22,8 @@ export default function Page() {
         title="Karier di Besuki"
         lead="Tumbuh bersama tim manufaktur pangan olahan di Besuki, Boyolali. Kami menghargai ketelitian, integritas, dan semangat bertumbuh."
         bg="brown"
-        images={["/img/generated/qc-moisture-lab.jpg", "/img/generated/heritage-braising.jpg", "/img/generated/news-distribution.jpg"]}
-      />
+        photo="/img/generated/qc-team.jpg"
+     />
       <SectionTabs section="Kontak & Karier" current="/karier" />
 
       <Panel className="bg-cream py-12 md:py-16">

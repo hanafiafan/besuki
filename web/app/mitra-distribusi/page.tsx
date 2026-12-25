@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Mitra Distribusi", description: "Jua
 export default function Page() {
   return (
     <GsapPageMotion>
-      <PageHero title="Mitra distribusi" lead="Ingin menjual abon Besuki di wilayah Anda? Ceritakan usaha Anda kepada tim kami." bg="amber" images={["/img/generated/news-distribution.jpg", "/img/generated/packaging-lineup.jpg", "/img/generated/maklon-sampel.jpg"]} />
+      <PageHero title="Mitra distribusi" lead="Ingin menjual abon Besuki di wilayah Anda? Ceritakan usaha Anda kepada tim kami." bg="amber" />
       <SectionTabs section="Maklon & Mitra" current="/mitra-distribusi" />
       <Panel sticky className="bg-mist">
         <div className="container-site grid gap-12 py-12 md:grid-cols-[1fr_1.3fr] md:py-16">

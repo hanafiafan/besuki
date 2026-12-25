@@ -46,6 +46,15 @@ p { text-wrap: pretty; }
   text-transform: uppercase;
 }
 
+/* Tepi gerigi seperti sobekan sachet: di atas pada ponsel, di kiri pada layar lebar. */
+.serrated {
+  --t: 1.25rem;
+  mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--t) 100% repeat-x;
+}
+@media (min-width: 768px) {
+  .serrated { --t: 2rem; mask: conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg) left / 100% var(--t) repeat-y; }
+}
+
 /* ---------- Gerak saat halaman dibuka ---------- */
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 .rise { animation: rise 0.9s var(--ease-out-expo) both; }

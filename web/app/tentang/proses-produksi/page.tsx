@@ -19,8 +19,8 @@ export default function Page() {
         title="Proses produksi & CCP"
         lead="Enam tahap SOP resmi berstandar CPPOB dengan 2 Critical Control Point (CCP) suhu dan waktu dari sortasi bahan baku hingga uji kadar air."
         bg="brown"
-        images={stages.slice(0, 3).map((s) => s.img)}
-      />
+        photo="/img/generated/abon-frying-fibers.jpg"
+     />
       <SectionTabs section="Tentang" current="/tentang/proses-produksi" />
       <Panel className="bg-cobalt text-white">
         <GsapRailStage railColor="bg-amber" trackColor="bg-white/15" railLeftClass="left-[calc(var(--gutter)+3rem)]">

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import Panel from "@/components/ui/Panel";
-import Seal from "@/components/ui/Seal";
 import { site, waLink } from "@/lib/data";
 import { mainNav } from "@/lib/nav";
 
@@ -47,13 +46,15 @@ export default function Footer() {
         </nav>
       </div>
 
-      <div className="container-site relative flex items-end justify-between gap-6 border-t border-white/25 pt-10">
-        <p className="display text-[clamp(5rem,20vw,17rem)] leading-[0.8] text-amber">Besuki</p>
-        <Seal text="Sejak 1984 · Ampel · Boyolali · Jawa Tengah · " className="mb-2 hidden size-28 shrink-0 text-navy-deep lg:grid" />
-      </div>
-      <div className="container-site flex flex-wrap justify-between gap-x-8 gap-y-1 py-6 text-sm text-white/85">
-        <p>© 2026 {site.name}</p>
-        <p>NIB {site.nibBjhs}, Halal {site.halalNumber}</p>
+      <div className="container-site">
+        <div className="flex flex-wrap justify-between gap-x-8 gap-y-1 border-t border-white/25 py-6 text-sm text-white/85">
+          <p>© 2026 {site.name}</p>
+          <p>NIB {site.nibBjhs}, Halal {site.halalNumber}</p>
+        </div>
+        {/* Nama merek selebar halaman, berdiri di tepi bawah layar. */}
+        <div aria-hidden="true" className="@container mt-4 overflow-hidden">
+          <p className="display h-[0.7em] whitespace-nowrap text-[48cqw] leading-[0.8] text-amber">Besuki</p>
+        </div>
       </div>
     </Panel>
   );

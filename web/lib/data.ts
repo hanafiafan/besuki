@@ -151,6 +151,16 @@ export const productList = [
   },
 ];
 
+// Lini merek sendiri, dari keterangan produk di atas.
+export const brandLines = [
+  { name: "Super 99", meat: "Abon sapi", variants: "Manis, Pedas", slug: "abon-sapi" },
+  { name: "Super Asli", meat: "Abon sapi", variants: "", slug: "abon-sapi" },
+  { name: "Crispy Super Top", meat: "Abon sapi", variants: "", slug: "abon-sapi" },
+  { name: "Cap Podang", meat: "Abon sapi", variants: "", slug: "abon-sapi" },
+  { name: "Cap Rajawali", meat: "Abon sapi", variants: "", slug: "abon-sapi" },
+  { name: "99 Super", meat: "Abon ayam", variants: "Original, Pedas", slug: "abon-ayam" },
+];
+
 export const packaging = [
   { name: "Pouch", img: "/img/kemasan-1.jpg" },
   { name: "Toples", img: "/img/kemasan-2.jpg" },
@@ -227,7 +237,7 @@ export const articles = [
     ],
   },
   {
-    slug: "kontrol-mutu-4-tahap-abon",
+    slug: "standar-ccp-uji-kadar-air",
     title: "Standar CCP & Uji Kadar Air pada Produksi Abon Sapi dan Ayam",
     date: "02 Oktober 2026",
     tag: "Berita",
@@ -240,7 +250,7 @@ export const articles = [
     ],
   },
   {
-    slug: "temu-mitra-ritel-distribusi-jateng",
+    slug: "sertifikasi-halal-izin-edar",
     title: "Sertifikasi Halal BPJPH 62 Produk & Izin Edar BPOM RI MD Besuki",
     date: "19 September 2026",
     tag: "Kegiatan",
@@ -253,7 +263,7 @@ export const articles = [
     ],
   },
   {
-    slug: "pelatihan-k3l-higienitas-pangan",
+    slug: "penerapan-cppob-higienitas-pangan",
     title: "Penerapan CPPOB & Higienitas Pangan di Lingkungan Produksi",
     date: "05 September 2026",
     tag: "CSR",
@@ -359,7 +369,7 @@ export const prepare = [
   "Nama merek (atau rencana nama merek Anda)",
   "Jenis produk: abon sapi (manis/pedas) atau abon ayam (original/pedas)",
   "Perkiraan volume pesanan per batch / per bulan",
-  "Format & ukuran kemasan: pouch, toples, sachet, atau curah PP 1000 g",
+  "Format & ukuran kemasan: pouch, toples, sachet, atau curah PP 1000\u00a0g",
   "Konsep atau desain label kemasan (bila perlu bantuan desain, sampaikan saat konsultasi)",
   "Target pasar, wilayah distribusi, dan kisaran harga jual yang dituju",
 ];

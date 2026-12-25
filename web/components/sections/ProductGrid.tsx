@@ -11,8 +11,8 @@ const pill = ["bg-white text-cobalt", "bg-navy-deep text-white"];
 export default function ProductGrid() {
   return (
     <GsapPageMotion>
-      <section className="overflow-hidden bg-cream px-4 py-10 md:px-12 md:py-14">
-        <ul data-g-fan className="mx-auto grid max-w-[1400px] gap-5 md:grid-cols-2 md:gap-7">
+      <section className="overflow-hidden bg-cream py-10 md:py-14">
+        <ul data-g-fan className="container-site grid gap-5 md:grid-cols-2 md:gap-7">
           {productList.map((p, i) => (
             <li key={p.slug} data-g-card className="will-change-transform">
               <div className="h-full rounded-[2rem] md:rounded-[2.5rem]">

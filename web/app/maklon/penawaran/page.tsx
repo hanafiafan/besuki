@@ -16,7 +16,7 @@ export default function Page() {
   const wa = waLink("Halo Besuki, saya ingin meminta penawaran kerja sama maklon abon.");
   return (
     <GsapPageMotion>
-      <PageHero title="Minta penawaran" lead="Isi kebutuhan maklon (OEM / White Label) sebisa Anda, atau konsultasi langsung via WhatsApp." bg="cobalt" images={["/img/generated/maklon-sampel.jpg", "/img/generated/packaging-lineup.jpg"]} />
+      <PageHero title="Minta penawaran" lead="Isi kebutuhan maklon (OEM / White Label) sebisa Anda, atau konsultasi langsung via WhatsApp." bg="cobalt" />
       <SectionTabs section="Maklon & Mitra" current="/maklon/penawaran" />
       <Panel className="bg-mist">
         <div className="container-site py-12 md:py-16">

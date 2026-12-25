@@ -14,8 +14,8 @@ export default function BeritaPage() {
         title="Kabar dari Besuki"
         lead="Berita perusahaan, kegiatan kemitraan maklon, program CSR lokal, dan edukasi pengolahan pangan."
         bg="brown"
-        images={["/img/generated/factory-hygienic.jpg", "/img/generated/maklon-packaging.jpg", "/img/generated/csr-spices.jpg", "/img/generated/news-distribution.jpg"]}
-      />
+        
+     />
       <SectionTabs section="Media" current="/berita" />
       <section className="bg-cream py-8 md:py-12">
         <div className="container-site"><ArticleGrid items={articles} /></div>

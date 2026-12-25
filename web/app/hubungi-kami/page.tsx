@@ -29,7 +29,7 @@ export default function ContactPage({ searchParams }: Props) {
 
   return (
     <GsapPageMotion>
-      <PageHero title="Hubungi Besuki" lead="Tanya produk, rencanakan maklon (OEM & White Label), atau ajak kami bekerja sama distribusi." bg="amber" images={["/img/generated/maklon-sampel.jpg", "/img/generated/packaging-lineup.jpg", "/img/generated/product-abon-sapi.jpg"]} />
+      <PageHero title="Hubungi Besuki" lead="Tanya produk, rencanakan maklon (OEM & White Label), atau ajak kami bekerja sama distribusi." bg="amber" />
       <SectionTabs section="Kontak & Karier" current="/hubungi-kami" />
       <Panel sticky className="bg-mist">
         <div className="container-site grid gap-12 py-12 md:grid-cols-[1fr_1.3fr] md:py-16">

@@ -21,8 +21,8 @@ export default function TentangPage() {
         title="Dari Besuki sejak 1984"
         lead="Lebih dari 40 tahun memproduksi abon sapi dan abon ayam berkualitas tinggi dari Ampel, Boyolali."
         bg="brown"
-        images={["/img/generated/heritage-braising.jpg", "/img/generated/abon-frying-fibers.jpg", "/img/generated/qc-moisture-lab.jpg"]}
-      />
+        photo="/img/generated/csr-spices.jpg"
+     />
       <SectionTabs section="Tentang" current="/tentang" />
 
       <Panel className="bg-cream">

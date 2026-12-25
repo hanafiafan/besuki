@@ -21,7 +21,7 @@ const responsibilities = [
 export default function Page() {
   return (
     <GsapPageMotion>
-      <PageHero title="Syarat kerja sama" lead="Ketentuan maklon (OEM & White Label), pembagian peran pabrik vs mitra, serta data yang sebaiknya Anda siapkan." bg="brown" images={["/img/generated/packaging-lineup.jpg", "/img/generated/maklon-sampel.jpg", "/img/generated/qc-moisture-lab.jpg"]} />
+      <PageHero title="Syarat kerja sama" lead="Ketentuan maklon (OEM & White Label), pembagian peran pabrik vs mitra, serta data yang sebaiknya Anda siapkan." bg="brown" />
       <SectionTabs section="Maklon & Mitra" current="/maklon/syarat" />
       <Panel className="bg-cream">
         <div className="container-site grid gap-12 py-12 md:grid-cols-2 md:py-16">

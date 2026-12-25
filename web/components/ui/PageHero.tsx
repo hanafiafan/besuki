@@ -23,10 +23,13 @@ const fans: Record<number, string[]> = {
   3: ["left-[2%] top-[30%] w-[38%] rotate-[-10deg]", "left-[56%] top-[32%] w-[38%] rotate-[9deg]", "left-[28%] top-[18%] w-[40%] rotate-[-2deg]"],
 };
 
-// Panel judul halaman dalam dengan GSAP ScrollTrigger depth-exit & fanned photo spread.
+// Tiga bentuk, dipilih menurut tugas halaman:
+// - `photo`: satu foto besar bertepi gerigi sachet, untuk halaman cerita dan tempat.
+// - `images`: kipas foto, untuk produk dan galeri.
+// - tanpa keduanya: ringkas, supaya formulir dan daftar langsung terlihat.
 export default function PageHero({
-  title, lead, bg = "cobalt", images = [],
-}: { title: string; lead?: string; bg?: keyof typeof bgs; images?: string[] }) {
+  title, lead, bg = "cobalt", images = [], photo,
+}: { title: string; lead?: string; bg?: keyof typeof bgs; images?: string[]; photo?: string }) {
   const root = useRef<HTMLDivElement>(null);
   const shown = [...new Set(images)].slice(0, 3);
   const slots = fans[shown.length] ?? [];
@@ -40,8 +43,8 @@ export default function PageHero({
       const tl = gsap.timeline({
         scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: 0.85 },
       });
-      tl.to("[data-ph-copy]", { y: 42, scale: 0.95, opacity: 0.6, ease: "none" }, 0)
-        .to("[data-ph-seal]", { y: -70, rotate: 90, ease: "none" }, 0);
+      if (el.querySelector("[data-ph-photo]")) tl.to("[data-ph-photo]", { yPercent: 8, ease: "none" }, 0);
+      if (el.querySelector("[data-ph-seal]")) tl.to("[data-ph-seal]", { y: -70, rotate: 90, ease: "none" }, 0);
 
       gsap.utils.toArray<HTMLElement>("[data-ph-card]").forEach((card, i) => {
         tl.to(
@@ -62,10 +65,10 @@ export default function PageHero({
 
   return (
     <div ref={root}>
-      <Panel className={tone.panel}>
-        <div className={`container-site grid items-end md:min-h-[34rem] ${shown.length ? "min-h-[25rem] md:grid-cols-[1.15fr_1fr]" : "min-h-[22rem]"}`}>
-        <div data-ph-copy className="relative z-10 pb-10 pt-32 will-change-transform md:pb-16 md:pr-8 md:pt-48">
-          <h1 className="display words max-w-[13ch] text-[clamp(2.5rem,7vw,5.75rem)]"><Words text={title} /></h1>
+      <Panel className={`relative overflow-hidden ${tone.panel}`}>
+        <div className={`container-site grid items-end ${photo || shown.length ? "md:min-h-[34rem] md:grid-cols-[1.15fr_1fr]" : ""}`}>
+        <div className={`relative z-10 pb-10 pt-32 md:pr-8 ${photo || shown.length ? "md:pb-16 md:pt-48" : "md:pb-14 md:pt-44"}`}>
+          <h1 className={`display words text-[clamp(2.5rem,7vw,5.75rem)] ${photo || shown.length ? "max-w-[13ch]" : "max-w-[24ch]"}`}><Words text={title} /></h1>
           {lead && <p className="rise rise-3 mt-4 max-w-xl text-base leading-relaxed opacity-90 sm:text-lg md:mt-6 md:text-xl">{lead}</p>}
         </div>
 
@@ -84,6 +87,13 @@ export default function PageHero({
           </div>
         )}
         </div>
+        {photo && (
+          <div aria-hidden="true" className="serrated relative aspect-[16/10] overflow-hidden md:absolute md:inset-y-0 md:left-[54%] md:right-0 md:aspect-auto">
+            <div data-ph-photo className="absolute inset-x-0 -top-[8%] bottom-0">
+              <Image src={photo} alt="" fill sizes="(min-width: 768px) 46vw, 100vw" priority className="object-cover" />
+            </div>
+          </div>
+        )}
       </Panel>
     </div>
   );

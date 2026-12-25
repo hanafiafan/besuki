@@ -24,7 +24,7 @@ export default async function Page({ params }: Props) {
   if (!t) notFound();
   return (
     <>
-      <PageHero title={t} lead={`Artikel dalam kategori ${t.toLowerCase()}.`} bg="brown" images={articles.filter((a) => a.tag === t).map((a) => a.img)} />
+      <PageHero title={t} lead={`Artikel dalam kategori ${t.toLowerCase()}.`} bg="brown"  />
       <SectionTabs section="Media" current={`/berita/kategori/${tag}`} />
       <section className="bg-cream py-8 md:py-12">
         <div className="container-site"><ArticleGrid items={articles.filter((a) => a.tag === t)} /></div>

@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Tanya Jawab", description: "Jawaban 
 export default function Page() {
   return (
     <GsapPageMotion>
-      <PageHero title="Tanya jawab" lead="Jawaban untuk pertanyaan yang paling sering kami terima seputar produk, legalitas, dan maklon." bg="cobalt" images={["/img/generated/product-abon-sapi.jpg", "/img/generated/packaging-lineup.jpg", "/img/generated/qc-moisture-lab.jpg"]} />
+      <PageHero title="Tanya jawab" lead="Jawaban untuk pertanyaan yang paling sering kami terima seputar produk, legalitas, dan maklon." bg="cobalt" />
       <SectionTabs section="Kontak & Karier" current="/faq" />
       <Panel sticky className="bg-cream py-12 md:py-16">
         <div className="container-site">

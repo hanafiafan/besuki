@@ -15,42 +15,29 @@ export default function Page() {
   const wa = waLink("Halo Besuki, saya ingin menjadwalkan kunjungan ke pabrik di Ampel, Boyolali.");
   return (
     <GsapPageMotion>
-      <PageHero title="Lokasi" lead="Pabrik dan dapur kami berada di Besuki, Desa Tanduk, Kecamatan Ampel, Boyolali." bg="amber" images={["/img/generated/news-distribution.jpg", "/img/generated/heritage-braising.jpg", "/img/generated/factory-hygienic.jpg"]} />
+      <PageHero title="Lokasi" lead="Pabrik dan dapur kami berada di Besuki, Desa Tanduk, Kecamatan Ampel, Boyolali." bg="amber" />
       <SectionTabs section="Tentang" current="/tentang/lokasi" />
       <Panel className="bg-mist">
-        <div className="container-site grid gap-10 py-12 md:grid-cols-2 md:py-16">
-          <div data-g-left className="will-change-transform">
-            <Title size="xl" className="text-navy">Alamat pabrik</Title>
-            <address className="mt-6 border-t-2 border-navy pt-5 text-lg leading-relaxed not-italic text-muted md:text-xl">
-              <strong className="block font-extrabold text-navy">{site.name}</strong>
-              {site.address}
-            </address>
-            <div className="mt-5 space-y-1.5 text-base text-muted">
-              <p><strong className="text-navy">WhatsApp:</strong> <a href={wa} target="_blank" rel="noopener noreferrer" className="font-semibold text-cobalt hover:underline">{site.phoneIntl}</a></p>
-              <p><strong className="text-navy">Email:</strong> <a href={`mailto:${site.email}`} className="font-semibold text-cobalt hover:underline">{site.email}</a></p>
-              <p><strong className="text-navy">Media Sosial:</strong>{" "}
-                <a href={site.socials.instagram.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-cobalt hover:underline">IG {site.socials.instagram.handle}</a> ·{" "}
-                <a href={site.socials.tiktok.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-cobalt hover:underline">TikTok {site.socials.tiktok.handle}</a>
-              </p>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <PillButton href={map} variant="cobalt">Buka di peta</PillButton>
-              {wa && <PillButton href={wa} variant="outline">Chat WhatsApp</PillButton>}
-            </div>
-          </div>
-          <div data-g-right className="flex flex-col justify-between will-change-transform">
-            <div>
-              <Title size="xl" className="text-navy">Berkunjung</Title>
-              <p className="mt-6 border-t-2 border-navy pt-5 text-lg leading-relaxed text-muted md:text-xl">Jika ingin berkunjung ke pabrik untuk melihat fasilitas produksi atau mendiskusikan kerja sama maklon, hubungi kami lebih dulu agar tim kami dapat menyiapkan waktunya.</p>
-            </div>
-            <div className="mt-8 overflow-hidden rounded-3xl border border-navy/15 bg-white shadow-sm">
-              <iframe
-                title="Peta lokasi pabrik CV Besuki Jaya Hanuris Sejahtera, Ampel, Boyolali"
-                src={embedMap}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-64 w-full border-0 md:h-72"
-              />
+        <div className="relative">
+          <iframe
+            title="Peta lokasi pabrik CV Besuki Jaya Hanuris Sejahtera, Ampel, Boyolali"
+            src={embedMap}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="block h-80 w-full border-0 md:h-[42rem]"
+         />
+          <div className="container-site md:pointer-events-none md:absolute md:inset-0 md:flex md:items-center md:justify-end">
+            <div className="py-10 md:pointer-events-auto md:w-[27rem] md:rounded-[2rem] md:bg-white md:p-9 md:shadow-[0_28px_50px_-18px_rgb(10_18_48/0.45)]">
+              <Title size="xl" className="text-navy">Alamat pabrik</Title>
+              <address className="mt-5 text-lg leading-relaxed not-italic text-muted">
+                <strong className="block font-extrabold text-navy">{site.name}</strong>
+                {site.address}
+              </address>
+              <p className="mt-5 border-t border-navy/20 pt-5 leading-relaxed text-muted">Ingin melihat dapurnya? Kabari kami lebih dulu lewat WhatsApp supaya ada yang menyambut Anda.</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <PillButton href={map} variant="cobalt">Buka di peta</PillButton>
+                {wa && <PillButton href={wa} variant="outline">Atur kunjungan</PillButton>}
+              </div>
             </div>
           </div>
         </div>

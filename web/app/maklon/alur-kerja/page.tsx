@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero title="Alur kerja sama" lead="Delapan tahap terstruktur dari konsultasi dan pengembangan resep hingga QC dan pengiriman tepat waktu." bg="navy" images={["/img/generated/maklon-sampel.jpg", "/img/generated/packaging-lineup.jpg", "/img/generated/qc-moisture-lab.jpg"]} />
+      <PageHero title="Alur kerja sama" lead="Delapan tahap terstruktur dari konsultasi dan pengembangan resep hingga QC dan pengiriman tepat waktu." bg="navy" />
       <SectionTabs section="Maklon & Mitra" current="/maklon/alur-kerja" />
       <Panel className="bg-amber text-navy-deep">
         <GsapRailStage railColor="bg-navy-deep" trackColor="bg-navy-deep/15" railLeftClass="left-[calc(var(--gutter)+4.25rem)]">
