@@ -2,39 +2,26 @@ import Link from "next/link";
 import { site } from "@/lib/data";
 
 const items = [
-  { code: `Sejak ${site.founded}`, label: "40+ Tahun Pengalaman" },
-  { code: "BPOM RI MD", label: "3 Izin Edar Aktif s.d. 2030" },
-  { code: `Halal ${site.halalNumber}`, label: `${site.halalProductCount} Produk Tersertifikasi` },
-  { code: "Standar CPPOB", label: "Kontrol CCP 100°C & 140°C" },
-  { code: `NIB ${site.nibBjhs}`, label: "KBLI 10120 · Resmi" },
+  { code: `Sejak ${site.founded}`, label: "Dari Besuki, Boyolali" },
+  { code: "BPOM RI MD", label: "3 izin edar, berlaku s.d. 2030" },
+  { code: "Halal BPJPH", label: `${site.halalProductCount} produk tersertifikasi` },
+  { code: "CPPOB", label: "Suhu dan waktu masak dikontrol" },
 ];
 
-// Bilah kepercayaan & legalitas arsitektural langsung di bawah Hero/Categories.
+// Bukti ringkas tepat di bawah hero. Rinciannya ada di label legalitas dan /tentang#legalitas.
 export default function TrustStrip() {
   return (
-    <section aria-label="Ringkasan legalitas dan sertifikasi" className="border-y border-navy/10 bg-navy-deep text-white">
-      <div className="container-site flex flex-wrap items-center justify-between gap-4 py-4">
-        <ul className="grid flex-1 grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-5">
+    <section aria-label="Ringkasan legalitas dan sertifikasi" className="bg-navy-deep text-white">
+      <div className="container-site flex flex-wrap items-center justify-between gap-x-10 gap-y-5 py-6">
+        <ul className="grid w-full grid-cols-2 gap-x-6 gap-y-5 lg:w-auto lg:flex-1 lg:grid-cols-4">
           {items.map((it) => (
-            <li key={it.code} className="flex items-start gap-2.5">
-              <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-amber/20 text-amber" aria-hidden="true">
-                <svg viewBox="0 0 24 24" className="size-3" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="m5 12 5 5L20 7" />
-                </svg>
-              </span>
-              <span className="min-w-0">
-                <span className="block truncate text-xs font-extrabold uppercase tracking-wider text-amber">{it.code}</span>
-                <span className="block truncate text-[11px] text-white/75">{it.label}</span>
-              </span>
+            <li key={it.code} className="min-w-0 border-l-4 border-amber pl-3">
+              <span className="display block text-xl text-amber md:text-2xl">{it.code}</span>
+              <span className="mt-1 block text-sm leading-snug text-white/80 [overflow-wrap:anywhere]">{it.label}</span>
             </li>
           ))}
         </ul>
-        <Link
-          href="/tentang#legalitas"
-          className="hidden shrink-0 rounded-full border border-white/25 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-white transition-colors hover:border-amber hover:bg-amber hover:text-navy-deep xl:inline-block"
-        >
-          Verifikasi &rarr;
-        </Link>
+        <Link href="/tentang#legalitas" className="py-1 text-sm font-bold underline underline-offset-4 transition-colors hover:text-amber">Lihat semua nomor izin</Link>
       </div>
     </section>
   );

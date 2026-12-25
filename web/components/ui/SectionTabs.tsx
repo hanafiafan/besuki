@@ -15,8 +15,21 @@ export default function SectionTabs({ section, current }: { section: string; cur
         !item.children.some((o) => o.href !== c.href && isActivePath(current, o.href) && o.href.length > c.href.length))
   );
 
+  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://prod1.besukijaya.co.id";
+  const crumbs = [
+    { name: "Beranda", path: "" },
+    { name: item.label, path: item.href },
+    ...(activeChild && activeChild.href !== item.href ? [{ name: activeChild.label, path: activeChild.href }] : []),
+  ];
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: `${base}${c.path}` })),
+  };
+
   return (
     <div className="border-b border-navy/10 bg-cream">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <div className="container-site py-3.5">
         <nav aria-label="Breadcrumb" className="mb-2.5 flex items-center gap-2 text-xs font-bold text-muted">
           <Link href="/" className="transition-colors hover:text-cobalt">Beranda</Link>

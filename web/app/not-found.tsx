@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import PageHero from "@/components/ui/PageHero";
 import CtaPanel from "@/components/ui/CtaPanel";
+
+export const metadata: Metadata = { title: "Halaman tidak ditemukan", robots: { index: false } };
 
 export default function NotFound() {
   return (

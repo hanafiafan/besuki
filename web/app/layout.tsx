@@ -6,7 +6,6 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import SmoothScroll from "@/components/ui/SmoothScroll";
-import CursorFollower from "@/components/ui/CursorFollower";
 import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
 
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], axes: ["opsz", "wdth"] });
@@ -14,8 +13,11 @@ const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: [
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://prod1.besukijaya.co.id"),
   title: { default: "Besuki | CV Besuki Jaya Hanuris Sejahtera", template: "%s | Besuki" },
-  description: "Produsen abon sapi, abon ayam, dan dendeng sejak 1984 dari Dukuh Besuki, Ampel, Boyolali. Bersertifikat BPOM RI MD, Halal BPJPH, & CPPOB untuk merek sendiri dan mitra maklon (OEM & White Label).",
-  openGraph: { images: ["/img/og-image.jpg"], locale: "id_ID", siteName: "Besuki" },
+  description: "Produsen abon sapi dan abon ayam sejak 1984 dari Besuki, Ampel, Boyolali. Bersertifikat BPOM RI MD, Halal BPJPH, & CPPOB untuk merek sendiri dan mitra maklon (OEM & White Label).",
+  // Relatif terhadap alamat tiap halaman, jadi setiap halaman menunjuk ke dirinya sendiri.
+  alternates: { canonical: "./" },
+  twitter: { card: "summary_large_image" },
+  openGraph: { type: "website", images: ["/img/og-image.jpg"], locale: "id_ID", siteName: "Besuki" },
 };
 
 const orgLd = {
@@ -30,7 +32,7 @@ const orgLd = {
   sameAs: ["https://instagram.com/abonbesukijaya.id", "https://tiktok.com/@abonbesukijaya"],
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Dukuh Besuki RT 02/RW 03, Desa Tanduk, Kecamatan Ampel",
+    streetAddress: "Besuki RT 02/RW 03, Desa Tanduk, Kecamatan Ampel",
     addressLocality: "Boyolali",
     addressRegion: "Jawa Tengah",
     postalCode: "57352",
@@ -50,7 +52,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd).replace(/</g, "\\u003c") }} />
         <SmoothScroll />
-        <CursorFollower />
         <ScrollProgress />
         <Announcement />
         <Header />

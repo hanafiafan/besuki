@@ -20,14 +20,14 @@ export default function Page() {
     <GsapPageMotion>
       <PageHero
         title="Karier di Besuki"
-        lead="Tumbuh bersama tim manufaktur pangan olahan di Dukuh Besuki, Boyolali. Kami menghargai ketelitian, integritas, dan semangat bertumbuh."
+        lead="Tumbuh bersama tim manufaktur pangan olahan di Besuki, Boyolali. Kami menghargai ketelitian, integritas, dan semangat bertumbuh."
         bg="brown"
         images={["/img/generated/qc-moisture-lab.jpg", "/img/generated/heritage-braising.jpg", "/img/generated/news-distribution.jpg"]}
       />
-      <SectionTabs section="Kontak & Karir" current="/karier" />
+      <SectionTabs section="Kontak & Karier" current="/karier" />
 
-      <Panel className="bg-cream p-6 md:p-14">
-        <div className="mx-auto max-w-[1400px]">
+      <Panel className="bg-cream py-12 md:py-16">
+        <div className="container-site">
         <Title size="xl" className="max-w-[14ch] text-navy">Nilai dan budaya kerja</Title>
         <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {careerBenefits.map((b, i) => (
@@ -40,8 +40,8 @@ export default function Page() {
         </div>
       </Panel>
 
-      <Panel className="bg-mist p-6 md:p-14">
-        <div className="mx-auto max-w-[1400px]">
+      <Panel className="bg-mist py-12 md:py-16">
+        <div className="container-site">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <Title size="xl" className="text-navy">Informasi rekrutmen</Title>
           <Reveal as="p" delay={200} className="max-w-md text-muted">Pantau ketersediaan posisi aktif atau kirimkan profil Anda untuk bergabung dalam database talenta Besuki.</Reveal>
@@ -51,9 +51,9 @@ export default function Page() {
       </Panel>
 
       <Panel id="magang" className="scroll-mt-28 bg-navy text-white">
-        <div className="mx-auto grid max-w-[1400px] items-center gap-10 p-6 md:grid-cols-2 md:p-14">
+        <div className="container-site grid items-center gap-10 py-12 md:grid-cols-2 md:py-16">
           <div data-g-portal className="relative aspect-[16/11] overflow-hidden rounded-[1.75rem] will-change-[clip-path]">
-            <Image data-g-img src="/img/generated/qc-moisture-lab.jpg" alt="Peserta magang belajar di laboratorium QC Besuki" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover will-change-transform" />
+            <Image data-g-img src="/img/generated/qc-moisture-lab.jpg" alt="Pemeriksaan kadar air abon di area QC" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover will-change-transform" />
           </div>
           <div data-g-right className="will-change-transform">
             <Title size="xl">Program magang dan PKL</Title>
@@ -71,7 +71,7 @@ export default function Page() {
       </Panel>
 
       <Panel id="lamaran" sticky className="scroll-mt-28 bg-cream">
-        <div className="mx-auto grid max-w-[1400px] gap-10 p-6 md:grid-cols-[1fr_1.3fr] md:p-14">
+        <div className="container-site grid gap-10 py-12 md:grid-cols-[1fr_1.3fr] md:py-16">
           <Reveal variant="left" className="md:sticky md:top-28 md:self-start">
             <Title size="xl" className="text-navy">Formulir minat karier</Title>
             <Reveal as="p" delay={200} className="mt-5 max-w-[50ch] text-base leading-relaxed text-muted md:text-lg">
@@ -79,7 +79,7 @@ export default function Page() {
             </Reveal>
           </Reveal>
           <Reveal variant="fold" delay={120}>
-            <ContactForm defaultSubject="Karier" note={"Posisi yang diminati:\nPengalaman / Pendidikan:\n"} />
+            <ContactForm defaultSubject="Karier" hint={"Posisi yang diminati, lalu pengalaman atau pendidikan Anda"} />
           </Reveal>
         </div>
       </Panel>

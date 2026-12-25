@@ -14,9 +14,9 @@ export default function Page() {
   return (
     <GsapPageMotion>
       <PageHero title="Tanya jawab" lead="Jawaban untuk pertanyaan yang paling sering kami terima seputar produk, legalitas, dan maklon." bg="cobalt" images={["/img/generated/product-abon-sapi.jpg", "/img/generated/packaging-lineup.jpg", "/img/generated/qc-moisture-lab.jpg"]} />
-      <SectionTabs section="Kontak & Karir" current="/faq" />
-      <Panel sticky className="bg-cream p-6 md:p-14">
-        <div className="mx-auto max-w-[1400px]">
+      <SectionTabs section="Kontak & Karier" current="/faq" />
+      <Panel sticky className="bg-cream py-12 md:py-16">
+        <div className="container-site">
           <div className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
             <div data-g-left className="will-change-transform lg:sticky lg:top-28 lg:self-start">
               <Title size="xl" className="text-navy">Umum</Title>

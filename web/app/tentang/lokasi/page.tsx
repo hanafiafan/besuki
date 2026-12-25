@@ -11,11 +11,11 @@ export const metadata: Metadata = { title: "Lokasi", description: `Alamat pabrik
 
 export default function Page() {
   const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`;
-  const embedMap = `https://www.google.com/maps?q=${encodeURIComponent("Dukuh Besuki, Desa Tanduk, Kecamatan Ampel, Kabupaten Boyolali, Jawa Tengah 57352")}&output=embed`;
+  const embedMap = `https://www.google.com/maps?q=${encodeURIComponent("Besuki, Desa Tanduk, Kecamatan Ampel, Kabupaten Boyolali, Jawa Tengah 57352")}&output=embed`;
   const wa = waLink("Halo Besuki, saya ingin menjadwalkan kunjungan ke pabrik di Ampel, Boyolali.");
   return (
     <GsapPageMotion>
-      <PageHero title="Lokasi" lead="Pabrik dan dapur Besuki berada di Dukuh Besuki, Desa Tanduk, Kecamatan Ampel, Boyolali." bg="amber" images={["/img/generated/news-distribution.jpg", "/img/generated/heritage-braising.jpg", "/img/generated/factory-hygienic.jpg"]} />
+      <PageHero title="Lokasi" lead="Pabrik dan dapur kami berada di Besuki, Desa Tanduk, Kecamatan Ampel, Boyolali." bg="amber" images={["/img/generated/news-distribution.jpg", "/img/generated/heritage-braising.jpg", "/img/generated/factory-hygienic.jpg"]} />
       <SectionTabs section="Tentang" current="/tentang/lokasi" />
       <Panel className="bg-mist">
         <div className="container-site grid gap-10 py-12 md:grid-cols-2 md:py-16">

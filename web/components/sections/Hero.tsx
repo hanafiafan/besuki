@@ -7,14 +7,13 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Panel from "@/components/ui/Panel";
 import PillButton from "@/components/ui/PillButton";
 import { Words } from "@/components/ui/Title";
-import { heroFacts } from "@/lib/data";
 
 gsap.registerPlugin(ScrollTrigger);
 
 // Tiga kolom foto yang bergerak berlawanan arah, dipercepat oleh GSAP ScrollTrigger saat keluar.
 const columns = [
   ["/img/generated/product-abon-sapi.jpg", "/img/generated/factory-hygienic.jpg", "/img/generated/csr-spices.jpg"],
-  ["/img/generated/maklon-packaging.jpg", "/img/generated/product-dendeng.jpg", "/img/generated/qc-team.jpg"],
+  ["/img/generated/maklon-packaging.jpg", "/img/generated/packaging-lineup.jpg", "/img/generated/qc-team.jpg"],
   ["/img/generated/product-abon-ayam.jpg", "/img/generated/news-distribution.jpg", "/img/serat.jpg"],
 ];
 
@@ -47,7 +46,7 @@ export default function Hero() {
 
   return (
     <div ref={root}>
-      <Panel className="flex min-h-[100svh] flex-col justify-end bg-cobalt text-white">
+      <Panel className="flex min-h-[min(100svh,58rem)] flex-col justify-end bg-cobalt text-white">
         <div aria-hidden="true" className="belt-wrap rise absolute -right-[30%] -top-[10%] flex h-[130%] w-[110%] -rotate-[12deg] gap-3 md:-right-[4%] md:w-[58%] md:gap-5">
           {columns.map((col, c) => (
             <div key={c} data-hero-col={c} className={`flex-1 overflow-hidden will-change-transform ${c === 1 ? "pt-16" : ""}`}>
@@ -62,10 +61,10 @@ export default function Hero() {
           ))}
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-cobalt via-cobalt/90 to-cobalt/10 md:hidden" aria-hidden="true" />
-        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,var(--color-cobalt)_30%,rgb(36_71_181/0.85)_44%,transparent_66%)] md:block" aria-hidden="true" />
+        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,var(--color-cobalt)_36%,rgb(36_71_181/0.85)_50%,transparent_70%)] md:block" aria-hidden="true" />
 
         {/* Label miring maklon yang mengayun saat digulir */}
-        <div aria-hidden="true" data-hero-tag className="deal absolute left-[47%] top-[20%] hidden will-change-transform lg:block" style={{ ["--i" as string]: 6 }}>
+        <div aria-hidden="true" data-hero-tag className="deal absolute left-[50%] top-[17%] hidden will-change-transform xl:block" style={{ ["--i" as string]: 6 }}>
           <div className="float -rotate-[10deg] rounded-2xl bg-white px-6 py-5 text-navy shadow-[0_24px_40px_-14px_rgb(10_18_48/0.6)]">
             <span className="absolute left-1/2 top-2.5 size-2.5 -translate-x-1/2 rounded-full bg-cobalt" />
             <span className="display mt-2.5 block text-3xl">Terima<br />pesanan<br />maklon</span>
@@ -73,20 +72,13 @@ export default function Hero() {
         </div>
 
         <div data-hero-copy className="container-site relative z-10 pb-10 pt-32 will-change-transform md:pb-14 md:pt-40">
-          <h1 className="display words max-w-[11ch] text-[clamp(2.65rem,6.4vw,5.5rem)]">
-            <Words text="Abon dari dapur Dukuh Besuki." accent={3} accentClass="text-amber" />
+          <h1 className="display words text-[clamp(3.4rem,8.6vw,8.25rem)]">
+            <span className="block"><Words text="Abon dari" /></span>{" "}
+            <span className="block text-amber"><Words text="dapur Besuki." /></span>
           </h1>
-          <p className="rise rise-2 mt-5 max-w-md text-base leading-relaxed text-white/90 md:text-lg">
-            Produsen abon sapi, abon ayam, dan dendeng sejak 1984 di Ampel, Boyolali. Bersertifikat BPOM RI MD, Halal BPJPH, &amp; CPPOB — untuk merek kami maupun maklon (OEM &amp; White Label) Anda.
+          <p className="rise rise-2 mt-6 max-w-md text-lg leading-relaxed text-white/90 md:text-xl">
+            Produsen abon sapi dan abon ayam sejak 1984 di Ampel, Boyolali. Untuk merek kami sendiri, dan untuk merek Anda.
           </p>
-          <dl className="rise rise-2 mt-8 grid max-w-lg grid-cols-3 gap-4 border-t border-white/25 pt-5 md:gap-8">
-            {heroFacts.map((f) => (
-              <div key={f.value}>
-                <dt className="display text-2xl sm:text-3xl md:text-4xl">{f.value}</dt>
-                <dd className="mt-1.5 text-[11px] font-bold uppercase leading-tight tracking-wide text-white/80 sm:text-xs md:text-sm">{f.label}</dd>
-              </div>
-            ))}
-          </dl>
           <div className="rise rise-3 mt-8 flex flex-wrap items-center gap-3 md:mt-9">
             <PillButton href="/produk" variant="white">Lihat produk</PillButton>
             <PillButton href="/maklon" variant="amber">Layanan maklon</PillButton>

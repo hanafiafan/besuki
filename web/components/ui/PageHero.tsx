@@ -40,7 +40,7 @@ export default function PageHero({
       const tl = gsap.timeline({
         scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: 0.85 },
       });
-      tl.to("[data-ph-copy]", { y: 42, scale: 0.95, opacity: 0.35, ease: "none" }, 0)
+      tl.to("[data-ph-copy]", { y: 42, scale: 0.95, opacity: 0.6, ease: "none" }, 0)
         .to("[data-ph-seal]", { y: -70, rotate: 90, ease: "none" }, 0);
 
       gsap.utils.toArray<HTMLElement>("[data-ph-card]").forEach((card, i) => {
@@ -62,8 +62,9 @@ export default function PageHero({
 
   return (
     <div ref={root}>
-      <Panel className={`grid min-h-[25rem] items-end md:min-h-[34rem] md:grid-cols-[1.15fr_1fr] ${tone.panel}`}>
-        <div data-ph-copy className="relative z-10 mx-auto w-full max-w-[1400px] p-6 pb-10 pt-32 will-change-transform md:p-16 md:pt-48">
+      <Panel className={tone.panel}>
+        <div className={`container-site grid items-end md:min-h-[34rem] ${shown.length ? "min-h-[25rem] md:grid-cols-[1.15fr_1fr]" : "min-h-[22rem]"}`}>
+        <div data-ph-copy className="relative z-10 pb-10 pt-32 will-change-transform md:pb-16 md:pr-8 md:pt-48">
           <h1 className="display words max-w-[13ch] text-[clamp(2.5rem,7vw,5.75rem)]"><Words text={title} /></h1>
           {lead && <p className="rise rise-3 mt-4 max-w-xl text-base leading-relaxed opacity-90 sm:text-lg md:mt-6 md:text-xl">{lead}</p>}
         </div>
@@ -82,6 +83,7 @@ export default function PageHero({
             </div>
           </div>
         )}
+        </div>
       </Panel>
     </div>
   );

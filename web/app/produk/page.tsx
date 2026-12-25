@@ -6,16 +6,16 @@ import ProductGrid from "@/components/sections/ProductGrid";
 
 export const metadata: Metadata = {
   title: "Produk",
-  description: "Abon sapi, abon ayam, dan dendeng dari Dukuh Besuki, Ampel, Boyolali.",
+  description: "Abon sapi dan abon ayam dari Besuki, Ampel, Boyolali.",
 };
 
 export default function ProdukPage() {
   return (
     <>
-      <PageHero title="Produk Besuki" lead="Abon sapi, abon ayam, dan dendeng. Diolah di satu dapur, dari rebusan sampai kemasan." images={["/img/generated/product-abon-sapi.jpg", "/img/generated/product-abon-ayam.jpg", "/img/generated/product-dendeng.jpg"]} />
+      <PageHero title="Produk Besuki" lead="Abon sapi dan abon ayam. Diolah di satu dapur, dari rebusan sampai kemasan." images={["/img/generated/product-abon-sapi.jpg", "/img/generated/product-abon-ayam.jpg", "/img/generated/abon-frying-fibers.jpg"]} />
       <SectionTabs section="Produk" current="/produk" />
       <ProductGrid />
-      <CtaPanel title="Ingin produk dengan merek Anda?" text="Besuki menerima pesanan maklon abon dan dendeng." href="/maklon" label="Lihat alur maklon" />
+      <CtaPanel title="Ingin produk dengan merek Anda?" text="Besuki menerima pesanan maklon abon sapi dan abon ayam." href="/maklon" label="Lihat alur maklon" />
     </>
   );
 }

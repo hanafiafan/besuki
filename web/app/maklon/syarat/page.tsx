@@ -21,7 +21,7 @@ const responsibilities = [
 export default function Page() {
   return (
     <GsapPageMotion>
-      <PageHero title="Syarat kerja sama" lead="Ketentuan maklon (OEM & White Label), pembagian peran pabrik vs mitra, serta data yang sebaiknya Anda siapkan." bg="brown" images={["/img/generated/packaging-lineup.jpg", "/img/generated/maklon-consultation.jpg", "/img/generated/qc-moisture-lab.jpg"]} />
+      <PageHero title="Syarat kerja sama" lead="Ketentuan maklon (OEM & White Label), pembagian peran pabrik vs mitra, serta data yang sebaiknya Anda siapkan." bg="brown" images={["/img/generated/packaging-lineup.jpg", "/img/generated/maklon-sampel.jpg", "/img/generated/qc-moisture-lab.jpg"]} />
       <SectionTabs section="Maklon & Mitra" current="/maklon/syarat" />
       <Panel className="bg-cream">
         <div className="container-site grid gap-12 py-12 md:grid-cols-2 md:py-16">
@@ -55,10 +55,7 @@ export default function Page() {
       {/* Matriks pembagian peran B2B */}
       <Panel className="bg-mist">
         <div className="container-site py-12 md:py-16">
-          <span className="inline-block rounded-full bg-cobalt/10 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-cobalt">
-            Transparansi Kemitraan B2B
-          </span>
-          <Title size="xl" className="mt-3 max-w-[18ch] text-navy">Pembagian tugas pabrik &amp; mitra</Title>
+          <Title size="xl" className="max-w-[18ch] text-navy">Pembagian tugas pabrik &amp; mitra</Title>
           <div data-g-stagger className="mt-8 overflow-hidden rounded-3xl border border-navy/15 bg-white shadow-sm">
             <div className="hidden grid-cols-[1fr_1.3fr_1.3fr] gap-6 bg-navy px-6 py-4 text-xs font-extrabold uppercase tracking-wider text-amber md:grid">
               <span>Tahap / Aspek</span>
@@ -70,11 +67,11 @@ export default function Page() {
                 <li key={r.area} data-g-item className="grid gap-3 p-5 will-change-transform md:grid-cols-[1fr_1.3fr_1.3fr] md:items-center md:gap-6 md:px-6 md:py-5">
                   <span className="font-extrabold text-navy">{r.area}</span>
                   <div>
-                    <span className="block text-[11px] font-extrabold uppercase tracking-wider text-cobalt md:hidden">Pabrik Besuki</span>
+                    <span className="block text-xs font-extrabold uppercase tracking-wider text-cobalt md:hidden">Pabrik Besuki</span>
                     <span className="text-sm leading-relaxed text-muted md:text-base">{r.factory}</span>
                   </div>
                   <div>
-                    <span className="block text-[11px] font-extrabold uppercase tracking-wider text-brick md:hidden">Mitra / Klien</span>
+                    <span className="block text-xs font-extrabold uppercase tracking-wider text-brick md:hidden">Mitra / Klien</span>
                     <span className="text-sm leading-relaxed text-muted md:text-base">{r.partner}</span>
                   </div>
                 </li>

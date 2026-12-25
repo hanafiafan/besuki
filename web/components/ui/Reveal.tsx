@@ -2,24 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties, type ElementType, type ReactNode } from "react";
 
-export type RevealVariant =
-  | "up"
-  | "left"
-  | "right"
-  | "pop"
-  | "drop"
-  | "wipe"
-  | "blur"
-  | "words"
-  | "draw"
-  | "line"
-  | "curtain"
-  | "fold"
-  | "tilt-l"
-  | "tilt-r"
-  | "zoom-out"
-  | "rise-scale"
-  | "skew";
+export type RevealVariant = "up" | "left" | "right" | "pop" | "words" | "line" | "fold" | "tilt-l" | "tilt-r" | "rise-scale";
 
 // Muncul saat digulir ke layar. Yang sudah terlihat saat dimuat dibiarkan tampil, tanpa kedip.
 export default function Reveal({

@@ -5,7 +5,6 @@ import PageHero from "@/components/ui/PageHero";
 import Panel from "@/components/ui/Panel";
 import PillButton from "@/components/ui/PillButton";
 import Reveal from "@/components/ui/Reveal";
-import TiltCard from "@/components/ui/TiltCard";
 import Title from "@/components/ui/Title";
 import Accordion from "@/components/ui/Accordion";
 import CtaPanel from "@/components/ui/CtaPanel";
@@ -14,7 +13,7 @@ import { faqs, maklonAdvantages, maklonTerms, packaging } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Maklon (OEM & White Label)",
-  description: "Layanan maklon (OEM), white label, dan private label abon sapi, abon ayam, & dendeng dari CV Besuki Jaya Hanuris Sejahtera sejak 1984.",
+  description: "Layanan maklon (OEM), white label, dan private label abon sapi dan abon ayam dari CV Besuki Jaya Hanuris Sejahtera sejak 1984.",
 };
 
 const tilt = ["-rotate-6", "rotate-3", "-rotate-2"];
@@ -24,43 +23,37 @@ export default function MaklonPage() {
     <>
       <PageHero
         title="Merek Anda, dapur kami"
-        lead="Layanan maklon (OEM), white label, dan private label abon serta dendeng berstandar BPOM RI MD, Halal BPJPH, dan CPPOB."
+        lead="Layanan maklon (OEM), white label, dan private label abon sapi dan abon ayam berstandar BPOM RI MD, Halal BPJPH, dan CPPOB."
         bg="navy"
-        images={["/img/generated/maklon-consultation.jpg", "/img/generated/packaging-lineup.jpg", "/img/generated/news-distribution.jpg"]}
+        images={["/img/generated/maklon-sampel.jpg", "/img/generated/packaging-lineup.jpg", "/img/generated/news-distribution.jpg"]}
       />
       <SectionTabs section="Maklon & Mitra" current="/maklon" />
 
-      {/* 8 Tahap Alur Kerja Sama Resmi (Pinned Horizontal Track di desktop, swipe di mobile) */}
+      {/* 8 Tahap Alur Kerja Sama Resmi */}
       <MaklonWorkflowStage />
 
-      {/* 9 Keunggulan Bermitra dengan Besuki */}
-      <Panel className="bg-navy px-6 py-16 text-white md:px-14 md:py-20">
-        <div className="mx-auto max-w-[1400px]">
+      {/* Keunggulan Bermitra dengan Besuki */}
+      <Panel className="bg-navy py-16 text-white md:py-20">
+        <div className="container-site">
           <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <div>
-              <span className="inline-block rounded-full bg-white/15 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-amber">Mengapa Memilih Besuki</span>
-              <Title size="xl" className="mt-3 max-w-[16ch]">Keunggulan mitra maklon</Title>
+              <Title size="xl" className="max-w-[16ch]">Yang Anda dapat sebagai mitra</Title>
             </div>
             <Reveal delay={200}><PillButton href="/tentang#legalitas" variant="amber">Lihat sertifikasi</PillButton></Reveal>
           </div>
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {maklonAdvantages.map((a, i) => (
-              <Reveal as="li" key={a.title} variant={i % 3 === 0 ? "tilt-l" : i % 3 === 1 ? "rise-scale" : "tilt-r"} delay={50 + i * 45}>
-                <TiltCard className="h-full rounded-[1.5rem]">
-                  <div className="h-full rounded-[1.5rem] border border-white/15 bg-white/5 p-6">
-                    <span className="display text-lg text-amber">0{i + 1}</span>
-                    <h3 className="display mt-2 text-2xl">{a.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-white/80">{a.text}</p>
-                  </div>
-                </TiltCard>
-              </Reveal>
+          <ul className="grid gap-x-10 border-t border-white/25 sm:grid-cols-2 lg:grid-cols-3">
+            {maklonAdvantages.map((a) => (
+              <li key={a.title} className="border-b border-white/25 py-7">
+                <h3 className="display text-2xl text-amber md:text-3xl">{a.title}</h3>
+                <p className="mt-2 max-w-[44ch] leading-relaxed text-white/85">{a.text}</p>
+              </li>
             ))}
           </ul>
         </div>
       </Panel>
 
       <Panel className="bg-cream">
-        <div className="mx-auto grid max-w-[1400px] gap-14 p-6 md:grid-cols-2 md:p-14 lg:gap-20">
+        <div className="container-site grid gap-14 py-12 md:grid-cols-2 md:py-16 lg:gap-20">
           <div>
             <Title className="text-navy">Syarat kerja sama</Title>
             <dl className="mt-8 border-t-2 border-navy">
@@ -88,8 +81,8 @@ export default function MaklonPage() {
         </div>
       </Panel>
 
-      <Panel sticky className="bg-mist p-6 md:p-14">
-        <div className="mx-auto grid max-w-[1400px] gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
+      <Panel sticky className="bg-mist py-12 md:py-16">
+        <div className="container-site grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <Reveal variant="left" className="lg:sticky lg:top-28 lg:self-start">
             <Title size="xl" className="text-navy">Pertanyaan umum</Title>
           </Reveal>

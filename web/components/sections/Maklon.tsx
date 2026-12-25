@@ -29,12 +29,6 @@ export default function Maklon() {
       });
 
       tl.from("[data-maklon-copy]", { x: -50, opacity: 0.2, ease: "power2.out" }, 0);
-      tl.fromTo(
-        "[data-maklon-arrow] path",
-        { strokeDashoffset: 1 },
-        { strokeDashoffset: 0, ease: "none", stagger: 0.15 },
-        0.1
-      );
 
       const stickers = gsap.utils.toArray<HTMLElement>("[data-maklon-sticker]");
       stickers.forEach((st, i) => {
@@ -76,15 +70,12 @@ export default function Maklon() {
       <Panel className="bg-cream py-12 md:py-16">
         <div className="container-site grid md:min-h-[34rem] md:grid-cols-2 md:gap-8">
           <div data-maklon-copy className="flex flex-col justify-center py-4 will-change-transform md:py-10">
-            <span className="mb-4 self-start rounded-full bg-cobalt/10 px-3.5 py-1 text-xs font-extrabold uppercase tracking-widest text-cobalt">
-              OEM · White Label · Private Label
-            </span>
             <Title size="xl" accent={3} className="text-navy">Bawa merek Anda. Kami yang memasak.</Title>
             <p className="mt-5 max-w-md text-base leading-relaxed text-muted md:mt-6 md:text-lg">
-              Anda membawa nama dan pasarnya. Kami mengurus formulasi resep rahasia, produksi berstandar BPOM &amp; Halal, hingga kemasan siap edar.
+              Anda membawa nama dan pasarnya. Kami menyusun resepnya, membuat sampel sampai rasanya pas, lalu memproduksi dan mengemasnya.
             </p>
             <div className="mt-8 flex flex-wrap gap-3 md:mt-9">
-              <PillButton href="/maklon" variant="cobalt">Lihat 8 tahap maklon</PillButton>
+              <PillButton href="/maklon" variant="cobalt">Lihat alur maklon</PillButton>
               <PillButton href="/maklon/penawaran" variant="outline">Minta penawaran</PillButton>
             </div>
           </div>
@@ -104,10 +95,6 @@ export default function Maklon() {
 
           {/* Tampilan tablet/desktop: ledakan radial stiker penuh */}
           <div className="relative hidden min-h-[28rem] md:block" aria-hidden="true">
-            <svg data-maklon-arrow viewBox="0 0 200 90" className="absolute -left-6 top-4 w-44 text-brick" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
-              <path pathLength={1} strokeDasharray={1} strokeDashoffset={1} d="M8 80C30 30 90 8 170 20" />
-              <path pathLength={1} strokeDasharray={1} strokeDashoffset={1} d="M148 6l24 14-20 18" />
-            </svg>
             {maklonStickers.map((s, i) => (
               <span key={s.label} data-maklon-sticker className={`absolute will-change-transform ${s.pos}`}>
                 <span className={`float display block rounded-full px-6 py-3 text-xl shadow-[0_14px_24px_-10px_rgb(10_18_48/0.45)] transition-transform duration-300 hover:scale-110 lg:px-7 lg:py-3.5 lg:text-3xl ${s.bg}`} style={{ ["--fd" as string]: `${i * -0.5}s` }}>

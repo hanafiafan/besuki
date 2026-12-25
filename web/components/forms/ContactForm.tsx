@@ -6,7 +6,7 @@ import { field, submit } from "@/components/forms/field";
 
 type State = { status: "idle" | "sending" | "ok" | "error"; message?: string; waUrl?: string };
 
-export default function ContactForm({ defaultSubject = "", note = "" }: { defaultSubject?: string; note?: string }) {
+export default function ContactForm({ defaultSubject = "", note = "", hint }: { defaultSubject?: string; note?: string; hint?: string }) {
   const [state, setState] = useState<State>({ status: "idle" });
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -43,7 +43,7 @@ export default function ContactForm({ defaultSubject = "", note = "" }: { defaul
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5" noValidate={false}>
+    <form onSubmit={onSubmit} className="space-y-5">
       {/* Jebakan untuk bot: pengunjung asli tidak melihat dan tidak mengisinya. */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <div>
@@ -62,7 +62,7 @@ export default function ContactForm({ defaultSubject = "", note = "" }: { defaul
       </div>
       <div>
         <label htmlFor="pesan" className="mb-2 block font-bold">Pesan</label>
-        <textarea id="pesan" name="pesan" required minLength={10} maxLength={2000} rows={6} defaultValue={note} className={field} />
+        <textarea id="pesan" name="pesan" required minLength={10} maxLength={2000} rows={6} defaultValue={note} placeholder={hint} className={field} />
       </div>
       <button
         type="submit"
@@ -80,7 +80,7 @@ export default function ContactForm({ defaultSubject = "", note = "" }: { defaul
             rel="noopener noreferrer"
             className="mt-3 inline-flex items-center gap-2 rounded-full bg-amber px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-navy-deep shadow-sm transition-colors hover:bg-navy hover:text-white"
           >
-            Kirim via WhatsApp {site.phoneDisplay} &rarr;
+            Kirim via WhatsApp {site.phoneDisplay}
           </a>
         )}
       </div>

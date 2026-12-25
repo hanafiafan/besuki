@@ -11,7 +11,7 @@ export default function GsapRailStage({
   children,
   railColor = "bg-amber",
   trackColor = "bg-white/15",
-  railLeftClass = "left-[6.5rem]",
+  railLeftClass = "left-[calc(var(--gutter)+3rem)]",
 }: {
   children: ReactNode;
   railColor?: string;
@@ -45,17 +45,13 @@ export default function GsapRailStage({
       gsap.utils.toArray<HTMLElement>("[data-rail-item]", el).forEach((item) => {
         gsap.fromTo(
           item,
-          { y: 48, opacity: 0.2 },
+          { y: 40, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: item,
-              start: "top 88%",
-              end: "top 52%",
-              scrub: 0.7,
-            },
+            duration: 0.7,
+            ease: "power3.out",
+            scrollTrigger: { trigger: item, start: "top 90%", once: true },
           }
         );
       });
@@ -65,7 +61,7 @@ export default function GsapRailStage({
   }, []);
 
   return (
-    <div ref={root} className="relative mx-auto max-w-[1400px]">
+    <div ref={root} className="relative container-site">
       <span aria-hidden="true" className={`absolute bottom-24 top-24 hidden w-1 -translate-x-1/2 rounded-full md:block ${railLeftClass} ${trackColor}`}>
         <span ref={rail} className={`block size-full origin-top rounded-full will-change-transform ${railColor}`} style={{ transform: "scaleY(0)" }} />
       </span>

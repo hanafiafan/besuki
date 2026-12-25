@@ -1,30 +1,42 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { site, waLink } from "@/lib/data";
 
-// Tombol konsultasi WhatsApp B2B mengambang yang ringkas, melebar halus saat di-hover.
+// Tombol WhatsApp ringkas: nomornya baru terbuka saat disorot atau difokus, dan ia menyingkir
+// ketika footer (yang sudah memuat kontak lengkap) terlihat, supaya tidak menutupi isi halaman.
 export default function FloatingWhatsApp() {
+  const [hidden, setHidden] = useState(false);
   const href = waLink("Halo Besuki, saya ingin berkonsultasi mengenai produk / layanan maklon.");
+
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer) return;
+    const io = new IntersectionObserver(([e]) => setHidden(e.isIntersecting));
+    io.observe(footer);
+    return () => io.disconnect();
+  }, []);
+
   if (!href) return null;
 
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Chat WhatsApp resmi Besuki ${site.phoneDisplay}`}
-      className="group fixed bottom-5 right-5 z-40 flex items-center gap-2.5 rounded-full border border-white/20 bg-navy-deep p-3 text-white shadow-[0_18px_36px_-12px_rgb(10_18_48/0.65)] transition-all duration-300 hover:-translate-y-1 hover:bg-cobalt sm:px-4 sm:py-3"
-    >
-      <span className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-amber text-navy-deep">
-        <span className="absolute inset-0 animate-ping rounded-full bg-amber/40 [animation-duration:2.8s]" aria-hidden="true" />
-        <svg viewBox="0 0 24 24" className="relative size-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
-        </svg>
-      </span>
-      <span className="hidden pr-1 text-left leading-tight sm:block">
-        <span className="block text-[10px] font-extrabold uppercase tracking-widest text-amber">Konsultasi B2B</span>
-        <span className="block text-xs font-bold text-white">{site.phoneDisplay}</span>
-      </span>
-    </a>
+    <aside aria-label="Kontak cepat" inert={hidden} className={`fixed bottom-4 right-4 z-40 transition-[opacity,translate] duration-300 md:bottom-6 md:right-6 ${hidden ? "translate-y-6 opacity-0" : ""}`}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Chat WhatsApp Besuki ${site.phoneDisplay}`}
+        className="group flex items-center rounded-full border-2 border-white bg-navy-deep p-1.5 text-white shadow-[0_14px_28px_-12px_rgb(10_18_48/0.7)] transition-colors duration-300 hover:bg-cobalt"
+      >
+        <span className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-500 ease-out-expo group-hover:grid-cols-[1fr] group-focus-visible:grid-cols-[1fr]">
+          <span className="overflow-hidden whitespace-nowrap text-sm font-bold"><span className="block pl-4 pr-3">{site.phoneDisplay}</span></span>
+        </span>
+        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-amber text-navy-deep">
+          <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+          </svg>
+        </span>
+      </a>
+    </aside>
   );
 }

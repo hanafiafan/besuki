@@ -4,8 +4,8 @@ import { useState } from "react";
 import { site, waLink } from "@/lib/data";
 import { field, submit } from "@/components/forms/field";
 
-const products = ["Abon sapi", "Abon ayam", "Dendeng", "Lebih dari satu produk"];
-const packs = ["Pouch", "Toples", "Sachet", "Belum tahu"];
+const products = ["Abon sapi", "Abon ayam", "Abon sapi dan abon ayam"];
+const packs = ["Pouch", "Toples", "Sachet", "Curah PP 1 kg", "Belum tahu"];
 
 export default function QuoteForm() {
   const [state, setState] = useState<{ status: "idle" | "sending" | "ok" | "error"; message?: string; waUrl?: string }>({ status: "idle" });
@@ -44,7 +44,7 @@ export default function QuoteForm() {
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <div><label htmlFor="q-nama" className="mb-2 block font-bold">Nama</label><input id="q-nama" name="nama" required minLength={2} maxLength={80} autoComplete="name" className={field} /></div>
       <div><label htmlFor="q-kontak" className="mb-2 block font-bold">Email atau WhatsApp</label><input id="q-kontak" name="kontak" required minLength={5} maxLength={120} className={field} /></div>
-      <div><label htmlFor="q-merek" className="mb-2 block font-bold">Nama merek atau usaha</label><input id="q-merek" name="merek" maxLength={120} className={field} /></div>
+      <div><label htmlFor="q-merek" className="mb-2 block font-bold">Nama merek atau usaha</label><input id="q-merek" name="merek" maxLength={120} autoComplete="organization" className={field} /></div>
       <div><label htmlFor="q-produk" className="mb-2 block font-bold">Produk</label><select id="q-produk" name="produk" className={field}>{products.map((p) => <option key={p}>{p}</option>)}</select></div>
       <div><label htmlFor="q-jumlah" className="mb-2 block font-bold">Perkiraan jumlah</label><input id="q-jumlah" name="jumlah" maxLength={80} placeholder="Contoh: 500 pouch" className={field} /></div>
       <div><label htmlFor="q-kemasan" className="mb-2 block font-bold">Kemasan</label><select id="q-kemasan" name="kemasan" className={field}>{packs.map((p) => <option key={p}>{p}</option>)}</select></div>
@@ -62,7 +62,7 @@ export default function QuoteForm() {
               rel="noopener noreferrer"
               className="mt-3 inline-flex items-center gap-2 rounded-full bg-amber px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-navy-deep shadow-sm transition-colors hover:bg-navy hover:text-white"
             >
-              Kirim Penawaran via WhatsApp {site.phoneDisplay} &rarr;
+              Kirim Penawaran via WhatsApp {site.phoneDisplay}
             </a>
           )}
         </div>

@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import GsapPageMotion from "@/components/ui/GsapPageMotion";
-import TiltCard from "@/components/ui/TiltCard";
 import { gallery } from "@/lib/data";
 
 export default function Gallery() {
@@ -18,17 +17,18 @@ export default function Gallery() {
       <ul data-g-stagger className="columns-2 gap-4 md:columns-3 md:gap-6 lg:columns-4">
         {gallery.map((g, n) => (
           <li key={g.src} data-g-item className="mb-4 break-inside-avoid will-change-transform md:mb-6">
-            <TiltCard intensity={5} className="rounded-[1.5rem]">
+            <div className="rounded-[1.5rem]">
               <button
                 type="button"
-                data-cursor="PERBESAR"
+               
+                aria-label={`Perbesar foto: ${g.alt}`}
                 onClick={() => show(n)}
                 className="group relative block w-full overflow-hidden rounded-[1.5rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt"
               >
-                <Image src={g.src} alt={g.alt} width={600} height={n % 3 === 0 ? 760 : 520} className="h-auto w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105" />
+                <Image src={g.src} alt="" width={600} height={n % 3 === 0 ? 760 : 520} className="h-auto w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105" />
                 <span className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-navy-deep/85 to-transparent p-4 pt-10 text-left text-xs font-bold text-white transition-transform duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0 sm:text-sm">{g.alt}</span>
               </button>
-            </TiltCard>
+            </div>
           </li>
         ))}
       </ul>

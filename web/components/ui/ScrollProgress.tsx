@@ -36,7 +36,7 @@ export default function ScrollProgress() {
     <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-1 bg-transparent">
       <div
         ref={bar}
-        className="h-full origin-left bg-gradient-to-r from-amber via-brick to-cobalt will-change-transform"
+        className="h-full origin-left bg-amber will-change-transform"
         style={{ transform: "scaleX(0)" }}
       />
     </div>

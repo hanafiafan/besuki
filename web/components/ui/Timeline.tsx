@@ -21,7 +21,7 @@ export default function Timeline({ items, tone = "light" }: { items: Item[]; ton
             <span className={`display relative z-10 grid size-16 place-items-center rounded-full text-3xl shadow-[0_12px_24px_-10px_rgb(10_18_48/0.6)] transition-transform duration-500 ease-out-expo group-hover:-rotate-12 group-hover:scale-110 lg:mx-auto ${dot}`}>
               {i + 1}
             </span>
-            <div className="scrub-y lg:mt-6" style={{ ["--sy" as string]: `${i % 2 === 0 ? -12 : 12}px` }}>
+            <div className="lg:mt-6">
               {it.tag && <span className={`text-xs font-extrabold uppercase tracking-[0.14em] ${dark ? "text-amber" : "text-brick"}`}>{it.tag}</span>}
               <h3 className="display mt-1 text-2xl md:text-3xl">{it.title}</h3>
               <p className={`mt-2 leading-relaxed lg:mx-auto lg:max-w-[26ch] ${dark ? "text-white/80" : "text-navy-deep/75"}`}>{it.text}</p>

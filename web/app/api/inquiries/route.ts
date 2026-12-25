@@ -15,6 +15,11 @@ export async function POST(req: Request) {
     return NextResponse.json({ message: "Lengkapi nama, kontak, topik, dan pesan (minimal 10 huruf)." }, { status: 422 });
   }
 
+  // Batas yang sama dengan formulir; tanpa ini, kiriman langsung ke API bisa berukuran berapa saja.
+  if (nama.length > 80 || kontak.length > 120 || pesan.length > 2500) {
+    return NextResponse.json({ message: "Pesan terlalu panjang. Persingkat, lalu kirim lagi." }, { status: 422 });
+  }
+
   const base = process.env.LARAVEL_API_URL;
   if (!base) {
     return NextResponse.json({ message: "Formulir belum tersambung ke server. Silakan hubungi kami lewat WhatsApp 0851-2466-9498 atau email besukijayahanuris@gmail.com." }, { status: 503 });

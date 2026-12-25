@@ -1,31 +1,26 @@
 import Hero from "@/components/sections/Hero";
-import Categories from "@/components/sections/Categories";
 import TrustStrip from "@/components/sections/TrustStrip";
 import Showcase from "@/components/sections/Showcase";
+import Manifesto from "@/components/sections/Manifesto";
 import Kitchen from "@/components/sections/Kitchen";
 import Maklon from "@/components/sections/Maklon";
-import Marquee from "@/components/sections/Marquee";
-import Bento from "@/components/sections/Bento";
-import Manifesto from "@/components/sections/Manifesto";
 import CompanyOverview from "@/components/sections/CompanyOverview";
 import News from "@/components/sections/News";
-import SectionDock from "@/components/ui/SectionDock";
+import CtaPanel from "@/components/ui/CtaPanel";
 
+// Alur beranda: siapa kami, buktinya, produknya, cara memasaknya, tawaran maklon, izinnya, kabar, ajakan.
 export default function Home() {
   return (
     <>
-      <SectionDock />
-      <div id="sec-hero"><Hero /></div>
-      <Categories />
+      <Hero />
       <TrustStrip />
-      <div id="sec-produk"><Showcase /></div>
-      <div id="sec-dapur"><Kitchen /></div>
-      <div id="sec-maklon"><Maklon /></div>
-      <Marquee />
-      <Bento />
-      <div id="sec-filosofi"><Manifesto /></div>
-      <div id="sec-legalitas"><CompanyOverview /></div>
-      <div id="sec-berita"><News /></div>
+      <Showcase />
+      <Manifesto />
+      <Kitchen />
+      <Maklon />
+      <CompanyOverview />
+      <News />
+      <CtaPanel title="Punya produk yang ingin dibuat?" text="Ceritakan produk, kemasan, dan perkiraan jumlahnya. Yang belum pasti kita bahas bersama." href="/maklon/penawaran" label="Minta penawaran" />
     </>
   );
 }
