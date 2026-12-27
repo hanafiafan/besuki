@@ -20,8 +20,18 @@ export const metadata: Metadata = {
 };
 
 export default function MaklonPage() {
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
   return (
     <GsapPageMotion>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, "\\u003c") }} />
       <PageHero
         title="Merek Anda, dapur kami"
         lead="Layanan maklon (OEM), white label, dan private label abon sapi dan abon ayam berstandar BPOM RI MD, Halal BPJPH, dan CPPOB."

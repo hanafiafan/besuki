@@ -83,10 +83,10 @@ export const certifications = [
 
 // Ringkasan izin untuk label legalitas di beranda. Sumbernya sama dengan `certifications` di atas; ubah keduanya bersamaan.
 export const legalLabel = [
-  { name: "Abon Sapi 99 Manis", kind: "BPOM RI MD", number: "021146000100785", note: "Berlaku s.d. 8 September 2030" },
-  { name: "Abon Sapi 99 Pedas", kind: "BPOM RI MD", number: "021146000500785", note: "Berlaku s.d. 17 September 2030" },
-  { name: "Abon Daging Ayam 99", kind: "BPOM RI MD", number: "021146000600785", note: "Berlaku s.d. 19 September 2030" },
-  { name: "Halal", kind: "BPJPH", number: "ID33110080950910926", note: "Mencakup 62 produk" },
+  { name: "Abon Sapi 99 Manis", kind: "BPOM RI MD", number: "021146000100785", note: "Plastik PP 1000 g · Berlaku s.d. 8 September 2030" },
+  { name: "Abon Sapi 99 Pedas", kind: "BPOM RI MD", number: "021146000500785", note: "Plastik PP 1000 g · Berlaku s.d. 17 September 2030" },
+  { name: "Abon Daging Ayam 99", kind: "BPOM RI MD", number: "021146000600785", note: "Plastik PP 1000 g · Berlaku s.d. 19 September 2030" },
+  { name: "Halal", kind: "BPJPH", number: "ID33110080950910926", note: "Mencakup 62 produk daging & olahan daging" },
   { name: "Izin usaha", kind: "NIB", number: "2309260023195", note: "KBLI 10120" },
 ];
 
@@ -124,11 +124,11 @@ export const productList = [
     ],
     facts: [
       { label: "Varian & lini", value: "Abon Sapi Super 99 (Manis & Pedas), Super Asli, Super Top, Cap Podang, Cap Rajawali" },
-      { label: "Izin Edar BPOM", value: "BPOM RI MD 021146000100785 (Manis) · BPOM RI MD 021146000500785 (Pedas)" },
+      { label: "Izin Edar BPOM", value: "BPOM RI MD 021146000100785 (Manis) · BPOM RI MD 021146000500785 (Pedas) — kemasan terdaftar Plastik PP 1000 g" },
       { label: "SPP-IRT", value: "P-IRT 2013309190453-30 · 2013309200453-30 · 2013309270453-31" },
       { label: "Sertifikat Halal", value: "Halal BPJPH ID33110080950910926" },
       { label: "Komposisi", value: "Daging sapi pilihan, gula, garam, minyak goreng, bawang merah, bawang putih, kemiri, kelapa, rempah-rempah" },
-      { label: "Kemasan", value: "Ritel (100 g, 250 g), curah Plastik PP 1000 g, serta pouch, toples, atau sachet maklon" },
+      { label: "Kemasan", value: "Plastik PP 1000 g (BPOM RI MD), ritel (100 g, 250 g), serta pouch, toples, atau sachet khusus maklon" },
     ],
   },
   {
@@ -143,10 +143,10 @@ export const productList = [
     ],
     facts: [
       { label: "Varian & lini", value: "Abon Daging Ayam 99 Super (Original & Pedas) & formulasi khusus maklon" },
-      { label: "Izin Edar BPOM", value: "BPOM RI MD 021146000600785 (berlaku s.d. 19 September 2030)" },
+      { label: "Izin Edar BPOM", value: "BPOM RI MD 021146000600785 — kemasan terdaftar Plastik PP 1000 g (berlaku s.d. 19 September 2030)" },
       { label: "Sertifikat Halal", value: "Halal BPJPH ID33110080950910926" },
       { label: "Komposisi", value: "Daging ayam segar, gula, garam, minyak goreng, bawang merah, bawang putih, kemiri, kelapa, rempah-rempah" },
-      { label: "Kemasan", value: "Ritel (100 g, 250 g), curah Plastik PP 1000 g, serta pouch, toples, atau sachet maklon" },
+      { label: "Kemasan", value: "Plastik PP 1000 g (BPOM RI MD), ritel (100 g, 250 g), serta pouch, toples, atau sachet khusus maklon" },
     ],
   },
 ];

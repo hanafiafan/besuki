@@ -2,6 +2,16 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  images: {
+    unoptimized: Boolean(process.env.CMS_API_URL?.includes("localhost") || process.env.CMS_API_URL?.includes("127.0.0.1")),
+    remotePatterns: [
+      { protocol: "https", hostname: "prod-cms.besukijaya.co.id" },
+      { protocol: "http", hostname: "localhost", port: "3100" },
+      { protocol: "http", hostname: "localhost", port: "3101" },
+      { protocol: "http", hostname: "127.0.0.1", port: "3100" },
+      { protocol: "http", hostname: "127.0.0.1", port: "3101" },
+    ],
+  },
   async redirects() {
     return [
       // Dendeng tidak lagi diproduksi.
@@ -18,7 +28,10 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          {
+            key: "Content-Security-Policy",
+            value: "frame-ancestors 'self' https://prod-cms.besukijaya.co.id http://localhost:3100 http://localhost:3101",
+          },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],

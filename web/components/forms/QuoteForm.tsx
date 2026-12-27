@@ -36,7 +36,7 @@ export default function QuoteForm({ initial = {} }: { initial?: Initial }) {
         body: JSON.stringify({ nama: f.nama, kontak: f.kontak, subjek: "Maklon", pesan, website: f.website }),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.status === 503) {
+      if (res.status === 503 || data.mode === "whatsapp") {
         const waText = [`Halo Besuki, saya ingin meminta penawaran maklon:`, `Nama: ${f.nama}`, `Kontak: ${f.kontak}`, pesan].join("\n");
         return setState({
           status: "ok",

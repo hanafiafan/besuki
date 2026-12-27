@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { jobs, site } from "@/lib/data";
+import { jobs as defaultJobs, site, type Job } from "@/lib/data";
 
-export default function CareerJobs() {
-  const depts = ["Semua", ...Array.from(new Set(jobs.map((j) => j.dept)))];
+export default function CareerJobs({ items = defaultJobs }: { items?: Job[] }) {
+  const depts = ["Semua", ...Array.from(new Set(items.map((j) => j.dept)))];
   const [active, setActive] = useState("Semua");
 
-  if (jobs.length === 0) {
+  if (items.length === 0) {
     return (
       <div className="rounded-[2rem] border border-navy/15 bg-white p-8 md:p-10">
         <h3 className="display text-3xl text-navy md:text-4xl">Belum ada lowongan aktif saat ini</h3>
@@ -29,7 +29,7 @@ export default function CareerJobs() {
     );
   }
 
-  const filtered = active === "Semua" ? jobs : jobs.filter((j) => j.dept === active);
+  const filtered = active === "Semua" ? items : items.filter((j) => j.dept === active);
 
   return (
     <div>

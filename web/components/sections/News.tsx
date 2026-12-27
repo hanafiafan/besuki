@@ -3,10 +3,12 @@ import Link from "next/link";
 import Panel from "@/components/ui/Panel";
 import Reveal from "@/components/ui/Reveal";
 import Title from "@/components/ui/Title";
-import { articles } from "@/lib/data";
+import { getCmsContent } from "@/lib/cms";
 
 // Satu kabar utama dan tiga kabar berikutnya. Sisanya ada di halaman berita.
-export default function News() {
+export default async function News() {
+  const { articles } = await getCmsContent();
+  if (articles.length === 0) return null;
   const [lead, ...others] = articles;
   return (
     <Panel className="bg-brown py-16 text-white md:py-24">

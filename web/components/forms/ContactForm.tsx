@@ -21,7 +21,7 @@ export default function ContactForm({ defaultSubject = "", note = "", hint }: { 
         body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.status === 503) {
+      if (res.status === 503 || data.mode === "whatsapp") {
         const waText = [
           `Halo Besuki (${payload.subjek || "Pertanyaan"}),`,
           `Nama: ${payload.nama}`,

@@ -10,13 +10,15 @@ import Title from "@/components/ui/Title";
 import CareerJobs from "@/components/sections/CareerJobs";
 import ContactForm from "@/components/forms/ContactForm";
 import { careerBenefits } from "@/lib/data";
+import { getCmsContent } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Karier & Lowongan",
   description: "Bergabung dengan tim manufaktur pangan CV Besuki Jaya Hanuris Sejahtera di Ampel, Boyolali.",
 };
 
-export default function Page() {
+export default async function Page() {
+  const { jobs } = await getCmsContent();
   return (
     <GsapPageMotion>
       <PageHero
@@ -50,7 +52,7 @@ export default function Page() {
           <Title size="xl" className="text-navy">Informasi rekrutmen</Title>
           <Reveal as="p" delay={200} className="max-w-md text-muted">Pantau ketersediaan posisi aktif atau kirimkan profil Anda untuk bergabung dalam database talenta Besuki.</Reveal>
         </div>
-        <Reveal variant="fold"><CareerJobs /></Reveal>
+        <Reveal variant="fold"><CareerJobs items={jobs} /></Reveal>
         </div>
       </Panel>
 

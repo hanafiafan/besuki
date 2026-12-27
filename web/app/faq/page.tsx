@@ -7,13 +7,24 @@ import CtaPanel from "@/components/ui/CtaPanel";
 import GsapPageMotion from "@/components/ui/GsapPageMotion";
 import Pita from "@/components/ui/Pita";
 import Title from "@/components/ui/Title";
-import { faqs, generalFaqs } from "@/lib/data";
+import { getCmsContent } from "@/lib/cms";
 
 export const metadata: Metadata = { title: "Tanya Jawab", description: "Jawaban untuk pertanyaan umum tentang Besuki, sertifikasi BPOM & Halal, produk, dan maklon." };
 
-export default function Page() {
+export default async function Page() {
+  const { faqs, generalFaqs } = await getCmsContent();
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [...generalFaqs, ...faqs].map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
   return (
     <GsapPageMotion>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, "\\u003c") }} />
       <PageHero title="Tanya jawab" lead="Jawaban untuk pertanyaan yang paling sering kami terima seputar produk, legalitas, dan maklon." bg="cobalt" pita={["Halal?", "MOQ?", "Bisa kunjungan?", "Bisa sampel?"]} />
       <SectionTabs section="Kontak & Karier" current="/faq" />
       <Panel sticky className="bg-cream py-12 md:py-16">

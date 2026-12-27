@@ -1,48 +1,89 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
+import AnalyticsScripts from "@/components/analytics/AnalyticsScripts";
 import Announcement from "@/components/layout/Announcement";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
+import VisualPageRuntime from "@/components/visual-editor/VisualPageRuntime";
+import { getCmsContent } from "@/lib/cms";
 
-const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], axes: ["opsz", "wdth"], adjustFontFallback: false }); // Huruf cadangannya diatur di globals.css.
+const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], axes: ["opsz", "wdth"], adjustFontFallback: false });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://prod1.besukijaya.co.id"),
-  title: { default: "Besuki | CV Besuki Jaya Hanuris Sejahtera", template: "%s | Besuki" },
-  description: "Produsen abon sapi dan abon ayam sejak 1984 dari Besuki, Ampel, Boyolali. Bersertifikat BPOM RI MD, Halal BPJPH, & CPPOB untuk merek sendiri dan mitra maklon (OEM & White Label).",
-  // Relatif terhadap alamat tiap halaman, jadi setiap halaman menunjuk ke dirinya sendiri.
-  alternates: { canonical: "./" },
-  twitter: { card: "summary_large_image" },
-  openGraph: { type: "website", images: ["/img/og-image.jpg"], locale: "id_ID", siteName: "Besuki" },
-};
+const siteBase = process.env.NEXT_PUBLIC_SITE_URL ?? "https://prod1.besukijaya.co.id";
 
-const orgLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "CV Besuki Jaya Hanuris Sejahtera",
-  alternateName: ["Besuki", "BJHS", "CV Besuki Jaya Abadi"],
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://prod1.besukijaya.co.id",
-  logo: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://prod1.besukijaya.co.id"}/logo/05-horizontal-navy.svg`,
-  foundingDate: "1984",
-  founder: { "@type": "Person", name: "Winoto" },
-  email: "besukijayahanuris@gmail.com",
-  telephone: "+62-851-2466-9498",
-  sameAs: ["https://instagram.com/abonbesukijaya.id", "https://tiktok.com/@abonbesukijaya"],
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Besuki RT 02/RW 03, Desa Tanduk, Kecamatan Ampel",
-    addressLocality: "Boyolali",
-    addressRegion: "Jawa Tengah",
-    postalCode: "57352",
-    addressCountry: "ID",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { analytics, seoGeo } = await getCmsContent();
+  const otherVerification: Record<string, string> = {};
+  if (analytics.bingSiteVerification) otherVerification["msvalidate.01"] = analytics.bingSiteVerification;
+  if (analytics.metaDomainVerification) otherVerification["facebook-domain-verification"] = analytics.metaDomainVerification;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+  return {
+    metadataBase: new URL(siteBase),
+    title: { default: seoGeo.defaultTitle || "Besuki | CV Besuki Jaya Hanuris Sejahtera", template: "%s | Besuki" },
+    description: seoGeo.defaultDescription,
+    keywords: seoGeo.primaryKeywords ? seoGeo.primaryKeywords.split(",").map((k) => k.trim()).filter(Boolean) : undefined,
+    alternates: { canonical: "./" },
+    twitter: { card: "summary_large_image" },
+    openGraph: { type: "website", images: ["/img/og-image.jpg"], locale: "id_ID", siteName: "Besuki" },
+    verification: {
+      google: analytics.googleSiteVerification || undefined,
+      other: Object.keys(otherVerification).length > 0 ? otherVerification : undefined,
+    },
+  };
+}
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const { site, analytics, pageLayouts } = await getCmsContent();
+  const cmsPublicUrl = process.env.NEXT_PUBLIC_CMS_PUBLIC_URL || process.env.CMS_API_URL;
+
+  const orgLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: site.name,
+    alternateName: ["Besuki", "BJHS", site.legacyEntity],
+    url: siteBase,
+    logo: `${siteBase}/logo/05-horizontal-navy.svg`,
+    foundingDate: String(site.founded),
+    founder: { "@type": "Person", name: site.founder.replace(/^Bapak\s+/i, "") },
+    email: site.email,
+    telephone: site.phoneIntl,
+    areaServed: { "@type": "Country", name: "Indonesia" },
+    knowsAbout: [
+      "Produksi Abon Sapi",
+      "Produksi Abon Ayam",
+      "Jasa Maklon Pangan Olahan (OEM & White Label)",
+      "Standar CPPOB, BPOM RI MD, dan Halal BPJPH",
+    ],
+    identifier: [
+      { "@type": "PropertyValue", name: "NIB", value: site.nibBjhs },
+      { "@type": "PropertyValue", name: "Sertifikat Halal BPJPH", value: site.halalNumber },
+    ],
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: site.phoneIntl,
+        email: site.email,
+        contactType: "sales",
+        areaServed: "ID",
+        availableLanguage: ["id"],
+      },
+    ],
+    sameAs: [site.socials.instagram.url, site.socials.tiktok.url],
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Besuki RT 02/RW 03, Desa Tanduk, Kecamatan Ampel",
+      addressLocality: "Boyolali",
+      addressRegion: "Jawa Tengah",
+      postalCode: "57352",
+      addressCountry: "ID",
+    },
+  };
+
   return (
     <html lang="id" className={`${bricolage.variable} bertahap antialiased`}>
       <body className="font-sans">
@@ -53,16 +94,31 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Lompat ke konten
         </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd).replace(/</g, "\\u003c") }} />
-        <SmoothScroll />
-        <ScrollProgress />
+        <Suspense fallback={null}>
+          <AnalyticsScripts config={analytics} cmsPublicUrl={cmsPublicUrl} />
+        </Suspense>
+        <Suspense fallback={null}>
+          <SmoothScroll />
+        </Suspense>
+        <Suspense fallback={null}>
+          <ScrollProgress />
+        </Suspense>
         <Announcement />
-        <Header />
-        {/* Tumpukan panel penuh tanpa margin/border putih di sekeliling halaman. */}
+        <Suspense fallback={null}>
+          <Header />
+        </Suspense>
         <div className="flex w-full flex-col">
-          <main id="konten" className="contents">{children}</main>
+          <div id="ve-top-root" className="contents" suppressHydrationWarning />
+          <main id="konten" className="flex flex-col">{children}</main>
+          <div id="ve-bottom-root" className="contents" suppressHydrationWarning />
           <Footer />
         </div>
-        <FloatingWhatsApp />
+        <Suspense fallback={null}>
+          <VisualPageRuntime pageLayouts={pageLayouts} cmsPublicUrl={cmsPublicUrl} />
+        </Suspense>
+        <Suspense fallback={null}>
+          <FloatingWhatsApp />
+        </Suspense>
       </body>
     </html>
   );

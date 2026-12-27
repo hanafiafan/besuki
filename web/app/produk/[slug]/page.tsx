@@ -30,9 +30,26 @@ export default async function ProductPage({ params }: Props) {
   if (!p) notFound();
   const others = productList.filter((x) => x.slug !== p.slug);
   const ask = waLink(`Halo Besuki, saya ingin bertanya tentang ${p.name}.`) || `/hubungi-kami?subjek=Pertanyaan%20produk&produk=${p.slug}`;
+  const siteBase = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://prod1.besukijaya.co.id").replace(/\/$/, "");
+  const productLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: p.name,
+    description: p.text,
+    image: [`${siteBase}${p.img}`],
+    category: "Pangan Olahan Daging (Abon)",
+    brand: { "@type": "Brand", name: "Besuki" },
+    manufacturer: { "@type": "Organization", name: "CV Besuki Jaya Hanuris Sejahtera" },
+    additionalProperty: p.facts.map((f) => ({
+      "@type": "PropertyValue",
+      name: f.label,
+      value: f.value,
+    })),
+  };
 
   return (
     <GsapPageMotion>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd).replace(/</g, "\\u003c") }} />
       <PageHero title={p.name} lead={p.text} bg="navy" images={[p.img, "/img/generated/abon-frying-fibers.jpg", "/img/generated/packaging-lineup.jpg"]} />
       <SectionTabs section="Produk" current={`/produk/${p.slug}`} />
       <Panel sticky className="bg-mist">

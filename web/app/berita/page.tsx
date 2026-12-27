@@ -4,11 +4,12 @@ import SectionTabs from "@/components/ui/SectionTabs";
 import Pita from "@/components/ui/Pita";
 import CtaPanel from "@/components/ui/CtaPanel";
 import ArticleGrid from "@/components/sections/ArticleGrid";
-import { articles } from "@/lib/data";
+import { getCmsContent } from "@/lib/cms";
 
 export const metadata: Metadata = { title: "Berita & Kegiatan", description: "Kabar terbaru, kegiatan kemitraan, dan program CSR dari Besuki." };
 
-export default function BeritaPage() {
+export default async function BeritaPage() {
+  const { articles } = await getCmsContent();
   return (
     <>
       <PageHero

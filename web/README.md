@@ -13,9 +13,15 @@ npm run lint
 
 ## Variabel lingkungan
 
+Salin `.env.example` menjadi `.env.local` bila perlu pengaturan khusus.
+
 | Nama | Guna | Bila kosong |
 |---|---|---|
-| `LARAVEL_API_URL` | Alamat API Laravel penerima formulir | Formulir mengarahkan pengunjung ke WhatsApp; pesan tidak tersimpan |
+| `INQUIRY_WEBHOOK_URL` | Alamat webhook penerima formulir (mis. API backend) | Lanjut ke Resend, atau arahkan pengunjung ke WhatsApp |
+| `INQUIRY_WEBHOOK_SECRET` | Header opsional `X-Webhook-Secret` untuk otentikasi webhook | Tidak dikirim |
+| `RESEND_API_KEY` | API key Resend untuk kirim formulir langsung ke email | Formulir memakai mode WhatsApp terstruktur |
+| `INQUIRY_TO_EMAIL` | Alamat email tujuan formulir (khusus mode Resend) | `besukijayahanuris@gmail.com` |
+| `INQUIRY_FROM_EMAIL` | Alamat pengirim email terverifikasi di Resend | `Website Besuki <onboarding@resend.dev>` |
 | `NEXT_PUBLIC_SITE_URL` | Alamat situs untuk canonical, sitemap, dan robots | `https://prod1.besukijaya.co.id` |
 | `NEXT_PUBLIC_WHATSAPP` | Nomor WhatsApp, format `62...` | Nomor di `lib/data.ts` |
 

@@ -18,7 +18,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const a = articles.find((x) => x.slug === slug);
-  return a ? { title: a.title, description: a.text, openGraph: { type: "website", locale: "id_ID", siteName: "Besuki", images: [a.img] } } : {};
+  // Selaras dengan sitemap.ts: tahan indeks artikel hingga berita resmi dari perusahaan dipublikasikan.
+  return a ? { title: a.title, description: a.text, robots: { index: false, follow: true }, openGraph: { type: "website", locale: "id_ID", siteName: "Besuki", images: [a.img] } } : {};
 }
 
 export default async function ArticlePage({ params }: Props) {

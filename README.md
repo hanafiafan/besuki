@@ -1,25 +1,31 @@
 # Besuki — CV Besuki Jaya Hanuris Sejahtera
 
-Website resmi company profile **CV Besuki Jaya Hanuris Sejahtera (BJHS)** — produsen abon sapi dan abon ayam sejak 1984 dari Besuki, Ampel, Boyolali.
+Repository aplikasi website company profile dan panel admin/CMS **CV Besuki Jaya Hanuris Sejahtera (BJHS)** — produsen abon sapi dan abon ayam sejak 1984 dari Besuki, Ampel, Boyolali.
 
-| Proyek | Direktori | Stack | Live Production |
+| Proyek | Direktori | Stack | Localhost |
 | :--- | :--- | :--- | :--- |
-| **Website Resmi (Interactive Web)** | [`web/`](./web) | Next.js 16, React 19, TypeScript, Tailwind CSS 4, GSAP | https://prod1.besukijaya.co.id |
+| **Website Utama** | [`web/`](./web) | Next.js 16, React 19, TypeScript, Tailwind CSS 4, GSAP | `http://localhost:3000` |
+| **Panel Admin & CMS** | [`admin/`](./admin) | Next.js 16, React 19, TypeScript, Tailwind CSS 4, SQLite (`node:sqlite`) | `http://localhost:3100` |
 
 ## Menjalankan Secara Lokal
 
+### 1. Website Utama (`web/`)
 ```powershell
 Set-Location web
-npm install
 npm run dev
 ```
+Buka `http://localhost:3000`.
 
-Buka `http://localhost:3000` di browser.
+### 2. Panel Admin & CMS Terpisah (`admin/`)
+```powershell
+Set-Location admin
+npm run dev
+```
+Buka `http://localhost:3100`.
 
 ## Validasi & Build
 
 ```powershell
-Set-Location web
-npm run lint
-npm run build
+Set-Location web; npm run lint; npm run build
+Set-Location ..\admin; npm run lint; npm run build
 ```
