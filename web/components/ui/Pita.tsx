@@ -52,8 +52,8 @@ function Strip({ words, tone, dir, speed, phase, className = "" }: { words: stri
 // - gelombang : pita meliuk               - sudut  : dua pita di pojok pembuka halaman (absolut)
 // Laju berubah pelan dengan sendirinya, dan ikut terdorong saat halaman digulir.
 export default function Pita({
-  words, seed, shape = "miring", tone = "amber", tone2 = "cobalt", from = "bg-cream", to = "bg-cream",
-}: { words: string[]; seed: string; shape?: "silang" | "miring" | "gelombang" | "sudut"; tone?: PitaTone; tone2?: PitaTone; from?: string; to?: string }) {
+  words, seed, shape = "miring", tone = "amber", tone2 = "cobalt", from = "bg-cream", fromRight, to = "bg-cream",
+}: { words: string[]; seed: string; shape?: "silang" | "miring" | "gelombang" | "sudut"; tone?: PitaTone; tone2?: PitaTone; from?: string; fromRight?: string; to?: string }) {
   const root = useRef<HTMLDivElement>(null);
   const uid = useId();
   const r = randomFrom(seed);
@@ -138,6 +138,7 @@ export default function Pita({
     const d = `M-160 ${mid} C 40 ${mid - a * 2}, 220 ${mid - a * 1.5}, 420 ${mid} S 800 ${mid + a * 1.7}, 980 ${mid} S 1380 ${mid - a * 1.6}, 1620 ${mid + a * 0.5}`;
     return (
       <div ref={root} aria-hidden="true" className={`pita relative select-none overflow-hidden ${from}`}>
+        {fromRight && <span aria-hidden="true" className={`absolute inset-y-0 right-0 hidden w-1/2 md:block ${fromRight}`} />}
         <span className={`absolute inset-x-0 bottom-0 h-1 ${to}`} />
         <svg viewBox="0 0 1440 320" className="relative left-1/2 block w-[max(100%,56rem)] -translate-x-1/2">
           <path d={`${d} V 330 H -160 Z`} fill={`var(--color-${to.slice(3)})`} />

@@ -38,7 +38,7 @@ export default function Page() {
           </ol>
         </GsapRailStage>
       </section>
-      <Pita seed="alur-kerja" shape="gelombang" tone="brick" from="bg-navy" to="bg-navy" words={["Cicipi dulu sampelnya", "Setujui", "Baru diproduksi", "Diperiksa QC", "Disegel", "Dikirim"]} />
+      <Pita seed="alur-kerja" shape="gelombang" tone="brick" from="bg-amber" fromRight="bg-navy" to="bg-navy" words={["Cicipi dulu sampelnya", "Setujui", "Baru diproduksi", "Diperiksa QC", "Disegel", "Dikirim"]} />
       <CtaPanel bg="navy" title="Siap memulai?" text="Isi kebutuhan Anda, kami balas dengan penawaran." href="/maklon/penawaran" label="Minta penawaran" />
     </>
   );
