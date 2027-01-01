@@ -1,40 +1,43 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
-// Animasi loading awal saat pertama kali membuka website (ringan, maksimal ~750ms,
+// Animasi loading awal saat pertama kali membuka website (ringan, maksimal ~900ms,
 // menghormati prefers-reduced-motion, dan tidak menghalangi navigasi antar halaman).
 export default function PageLoader() {
   const [phase, setPhase] = useState<"visible" | "leaving" | "done">("visible");
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setPhase("done");
-      return;
-    }
-
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let finished = false;
+    let doneTimer = 0;
+
     const leave = () => {
       if (finished) return;
       finished = true;
+      if (reduced) {
+        setPhase("done");
+        return;
+      }
       setPhase("leaving");
-      window.setTimeout(() => setPhase("done"), 360);
+      doneTimer = window.setTimeout(() => setPhase("done"), 340);
     };
 
     const minDelay = window.setTimeout(() => {
-      if (document.readyState === "complete") {
+      if (reduced || document.readyState === "complete") {
         leave();
       } else {
         window.addEventListener("load", leave, { once: true });
       }
-    }, 380);
+    }, reduced ? 0 : 360);
 
-    // Batas maksimum agar preloader tidak pernah terasa lama
-    const maxDelay = window.setTimeout(leave, 950);
+    const maxDelay = window.setTimeout(leave, reduced ? 0 : 900);
 
     return () => {
       window.clearTimeout(minDelay);
       window.clearTimeout(maxDelay);
+      window.clearTimeout(doneTimer);
       window.removeEventListener("load", leave);
     };
   }, []);
@@ -44,16 +47,17 @@ export default function PageLoader() {
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 z-[120] flex flex-col items-center justify-center bg-navy-deep px-6 transition-opacity duration-300 ease-out ${
+      className={`fixed inset-0 z-[120] flex flex-col items-center justify-center bg-navy-deep px-6 transition-opacity duration-300 ease-out motion-reduce:hidden ${
         phase === "leaving" ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
       <div className="flex flex-col items-center gap-5">
-        <img
+        <Image
           src="/logo/06-horizontal-putih-di-atas-navy.svg"
           alt=""
           width={210}
           height={44}
+          priority
           className="h-10 w-auto opacity-95"
         />
         <div className="h-[3px] w-44 overflow-hidden rounded-full bg-white/15">
