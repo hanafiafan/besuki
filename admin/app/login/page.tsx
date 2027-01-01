@@ -161,26 +161,6 @@ export default function LoginPage() {
                 {loading ? "Memverifikasi..." : "Masuk ke panel"}
               </button>
             </form>
-
-            {/* Bantuan cepat mode lokal */}
-            <div className="mt-6 flex items-center justify-between gap-3 rounded-xl border border-dashed border-line-strong bg-paper px-4 py-3">
-              <div>
-                <p className="text-xs font-bold text-navy">Mode pratinjau localhost</p>
-                <p className="text-xs text-muted">Masuk otomatis dengan akun admin lokal.</p>
-              </div>
-              <button
-                type="button"
-                disabled={loading}
-                onClick={() => {
-                  setEmail("admin@besukijaya.co.id");
-                  setPassword("BesukiAdmin2026!");
-                  doLogin("admin@besukijaya.co.id", "BesukiAdmin2026!");
-                }}
-                className="btn-amber shrink-0 py-1.5 px-3.5 text-xs"
-              >
-                Masuk cepat
-              </button>
-            </div>
           </div>
         </div>
       </section>

@@ -211,10 +211,13 @@ function seedIfEmpty(db: DatabaseSync) {
   const userCount = Number(db.prepare("SELECT COUNT(*) as c FROM users").get()?.c ?? 0);
   if (userCount > 0) return;
 
+  const adminEmail = process.env.CMS_ADMIN_EMAIL?.trim().toLowerCase() || "admin@besukijaya.co.id";
+  const adminPassword = process.env.CMS_ADMIN_PASSWORD?.trim() || "Besuki@2026";
+
   db.prepare("INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)").run(
     "Admin Besuki",
-    "admin@besukijaya.co.id",
-    hashPassword("BesukiAdmin2026!"),
+    adminEmail,
+    hashPassword(adminPassword),
     "admin"
   );
 
