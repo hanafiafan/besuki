@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
@@ -16,6 +16,10 @@ import { getCmsContent } from "@/lib/cms";
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], axes: ["opsz", "wdth"], adjustFontFallback: false });
 
 const siteBase = process.env.NEXT_PUBLIC_SITE_URL ?? "https://prod1.besukijaya.co.id";
+
+export const viewport: Viewport = {
+  themeColor: "#0b1c48",
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const { analytics, seoGeo } = await getCmsContent();

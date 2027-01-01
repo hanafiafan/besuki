@@ -130,7 +130,7 @@ export function CustomBlockView({
             </div>
             <div className="overflow-hidden rounded-[2rem]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={resolveImg(block.image)} alt={block.title} className="aspect-[4/3] w-full object-cover" />
+              <img src={resolveImg(block.image)} alt={block.title} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
             </div>
           </div>
         )}

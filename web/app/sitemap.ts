@@ -27,8 +27,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/karier",
   ];
 
+  const now = new Date();
   return paths.map((path) => ({
     url: `${base}${path}`,
+    lastModified: now,
     changeFrequency: path === "" ? "weekly" : "monthly",
     priority: path === "" ? 1.0 : highPriority.has(path) ? 0.9 : 0.75,
   }));
