@@ -1,0 +1,69 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+// Animasi loading awal saat pertama kali membuka website (ringan, maksimal ~750ms,
+// menghormati prefers-reduced-motion, dan tidak menghalangi navigasi antar halaman).
+export default function PageLoader() {
+  const [phase, setPhase] = useState<"visible" | "leaving" | "done">("visible");
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPhase("done");
+      return;
+    }
+
+    let finished = false;
+    const leave = () => {
+      if (finished) return;
+      finished = true;
+      setPhase("leaving");
+      window.setTimeout(() => setPhase("done"), 360);
+    };
+
+    const minDelay = window.setTimeout(() => {
+      if (document.readyState === "complete") {
+        leave();
+      } else {
+        window.addEventListener("load", leave, { once: true });
+      }
+    }, 380);
+
+    // Batas maksimum agar preloader tidak pernah terasa lama
+    const maxDelay = window.setTimeout(leave, 950);
+
+    return () => {
+      window.clearTimeout(minDelay);
+      window.clearTimeout(maxDelay);
+      window.removeEventListener("load", leave);
+    };
+  }, []);
+
+  if (phase === "done") return null;
+
+  return (
+    <div
+      aria-hidden="true"
+      className={`fixed inset-0 z-[120] flex flex-col items-center justify-center bg-navy-deep px-6 transition-opacity duration-300 ease-out ${
+        phase === "leaving" ? "pointer-events-none opacity-0" : "opacity-100"
+      }`}
+    >
+      <div className="flex flex-col items-center gap-5">
+        <img
+          src="/logo/06-horizontal-putih-di-atas-navy.svg"
+          alt=""
+          width={210}
+          height={44}
+          className="h-10 w-auto opacity-95"
+        />
+        <div className="h-[3px] w-44 overflow-hidden rounded-full bg-white/15">
+          <div className="h-full w-full origin-left animate-[loaderBar_0.85s_cubic-bezier(0.22,1,0.36,1)_forwards] bg-amber" />
+        </div>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">
+          CV Besuki Jaya Hanuris Sejahtera
+        </p>
+      </div>
+      <style>{`@keyframes loaderBar{0%{transform:scaleX(0.08)}60%{transform:scaleX(0.72)}100%{transform:scaleX(1)}}`}</style>
+    </div>
+  );
+}

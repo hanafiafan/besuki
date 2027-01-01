@@ -2,9 +2,9 @@
 
 Repository aplikasi website company profile dan panel admin/CMS **CV Besuki Jaya Hanuris Sejahtera (BJHS)** — produsen abon sapi dan abon ayam sejak 1984 dari Besuki, Ampel, Boyolali.
 
-| Proyek | Direktori | Stack | Localhost |
+| Proyek | Direktori | Stack | Localhost / Live |
 | :--- | :--- | :--- | :--- |
-| **Website Utama** | [`web/`](./web) | Next.js 16, React 19, TypeScript, Tailwind CSS 4, GSAP | `http://localhost:3000` |
+| **Website Utama** | [`web/`](./web) | Next.js 16, React 19, TypeScript, Tailwind CSS 4, GSAP, Lenis | `http://localhost:3000` / https://prod1.besukijaya.co.id |
 | **Panel Admin & CMS** | [`admin/`](./admin) | Next.js 16, React 19, TypeScript, Tailwind CSS 4, SQLite (`node:sqlite`) | `http://localhost:3100` |
 
 ## Menjalankan Secara Lokal

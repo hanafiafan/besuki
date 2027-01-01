@@ -8,6 +8,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import SmoothScroll from "@/components/ui/SmoothScroll";
+import PageLoader from "@/components/ui/PageLoader";
 import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
 import VisualPageRuntime from "@/components/visual-editor/VisualPageRuntime";
 import { getCmsContent } from "@/lib/cms";
@@ -94,6 +95,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           Lompat ke konten
         </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd).replace(/</g, "\\u003c") }} />
+        <PageLoader />
         <Suspense fallback={null}>
           <AnalyticsScripts config={analytics} cmsPublicUrl={cmsPublicUrl} />
         </Suspense>

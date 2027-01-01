@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { onWide, pageReady } from "@/lib/motion";
 
-// Guliran halus Lenis yang selaras dengan ScrollTrigger. Layar sentuh sudah punya guliran halus sendiri.
+// Guliran halus Lenis yang ringan, responsif, dan selaras dengan ScrollTrigger. Layar sentuh sudah punya guliran halus sendiri.
 export default function SmoothScroll() {
   const pathname = usePathname();
 
@@ -14,17 +14,19 @@ export default function SmoothScroll() {
     if (window.matchMedia("(pointer: coarse)").matches) return;
     let gone = false;
     let stop: (() => void) | undefined;
+    document.documentElement.style.scrollBehavior = "auto";
     import("lenis").then(({ default: Lenis }) => {
       if (gone) return;
       const lenis = new Lenis({
-        duration: 1.15,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        lerp: 0.1,
         smoothWheel: true,
+        wheelMultiplier: 0.95,
+        syncTouch: false,
       });
       lenis.on("scroll", ScrollTrigger.update);
       const tick = (time: number) => lenis.raf(time * 1000);
       gsap.ticker.add(tick);
-      gsap.ticker.lagSmoothing(0);
+      gsap.ticker.lagSmoothing(500, 33);
       stop = () => { gsap.ticker.remove(tick); lenis.destroy(); };
     }).catch(() => {});
     return () => { gone = true; stop?.(); };
