@@ -5,8 +5,15 @@ import type { SessionUser, UserRole } from "./types";
 export const SESSION_COOKIE = "besuki_cms_session";
 const SESSION_TTL_SEC = 60 * 60 * 24 * 7; // 7 hari
 
-function getSecret() {
-  return process.env.CMS_SESSION_SECRET || "besuki-dev-session-secret-local-2026-change-in-prod";
+function getSecret(): string {
+  const secret = process.env.CMS_SESSION_SECRET?.trim();
+  if (process.env.NODE_ENV === "production") {
+    if (!secret || secret.length < 24 || secret.includes("ganti-dengan-rahasia")) {
+      throw new Error("CMS_SESSION_SECRET wajib diset (minimal 24 karakter acak) di lingkungan produksi.");
+    }
+    return secret;
+  }
+  return secret || "besuki-dev-session-secret-local-2026-change-in-prod";
 }
 
 export function hashPassword(password: string): string {

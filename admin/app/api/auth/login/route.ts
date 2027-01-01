@@ -37,7 +37,7 @@ export async function POST(req: Request) {
   res.cookies.set(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production" && process.env.NEXT_PUBLIC_CMS_URL?.startsWith("https://"),
+    secure: process.env.NODE_ENV === "production" && !process.env.NEXT_PUBLIC_CMS_URL?.startsWith("http://localhost"),
     path: "/",
     maxAge: 60 * 60 * 24 * 7,
   });

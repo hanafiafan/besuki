@@ -1,11 +1,21 @@
+import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { getDb, logActivity } from "@/lib/db";
 
+function secretsMatch(provided: string, expected: string): boolean {
+  const a = Buffer.from(provided);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
 export async function POST(req: Request) {
   const expectedSecret = process.env.INQUIRY_WEBHOOK_SECRET?.trim();
+  if (process.env.NODE_ENV === "production" && !expectedSecret) {
+    return NextResponse.json({ message: "INQUIRY_WEBHOOK_SECRET belum dikonfigurasi." }, { status: 503 });
+  }
   if (expectedSecret) {
-    const provided = req.headers.get("x-webhook-secret")?.trim();
-    if (provided !== expectedSecret) {
+    const provided = req.headers.get("x-webhook-secret")?.trim() ?? "";
+    if (!provided || !secretsMatch(provided, expectedSecret)) {
       return NextResponse.json({ message: "Kunci webhook tidak valid." }, { status: 401 });
     }
   }
