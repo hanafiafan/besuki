@@ -53,12 +53,12 @@ export default function PageLoader() {
     >
       <div className="flex flex-col items-center gap-5">
         <Image
-          src="/logo/06-horizontal-putih-di-atas-navy.svg"
+          src="/logo/05-horizontal-navy.svg"
           alt=""
           width={210}
           height={44}
           priority
-          className="h-10 w-auto opacity-95"
+          className="h-10 w-auto brightness-0 invert opacity-95"
         />
         <div className="h-[3px] w-44 overflow-hidden rounded-full bg-white/15">
           <div className="h-full w-full origin-left animate-[loaderBar_0.85s_cubic-bezier(0.22,1,0.36,1)_forwards] bg-amber" />
